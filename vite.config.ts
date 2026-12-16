@@ -32,7 +32,8 @@ export default defineConfig(({ mode }) => {
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,wasm,json}'],
-        globIgnores: ['engine/*-single-full*', 'engine/stockfish-19-single.*'],
+        // GitHub Pages can only run the one-thread engine, so its visitors do not download the other one.
+        globIgnores: ['engine/*-single-full*', 'engine/stockfish-19-single.*', ...(mode === 'web' ? ['engine/stockfish-19-lite.*'] : [])],
         maximumFileSizeToCacheInBytes: 4_000_000,
         navigateFallbackDenylist: [/^\/api\//],
       },
