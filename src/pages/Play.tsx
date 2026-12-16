@@ -196,7 +196,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
   const bottom: Color = flip ? 'b' : 'w', top = other(bottom)
   const row = (c: Color) => (
     <div className="player"><span>{game.headers[c === 'w' ? 'White' : 'Black']}{thinking && c === turn ? <span className="note">{' '}{tr`is thinking`}</span> : null}</span>
-      {clock.current && <span className={`clock${!over && started && turn === c ? ' on' : ''}${clock.current[c] < 20_000 ? ' low' : ''}`} role="timer">{fmt(clock.current[c])}</span>}</div>
+      {clock.current && <span className={`clock${!over && started && turn === c ? ' on' : ''}${clock.current[c] < 20_000 ? ' warn' : ''}${clock.current[c] < 10_000 ? ' low urgent' : ''}`} role="timer">{fmt(clock.current[c])}</span>}</div>
   )
   const movable = over || !atLive ? null : cfg.mode === 'local' ? 'both' : me
   const claim = !outcome.over ? outcome.claimable : undefined
@@ -207,7 +207,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
       <div className="left">
         <h1 className="sr">{tr`Game in progress`}</h1>
         {row(top)}
-        <div className="boardrow plain"><Board fen={game.fen} orientation={bottom} movable={movable} onMove={mine} lastMove={last ? { from: last.from, to: last.to } : null} arrows={atLive ? tip?.arrows : []} /></div>
+        <div className="boardrow plain"><Board fen={game.fen} orientation={bottom} movable={movable} onMove={mine} lastMove={last ? { from: last.from, to: last.to } : null} arrows={atLive ? tip?.arrows : []} finale={over && atLive ? (outcome.result === '1/2-1/2' ? 'draw' : cfg.mode === 'local' || (outcome.result === '1-0') === (me === 'w') ? 'win' : 'loss') : null} /></div>
         {row(bottom)}
       </div>
       <div className="right">

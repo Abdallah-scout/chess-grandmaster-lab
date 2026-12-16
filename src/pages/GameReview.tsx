@@ -5,12 +5,13 @@ import type { Color } from 'chess.js'
 import { Game, lineToText } from '../core/game'
 import { SIDE } from '../coach/features'
 import { db, logAttempt, type SavedGame } from '../db/db'
-import { GRADES, GRADE_INFO, type Grade } from '../engine/classify'
+import { GRADES, GRADE_INFO, isError, type BadgeKind } from '../engine/classify'
 import { getEngine } from '../engine/engine'
 import { scoreText, winPct } from '../engine/uci'
 import { CATEGORY, compareSelfReview, criticalMoments, lessonFor, reviewGame, type Category, type MoveReview } from '../training/review'
 import { saveReview } from '../training/saveReview'
 import { useApp, useStudy } from '../state'
+import { sfx, type SoundEvent } from '../ui/audio'
 import { Board, type Arrow } from '../ui/Board'
 import { AreaOf } from '../ui/charts'
 import { EvalBar, MoveList, NavButtons, PvText, download, fmtTime, useGame, useKeys } from '../ui/parts'
@@ -53,11 +54,20 @@ function Review({ g, reload }: { g: SavedGame; reload: () => Promise<void> }) {
     } catch (e) { if (!ctl.current?.signal.aborted) setErr((e as Error).message) }
     setProg(null)
   }
-  const grades = useMemo(() => Object.fromEntries((stage === 'done' && r ? r.moves : []).map((m) => [m.ply, m.grade])) as Record<number, Grade>, [r, stage])
+  const grades = useMemo(() => Object.fromEntries((stage === 'done' && r ? r.moves : []).map((m) => [m.ply, m.badge ?? m.grade])) as Record<number, BadgeKind>, [r, stage])
   const onLine = game.mainline().includes(game.current) || game.current === game.root
   const cur = stage === 'done' && onLine ? r?.moves[ply - 1] : undefined, next = stage === 'done' && onLine ? r?.moves[ply] : undefined
   const score = stage === 'done' && r && onLine ? (ply ? r.moves[ply - 1]?.score : r.start) : null
   const last = game.current.move
+  const kind = cur ? cur.badge ?? cur.grade : null
+  const seen = useRef(ply)
+  // stepping through a finished review plays the move's badge sound; the first load stays quiet
+  useEffect(() => {
+    const was = seen.current; seen.current = ply
+    if (was === ply || !kind) return
+    const t = setTimeout(() => sfx((kind === 'excellent' ? 'good' : kind) as SoundEvent), 250)
+    return () => clearTimeout(t)
+  }, [ply]) // eslint-disable-line react-hooks/exhaustive-deps
   const arrows: Arrow[] = open === next?.ply && next ? [{ uci: next.best }, { uci: next.uci, kind: 'threat' }] : []
   const go = (p: number) => { game.toStart(); for (let i = 0; i < p; i++) game.redo(); bump() }
   const crit = r ? criticalMoments(r, me, 10) : []
@@ -65,8 +75,8 @@ function Review({ g, reload }: { g: SavedGame; reload: () => Promise<void> }) {
   return (
     <div className="work">
       <div className="left">
-        <div className={`boardrow${stage === 'done' ? '' : ' plain'}`}>{stage === 'done' && <EvalBar score={score} flip={flip} />}<Board fen={game.fen} orientation={flip ? 'b' : 'w'} movable="both" onMove={(m) => { game.move(m); bump() }} lastMove={last ? { from: last.from, to: last.to } : null} arrows={arrows} /></div>
-        <div className="row between"><NavButtons game={game} bump={bump} onFlip={() => setFlip(!flip)} />{cur && <span>{cur.san}: <b>{GRADE_INFO[cur.grade].label}</b>{cur.book ? tr`, known theory` : cur.best !== cur.uci && cur.drop > 1 ? tr`, ${cur.bestSan} was better` : ''}</span>}</div>
+        <div className={`boardrow${stage === 'done' ? '' : ' plain'}`}>{stage === 'done' && <EvalBar score={score} flip={flip} />}<Board fen={game.fen} orientation={flip ? 'b' : 'w'} movable="both" onMove={(m) => { game.move(m); bump() }} lastMove={last ? { from: last.from, to: last.to } : null} arrows={arrows} badge={kind && kind !== 'good' && kind !== 'excellent' && cur ? { square: cur.uci.slice(2, 4), grade: kind } : null} /></div>
+        <div className="row between"><NavButtons game={game} bump={bump} onFlip={() => setFlip(!flip)} />{cur && <span>{cur.san}: <b>{GRADE_INFO[kind ?? cur.grade].label}</b>{cur.book ? tr`, known theory` : cur.best !== cur.uci && cur.drop > 1 ? tr`, ${cur.bestSan} was better` : ''}</span>}</div>
         {stage === 'done' && r && <AreaOf data={[{ x: 0, y: Math.round(winPct(r.start)) }, ...r.moves.map((m) => ({ x: m.ply, y: Math.round(winPct(m.score)), name: lineToText(m.fen, [m.uci]), s: scoreText(m.score) }))]} onPick={go} at={ply} />}
       </div>
       <div className="right">
@@ -93,7 +103,7 @@ const Speed = ({ v, set }: { v: keyof typeof BUDGETS; set: (v: keyof typeof BUDG
 
 function annotate(g: SavedGame) {
   const x = Game.fromPgn(g.pgn), ns = x.mainline()
-  for (const m of g.review?.moves ?? []) { const n = ns[m.ply - 1], nag = GRADE_INFO[m.grade].nag; if (!n) continue; if (nag) { n.nag = nag; n.comment = tr`${GRADE_INFO[m.grade].label}. Better: ${lineToText(m.fen, m.pv, 6)} (${scoreText(m.score)})` } }
+  for (const m of g.review?.moves ?? []) { const n = ns[m.ply - 1], k = m.badge ?? m.grade, nag = GRADE_INFO[k].nag; if (!n) continue; if (nag) n.nag = nag; if (nag && isError(m.grade)) { n.comment = tr`${GRADE_INFO[k].label}. Better: ${lineToText(m.fen, m.pv, 6)} (${scoreText(m.score)})` } }
   return x.pgn()
 }
 function LessonView({ m, g, onLine }: { m: MoveReview; g: SavedGame; onLine: (l: string[]) => void }) {

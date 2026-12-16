@@ -1,9 +1,9 @@
 import { tr } from '../i18n'
-import type { Color } from 'chess.js'
+import { Chess, type Color } from 'chess.js'
 import { Game, lineToText, playLine, type Node } from '../core/game'
 import { describeMove, lineGain, lineMotifs, MOTIF_TEXT, list, type Motif } from '../coach/describe'
 import { PIECE, activity, hanging, kingSafety, pawnStructure, VAL } from '../coach/features'
-import { afterMove, grade, isError, whiteScore, DEFAULT_THRESHOLDS, GRADES, type Grade, type Thresholds } from '../engine/classify'
+import { afterMove, badgeOf, grade, isError, whiteScore, DEFAULT_THRESHOLDS, GRADES, type BadgeKind, type Grade, type Thresholds } from '../engine/classify'
 import type { Engine } from '../engine/engine'
 import { bookMoves, phaseOf } from '../engine/opponents'
 import { scoreText, toCp, winPct, type Analysis, type Score } from '../engine/uci'
@@ -12,7 +12,7 @@ export type Category = 'tactical' | 'missed' | 'opening' | 'positional' | 'excha
 export const CATEGORY: Record<Category, string> = { tactical: tr`Tactical oversight`, missed: tr`Missed opportunity`, opening: tr`Opening error`, positional: tr`Positional misjudgement`, exchange: tr`Poor exchange`, endgame: tr`Endgame inaccuracy`, time: tr`Time trouble` }
 
 export interface MoveReview {
-  ply: number; color: Color; san: string; uci: string; fen: string; grade: Grade; drop: number; cpLoss: number; book?: boolean
+  ply: number; color: Color; san: string; uci: string; fen: string; grade: Grade; drop: number; cpLoss: number; book?: boolean; badge?: BadgeKind
   score: Score /* after the move, White's view */; best: string; bestSan: string; pv: string[]; reply: string[]
   category?: Category; timeTrouble?: boolean; themes: string[]; clock?: number; spent?: number
 }
@@ -30,6 +30,16 @@ export async function reviewGame(engine: Engine, game: Game, o: { depth?: number
     an.push(a)
     o.onProgress?.(i + 1, nodes.length + 1)
   }
+  // the second line matters only where the played move is the first choice (for "great"): search the other moves once, which costs far less than MultiPV 2
+  for (const [i, n] of nodes.entries()) {
+    const b = an[i], best = b.lines[0]
+    if (!best || best.pv[0] !== n.uci || b.lines[1] || bookMoves(n.parent!.fen).some((x) => x.uci === n.uci)) continue // book moves are book, whatever the second line
+    const others = new Chess(n.parent!.fen).moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? '')).filter((u) => u !== n.uci)
+    if (!others.length) continue
+    const a2 = await engine.analyse(n.parent!.fen, { depth: Math.min(o.depth ?? 14, 10), movetime: Math.min(o.movetime ?? 1500, 700), searchmoves: others, signal: o.signal })
+    if (o.signal?.aborted || a2.aborted) throw new DOMException(tr`Review stopped.`, 'AbortError')
+    if (a2.lines[0]) an[i] = { ...b, lines: [...b.lines, { ...a2.lines[0], multipv: 2 }] }
+  }
   const clocks = { w: undefined, b: undefined } as Record<Color, number | undefined>
   const firstClock = Math.max(...nodes.slice(0, 2).map((n) => n.clock ?? 0))
   const moves = nodes.map((n, i): MoveReview => {
@@ -42,6 +52,9 @@ export async function reviewGame(engine: Engine, game: Game, o: { depth?: number
   return { ts: Date.now(), depth: o.depth ?? 14, engine: engine.info.name, thresholds, start: whiteScore(an[0], game.root.fen.includes(' w ') ? 'w' : 'b'), moves, w: summary(moves, 'w'), b: summary(moves, 'b') }
 }
 
+/** The move and what followed it in the game, up to five half-moves. */
+const ahead = (n: Node) => { const out: string[] = []; for (let x: Node | undefined = n; x && out.length < 5; x = x.children[0]) out.push(x.uci!); return out }
+
 type Judged = Omit<MoveReview, 'ply' | 'color' | 'score' | 'clock' | 'spent' | 'timeTrouble'>
 export function judge(n: Node, before: Analysis, after: Analysis, t: Thresholds): Judged {
   const fen = n.parent!.fen, m = n.move!, best = before.lines[0], bestUci = best.pv[0] ?? n.uci!
@@ -49,6 +62,7 @@ export function judge(n: Node, before: Analysis, after: Analysis, t: Thresholds)
   const book = bookMoves(fen).some((b) => b.uci === n.uci)
   const out: Judged = { san: n.san!, uci: n.uci!, fen, ...g, best: bestUci, bestSan: playLine(fen, [bestUci])[0]?.san ?? '', pv: best.pv.slice(0, 12), reply: after.lines[0]?.pv.slice(0, 12) ?? [], themes: [], book: book || undefined }
   if (book && isError(g.grade) && g.drop < t.mistake) out.grade = 'good' // shallow search versus established theory
+  out.badge = badgeOf(fen, n.uci!, before, after, out.grade, book, { recapture: !!m.captured && n.parent!.move?.to === m.to && !!n.parent!.move.captured, played: ahead(n) })
   if (!isError(out.grade)) return out
   const phase = phaseOf(fen)
   const replyWins = out.reply.length > 0 && (after.lines[0].mate! > 0 || lineGain(n.fen, out.reply, 6) >= 0.9)

@@ -17,7 +17,7 @@ import { Choice, download, useEngineInfo } from '../ui/parts'
 import { PACKS, demo, sfx, type Pack } from '../ui/audio'
 import { reducedMotion, useFx } from '../ui/fx'
 
-const THEMES = [['gold', tr`Gold`], ['boxwood', tr`Boxwood`], ['walnut', tr`Walnut`], ['felt', tr`Felt`], ['slate', tr`Slate`], ['ivory', tr`Ivory`]] as [string, string][]
+const THEMES = [['gold', tr`Gold`], ['boxwood', tr`Boxwood`], ['walnut', tr`Walnut`], ['felt', tr`Felt`], ['slate', tr`Slate`], ['ivory', tr`Ivory`], ['marble', tr`Marble & Gold`]] as [string, string][]
 const SETS = [['chessnut', tr`Chessnut`], ['fantasy', tr`Fantasy`], ['celtic', tr`Celtic`], ['spatial', tr`Spatial`]] as [string, string][]
 const PACK_NAMES: Record<Pack, string> = { walnut: tr`Walnut`, crystal: tr`Crystal`, arcade: tr`Arcade`, minimal: tr`Minimal` }
 export default function Settings() {
@@ -36,7 +36,7 @@ export default function Settings() {
     <>
       <div className="head"><div><h1>{tr`Settings`}</h1><p>{tr`Changes are saved at once.`}{' '}<Link to="/assessment">{tr`Your rating, goals and daily time`}</Link>{' '}{tr`are on the assessment page.`}{' '}<a href={asset('licenses.txt')} target="_blank" rel="noreferrer">{tr`Licenses`}</a></p></div></div>
       <div className="cols wide">
-        <section className="panel stack"><h2>{tr`Board`}</h2><div style={{ maxWidth: '15rem' }}><Board fen={START_FEN} label={tr`Preview`} /></div><p className="note">{tr`Colours`}</p><Choice label={tr`Board colours`} value={s.boardTheme} onChange={(boardTheme) => void set({ boardTheme })} options={THEMES} /><p className="note">{tr`Pieces`}</p><Choice label={tr`Pieces`} value={s.pieceSet} onChange={(pieceSet) => void set({ pieceSet })} options={SETS} />{tick('coordinates', tr`Show coordinates`)}{tick('showLegal', tr`Show legal moves`)}<Choice label={tr`Effects`} value={s.effects} onChange={(effects) => void set({ effects })} options={[['off', tr`Off`], ['subtle', tr`Subtle`], ['full', tr`Full`]]} />{reduced ? <p className="note">{tr`Your device asks for less motion, so effects are off.`}</p> : <p className="note">{tr`Page changes, button presses and toasts.`}</p>}{tick('animation', tr`Animate moves`)}</section>
+        <section className="panel stack"><h2>{tr`Board`}</h2><div style={{ maxWidth: '15rem' }}><Board fen={START_FEN} label={tr`Preview`} /></div><p className="note">{tr`Colours`}</p><Choice label={tr`Board colours`} value={s.boardTheme} onChange={(boardTheme) => void set({ boardTheme })} options={THEMES} /><p className="note">{tr`Pieces`}</p><Choice label={tr`Pieces`} value={s.pieceSet} onChange={(pieceSet) => void set({ pieceSet })} options={SETS} />{tick('coordinates', tr`Show coordinates`)}{tick('showLegal', tr`Show legal moves`)}<Choice label={tr`Effects`} value={s.effects} onChange={(effects) => void set({ effects })} options={[['off', tr`Off`], ['subtle', tr`Subtle`], ['full', tr`Full`]]} />{reduced ? <p className="note">{tr`Your device asks for less motion, so effects are off.`}</p> : <p className="note">{tr`Page changes, button presses, toasts and board effects.`}</p>}{tick('animation', tr`Animate moves`)}</section>
         <section className="panel stack"><h2>{tr`Sound`}</h2>{tick('sound', tr`Play sounds`)}
           {s.sound && <>
             <div className="row"><Choice label={tr`Sound pack`} value={s.soundPack} onChange={(soundPack) => { void set({ soundPack }); demo(soundPack) }} options={PACKS.map((p) => [p, PACK_NAMES[p]] as const)} /><button className="btn" onClick={() => demo(s.soundPack)}>{tr`Listen`}</button></div>

@@ -5,7 +5,6 @@
   "Subtle": "خفيف",
   "Full": "كامل",
   "Your device asks for less motion, so effects are off.": "الجهاز متاعك يطلب حركة أقل، على هذاكا المؤثرات مطفية.",
-  "Page changes, button presses and toasts.": "تبدّل الصفحات وضغطة الأزرار والرسائل الصغيرة.",
   "Today": "اليوم",
   "Dashboard": "لوحة المتابعة",
   "Reviews due": "مراجعات لازمة",
@@ -2262,7 +2261,12 @@
   "Calm background music": "موسيقى هادية في الخلفية",
   "Music": "الموسيقى",
   "All sounds are made by the app itself. Pieces sound from the side of the board where they land.": "الأصوات الكل يصنعهم التطبيق بيدو. تسمع القطعة من جيهة الرقعة اللي تنزل فيها.",
-  "The app has new sounds. You can turn them on in Settings.": "التطبيق ولّى فيه أصوات جدد. تنجم تشغّلهم من الإعدادات."
+  "The app has new sounds. You can turn them on in Settings.": "التطبيق ولّى فيه أصوات جدد. تنجم تشغّلهم من الإعدادات.",
+  "Brilliant": "عبقرية",
+  "Great": "نقلة قوية",
+  "Book": "نظرية",
+  "Marble & Gold": "رخام و دهب",
+  "Page changes, button presses, toasts and board effects.": "تبدّل الصفحات وضغطة الأزرار والرسائل والتأثيرات على الرقعة."
  },
  "forms": {
   "al": {

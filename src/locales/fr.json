@@ -5,7 +5,6 @@
   "Subtle": "Discrets",
   "Full": "Complets",
   "Your device asks for less motion, so effects are off.": "Ton appareil demande moins de mouvement, donc les effets sont désactivés.",
-  "Page changes, button presses and toasts.": "Changements de page, appuis sur les boutons et messages.",
   "Today": "Aujourd’hui",
   "Dashboard": "Tableau de bord",
   "Reviews due": "Révisions à faire",
@@ -2262,7 +2261,12 @@
   "Calm background music": "Musique de fond calme",
   "Music": "Musique",
   "All sounds are made by the app itself. Pieces sound from the side of the board where they land.": "Tous les sons sont créés par l’application elle-même. Chaque pièce s’entend du côté où elle se pose.",
-  "The app has new sounds. You can turn them on in Settings.": "L’application a de nouveaux sons. Tu peux les activer dans les Réglages."
+  "The app has new sounds. You can turn them on in Settings.": "L’application a de nouveaux sons. Tu peux les activer dans les Réglages.",
+  "Brilliant": "Brillant",
+  "Great": "Très bon coup",
+  "Book": "Théorie",
+  "Marble & Gold": "Marbre et or",
+  "Page changes, button presses, toasts and board effects.": "Changements de page, appuis sur les boutons, messages et effets sur l’échiquier."
  },
  "forms": {
   "le": {

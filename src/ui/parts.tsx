@@ -2,9 +2,10 @@ import { tr } from '../i18n'
 import { asset } from '../site'
 import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Game, lineToText, playLine, turnOf, type Node } from '../core/game'
-import { GRADE_INFO, type Grade } from '../engine/classify'
+import { GRADE_INFO, type BadgeKind } from '../engine/classify'
 import { getEngine } from '../engine/engine'
-import { forWhite, scoreText, verdict, winPct, type Analysis, type Score } from '../engine/uci'
+import { forWhite, scoreText, toCp, verdict, winPct, type Analysis, type Score } from '../engine/uci'
+import { fxLevel } from './fx'
 import { budget, useApp } from '../state'
 import type { Arrow } from './Board'
 
@@ -47,9 +48,12 @@ export const arrowsOf = (a: Analysis | null, n = 3): Arrow[] => (a?.lines ?? [])
 
 export function EvalBar({ score, flip }: { score: Score | null; flip?: boolean }) {
   const p = score ? winPct(score) : 50
+  // a swing of more than two pawns lights the bar once
+  const prev = useRef(score), [swing, setSwing] = useState(0)
+  useEffect(() => { const a = prev.current; prev.current = score; if (a && score && Math.abs(toCp(score) - toCp(a)) > 200 && fxLevel() !== 'off') setSwing((n) => n + 1) }, [score])
   return (
     <div className={`evalbar${flip ? ' flip' : ''}`} role="img" aria-label={score ? tr`Evaluation ${scoreText(score)}. ${verdict(score)}.` : tr`No evaluation yet`}>
-      <div className="evalbar-white" style={{ transform: `scaleY(${p / 100})` }} />
+      <div className="evalbar-white" style={{ transform: `scaleY(${p / 100})` }} />{swing > 0 && <div key={swing} className="evalbar-glow" />}
       <span className={p >= 50 ? 'on-white' : 'on-black'}>{score ? scoreText(score).replace(/^[+−-]/, '').replace(/(\.\d)\d$/, '$1') : ''}</span>
     </div>
   )
@@ -86,7 +90,7 @@ export function PvText({ fen, pv, onLine, onHover }: { fen: string; pv: string[]
 }
 
 /** Move list with variations. Keyboard: the page binds the arrow keys. */
-export function MoveList({ game, onGo, grades }: { game: Game; v: number; onGo: (id: number) => void; grades?: Record<number, Grade> }) {
+export function MoveList({ game, onGo, grades }: { game: Game; v: number; onGo: (id: number) => void; grades?: Record<number, BadgeKind> }) {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => { const el = ref.current?.querySelector<HTMLElement>('[aria-current]'), box = ref.current; if (el && box) { const t = el.offsetTop - box.offsetTop; if (t < box.scrollTop + 8 || t > box.scrollTop + box.clientHeight - 40) box.scrollTop = t - box.clientHeight / 2 } })
   const [, turn, , , , full] = game.root.fen.split(' ')
@@ -95,7 +99,7 @@ export function MoveList({ game, onGo, grades }: { game: Game; v: number; onGo: 
     const abs = off + n.ply - 1, g = grades?.[n.ply]
     return (
       <button key={n.id} type="button" className={`mv${g ? ` g-${g}` : ''}`} aria-current={game.current === n ? 'true' : undefined} onClick={() => onGo(n.id)} title={g ? GRADE_INFO[g].label : undefined}>
-        {(num || abs % 2 === 0) && <i>{Math.floor(abs / 2) + 1}{abs % 2 === 0 ? '.' : '…'}</i>}{n.san}{g && ['inaccuracy', 'mistake', 'blunder'].includes(g) ? <b>{GRADE_INFO[g].mark}</b> : n.nag ? <b>{({ 1: '!', 2: '?', 3: '!!', 4: '??', 5: '!?', 6: '?!' } as Record<number, string>)[n.nag] ?? ''}</b> : null}
+        {(num || abs % 2 === 0) && <i>{Math.floor(abs / 2) + 1}{abs % 2 === 0 ? '.' : '…'}</i>}{n.san}{g && ['inaccuracy', 'mistake', 'blunder', 'brilliant', 'great'].includes(g) ? <b>{GRADE_INFO[g].mark}</b> : n.nag ? <b>{({ 1: '!', 2: '?', 3: '!!', 4: '??', 5: '!?', 6: '?!' } as Record<number, string>)[n.nag] ?? ''}</b> : null}
       </button>
     )
   }

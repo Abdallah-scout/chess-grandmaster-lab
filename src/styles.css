@@ -79,6 +79,9 @@ label.field { display: grid; gap: .2rem } label.field > span { color: var(--mute
 .board-frame > .board { box-shadow: 0 0 0 2px #d9b14f, 0 0 0 3px #6d4d18 }
 .board { position: relative; width: 100%; aspect-ratio: 1; touch-action: none; user-select: none; border-radius: 3px; overflow: hidden; --l: #dcc59a; --d: #8a6142; --hl: #d7b24b; background: var(--d) }
 .board.theme-gold { --l: #f1e0b3; --d: #b3862f; --hl: #7c9a4e } .board.theme-walnut { --l: #c9a77c; --d: #5e3d2a } .board.theme-felt { --l: #d9d9c3; --d: #557a63; --hl: #e0c25a } .board.theme-slate { --l: #c5cacb; --d: #64707a; --hl: #c9b45d } .board.theme-ivory { --l: #efe8d6; --d: #b09c7c }
+.board.theme-marble { --l: #f0ebdf; --d: #7f8b85; --hl: #e0b64a }
+/* the veins run across the whole board, over the squares and under the pieces */
+.board.theme-marble::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: url('./marble.svg') center / cover } .board.theme-marble .piece:not(.dragging) { z-index: 1 }
 .sq, .piece { position: absolute; top: 0; left: 0; width: 12.5%; height: 12.5% }
 .sq.light { background: var(--l); color: var(--d) } .sq.dark { background: var(--d); color: var(--l) }
 .sq::before { content: ''; position: absolute; inset: 0 }
@@ -89,10 +92,11 @@ label.field { display: grid; gap: .2rem } label.field > span { color: var(--mute
 .sq.circled::after { content: ''; position: absolute; inset: 4%; border: .28rem solid #3f6f93cc; border-radius: 50% }
 .dot { position: absolute; inset: 35%; border-radius: 50%; background: #1b20198c } .ring { position: absolute; inset: 3%; border-radius: 50%; border: .34rem solid #1b20198c }
 .co { position: absolute; font-size: clamp(.55rem, 1.5cqw, .85rem); font-weight: 700; line-height: 1 } .co.rank { top: 5%; left: 5% } .co.file { bottom: 5%; right: 6% }
-.piece { pointer-events: none; will-change: transform } .animate .piece { transition: transform .17s ease-out } .piece.dragging { filter: drop-shadow(0 .4rem .3rem #0007) }
+.piece { pointer-events: none; will-change: transform } .animate .piece { transition: translate .17s ease-out, transform 120ms var(--ease-out) } .piece.dragging { filter: drop-shadow(0 .4rem .3rem #0007) }
 .board:has(.piece) { cursor: pointer }
 .arrows { position: absolute; inset: 0; pointer-events: none; z-index: 2 }
-.arrow line { stroke-width: .15; stroke-linecap: round; stroke: currentColor } .arrow polygon { fill: currentColor } .arrow { color: #2c7a55; opacity: .82 } .arrow.alt { color: #3f6f93; opacity: .55 } .arrow.threat { color: #b8402a } .arrow.user { color: #b57a17 }
+.arrow line { stroke-width: .15; stroke-linecap: round; stroke: currentColor }
+html:not([data-fx=off]) .arrow line { stroke-dasharray: 1 1; animation: arrow-draw 240ms var(--ease-out) both } html:not([data-fx=off]) .arrow polygon { animation: arrow-head 140ms 220ms ease-out both } .arrow polygon { fill: currentColor } .arrow { color: #2c7a55; opacity: .82 } .arrow.alt { color: #3f6f93; opacity: .55 } .arrow.threat { color: #b8402a } .arrow.user { color: #b57a17 }
 .promo { position: absolute; inset: 0; background: #0009; display: flex; align-items: center; justify-content: center; gap: 2%; z-index: 6 }
 .promo button { width: 18%; aspect-ratio: 1; background: var(--ivory); border: 0; border-radius: var(--r); cursor: pointer } .promo img { width: 100% }
 .evalbar { position: relative; background: #0a0b0a; border-radius: 3px; overflow: hidden; border: 1px solid var(--line) }
@@ -101,7 +105,7 @@ label.field { display: grid; gap: .2rem } label.field > span { color: var(--mute
 .evalbar span { position: absolute; left: 0; right: 0; text-align: center; font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums }
 .evalbar span.on-white { bottom: 2px; color: #1a1a17 } .evalbar span.on-black { top: 2px; color: var(--ivory) } .evalbar.flip span.on-white { bottom: auto; top: 2px } .evalbar.flip span.on-black { top: auto; bottom: 2px }
 .player { display: flex; justify-content: space-between; align-items: center; min-height: 2.4rem; gap: .5rem }
-.clock { font: 700 1.5rem var(--serif); font-variant-numeric: tabular-nums lining-nums; padding: 0 .6rem; border-radius: var(--r); background: var(--panel) } .clock.on { background: var(--ivory); color: #1a1a17 } .clock.low { background: var(--ox); color: #1a0d09 }
+.clock { font: 700 1.5rem var(--serif); font-variant-numeric: tabular-nums lining-nums; padding: 0 .6rem; border-radius: var(--r); background: var(--panel) } .clock.on { background: var(--ivory); color: #1a1a17 } .clock.low { background: var(--ox); color: #1a0d09 } .clock.on.warn { animation: clock-pulse 1.6s ease-in-out infinite } .clock.on.low.urgent { animation: clock-pulse-strong .6s ease-in-out infinite }
 
 /* notation */
 .moves { max-height: 19rem; overflow-y: auto; font-family: var(--serif); line-height: 1.75; position: relative }
@@ -205,3 +209,36 @@ html:not([data-fx=off]) .sk::after { animation: sk-shimmer 1.4s var(--ease-in-ou
 html[dir=rtl]:not([data-fx=off]) .sk::after { animation-name: sk-shimmer-rtl }
 @keyframes sk-shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
 @keyframes sk-shimmer-rtl { from { transform: translateX(100%) } to { transform: translateX(-100%) } }
+
+/* game feel: board effects (Phase 3). Transform and opacity only; html[data-fx=off] turns all of it off. */
+.fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4 }
+.sheen { position: absolute; left: 0; top: 0; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #fff5, #fff0); pointer-events: none; opacity: 0; transition: opacity 200ms; z-index: 1 }
+.piece.lift { transform: scale(1.08); filter: drop-shadow(0 .4rem .35rem #0007) }
+.piece.ghost { animation: ghost-out 240ms 150ms ease-in both }
+html:not([data-fx=off]) .board:not(.animate) .piece { transition: transform 120ms var(--ease-out) }
+.dot.pop, .ring.pop { animation: dot-in 80ms ease-out both }
+.flash { position: absolute; inset: 0; pointer-events: none; z-index: 1 }
+.check-flash { background: radial-gradient(circle, #ff6a4a 20%, #d3402a88 50%, transparent 74%); animation: check-pulse 600ms ease-out 2 }
+.gold-flash { background: radial-gradient(circle, #fff1b8 15%, #e8c35a99 55%, transparent 80%); animation: gold-flash 500ms ease-out both }
+.board.mate::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: radial-gradient(circle, transparent 48%, #0008 100%); animation: vignette 900ms ease-out both }
+.veil { position: absolute; inset: 0; pointer-events: none; z-index: 3; background: #8a8a8a; mix-blend-mode: saturation; opacity: 0; animation: veil-in 900ms ease-out forwards }
+.badge { position: absolute; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; z-index: 5; pointer-events: none; color: #4a330b; background: radial-gradient(circle at 35% 30%, #fffaf0, #ead9a4 60%, #b8902f); box-shadow: 0 0 0 2px #6d4d18, 0 2px 4px #0008 }
+.badge svg { width: 72%; height: 72%; fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible }
+.badge-excellent svg, .badge-good svg, .badge-book svg, .badge-inaccuracy svg, .badge-mistake svg, .badge-blunder svg, .badge-great svg { fill: none }
+.badge-blunder { color: #7a1f12 } .badge-mistake, .badge-inaccuracy { color: #6b3a0e }
+html:not([data-fx=off]) .badge { animation: badge-pop 320ms var(--ease-spring) both }
+.evalbar-white { transition: transform .45s var(--ease-spring) }
+.evalbar-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, #f1d37a88, transparent 70%); opacity: 0 }
+html:not([data-fx=off]) .evalbar-glow { animation: eval-glow 700ms ease-out both }
+@keyframes ghost-out { to { opacity: 0; transform: scale(.9) } }
+@keyframes dot-in { from { opacity: 0; transform: scale(.3) } }
+@keyframes check-pulse { 0% { opacity: .95; transform: scale(.6) } 100% { opacity: 0; transform: scale(1.25) } }
+@keyframes gold-flash { 0% { opacity: 0; transform: scale(.6) } 40% { opacity: 1 } 100% { opacity: 0; transform: scale(1.3) } }
+@keyframes vignette { from { opacity: 0 } to { opacity: 1 } }
+@keyframes veil-in { to { opacity: .55 } }
+@keyframes badge-pop { from { opacity: 0; transform: scale(.2) } to { opacity: 1; transform: scale(1) } }
+@keyframes eval-glow { 0% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes arrow-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes arrow-head { from { opacity: 0 } to { opacity: 1 } }
+@keyframes clock-pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.04) } }
+@keyframes clock-pulse-strong { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.09) } }

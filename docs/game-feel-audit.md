@@ -93,6 +93,7 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 ## Changes to the plan during the work
 
 - **Page changes** use a short CSS fade and not the View Transitions API. The API takes a still picture of the page and ignores clicks while it runs, and it left the page one step behind the address in our router.
+- **Great** is not given for simply taking back. **Brilliant** counts pieces only, not pawns, and a sacrifice may come from the engine's line or from the game itself. Checked on two famous games: 17...Be6 (Byrne against Fischer, 1956) and 10.Nxb5 (Morphy's opera game) come out as brilliant.
 - **Sound samples:** none were needed. The engine can take a recorded sound for any event later (`setSample`).
 
 ## Results
@@ -101,3 +102,4 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 |---|---|---|
 | before | 4107 KB | 80 unit, 35 browser |
 | 2. Motion and sound | 4114 KB (+7) | 93 unit, 41 browser |
+| 3. Board effects | 4120 KB (+13 in total) | 104 unit, 49 browser; 4 times slowed Chrome: 16.7 ms a frame, 95% under 17.1 ms |
