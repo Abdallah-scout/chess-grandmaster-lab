@@ -22,7 +22,7 @@ Open the link above on your device, then:
 
 The app also has an **Install** section in Settings. On an iPhone, install it before you start training: Safari can delete the data of a page you have not opened for a week, but not that of an app on the home screen.
 
-The first visit loads about 6 MB. Wait until the page has fully opened once before you go offline.
+The first visit loads about 7 MB. Wait until the page has fully opened once before you go offline.
 
 ## Run it on your own computer
 

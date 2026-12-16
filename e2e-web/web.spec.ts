@@ -37,3 +37,21 @@ test('a direct link works on the first visit', async ({ page }) => {
   await page.goto('licenses.txt'); await page.goto('play')
   await expect(page.locator('h1').first()).toBeVisible()
 })
+
+test.describe('Tunisian phone', () => {
+  test.use({ locale: 'ar-TN' })
+  test('language, Arabic letters and offline start', async ({ page, context }) => {
+    const errs = watch(page), outside: string[] = []
+    page.on('request', (r) => { const u = new URL(r.url()); if (/^http/.test(u.protocol) && !u.pathname.startsWith('/chess-grandmaster-lab/')) outside.push(r.url()) })
+    const arabic = async () => {
+      await expect(page.locator('html')).toHaveAttribute('dir', 'rtl'); await expect(page.locator('html')).toHaveAttribute('lang', 'ar-TN')
+      await expect(page.locator('h1').first()).toContainText(/[\u0600-\u06ff]{3}/)
+      await expect.poll(() => page.evaluate(async () => { await document.fonts.ready; return [...document.fonts].some((f) => f.family.includes('Plex Sans Arabic') && f.status === 'loaded') })).toBe(true)
+    }
+    await page.goto(''); await arabic()
+    await page.evaluate(() => navigator.serviceWorker.ready); await page.reload()
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
+    await context.setOffline(true); await page.reload(); await arabic(); await context.setOffline(false)
+    expect(outside).toEqual([]); expect(errs).toEqual([])
+  })
+})

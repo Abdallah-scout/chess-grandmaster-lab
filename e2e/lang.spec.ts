@@ -15,7 +15,7 @@ for (const [locale, lang, dir] of [['fr-FR', 'fr', 'ltr'], ['ar-EG', 'ar', 'rtl'
     test.setTimeout(150_000)
     const errs = watch(page), left: string[] = []
     await page.goto('/')
-    await expect(page.locator('html')).toHaveAttribute('lang', lang); await expect(page.locator('html')).toHaveAttribute('dir', dir)
+    await expect(page.locator('html')).toHaveAttribute('lang', lang === 'aeb' ? 'ar-TN' : lang); await expect(page.locator('html')).toHaveAttribute('dir', dir)
     await page.locator('input[type=number]').first().fill('1200'); await page.locator('main button.main').first().click()
     await page.locator('main a[href="/"]').first().click()
     await expect(page.locator('.plan > li').first()).toBeVisible()

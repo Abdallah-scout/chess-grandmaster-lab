@@ -37,7 +37,7 @@ export async function loadLanguage() {
       if (isRtl(l)) await import('./arabic')
     }
   } catch { useCatalog('en', { texts: {} }) }
-  document.documentElement.lang = lang
+  document.documentElement.lang = lang === 'aeb' ? 'ar-TN' : lang // screen readers know ar-TN, not aeb
   document.documentElement.dir = isRtl() ? 'rtl' : 'ltr'
 }
 export function setLanguage(l: Lang) { localStorage.setItem(KEY, l); location.reload() }
