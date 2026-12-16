@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess } from 'chess.js'
 import { parseUci, playLine } from '../core/game'
 
@@ -16,8 +17,8 @@ export function gradeLine(fen: string, sol: string[], line: string[], cands: str
   if (depth < sol.length) {
     const ms = playLine(fen, sol), want = ms[depth].san, own = line[depth] ? playLine(fen, line)[depth]?.san : null
     missed = depth % 2 === 1
-      ? own ? `You expected ${own}. The stronger defence is ${want}.` : `Your line stops before the opponent’s best reply, ${want}.`
-      : own ? (depth === 0 ? `The line starts with ${want}, not ${own}.` : `After ${ms[depth - 1].san} the follow-up is ${want}, not ${own}.`) : `The line continues with ${want}.`
+      ? own ? tr`You expected ${own}. The stronger defence is ${want}.` : tr`Your line stops before the opponent’s best reply, ${want}.`
+      : own ? (depth === 0 ? tr`The line starts with ${want}, not ${own}.` : tr`After ${ms[depth - 1].san} the follow-up is ${want}, not ${own}.`) : tr`The line continues with ${want}.`
   }
   return { candidate: cands.includes(sol[0]) ? 1 : 0, depth, accuracy: depth / sol.length, defence: replies.length ? seen / replies.length : 1, missed }
 }

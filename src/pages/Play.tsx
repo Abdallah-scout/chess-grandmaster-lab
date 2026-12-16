@@ -1,3 +1,4 @@
+import { tr, trText } from '../i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import type { Color } from 'chess.js'
@@ -12,7 +13,7 @@ import { useApp, useStudy } from '../state'
 import { Board, type Arrow } from '../ui/Board'
 import { Choice, MoveInput, MoveList, NavButtons, copy, useData, useGame, useKeys } from '../ui/parts'
 
-const TIMES = [['none', 'Untimed', 0, 0], ['1+0', 'Bullet 1+0', 1, 0], ['2+1', 'Bullet 2+1', 2, 1], ['3+2', 'Blitz 3+2', 3, 2], ['5+0', 'Blitz 5+0', 5, 0], ['10+5', 'Rapid 10+5', 10, 5], ['15+10', 'Rapid 15+10', 15, 10], ['30+20', 'Classical 30+20', 30, 20], ['custom', 'Custom', 0, 0]] as const
+const TIMES = [['none', tr`Untimed`, 0, 0], ['1+0', tr`Bullet 1+0`, 1, 0], ['2+1', tr`Bullet 2+1`, 2, 1], ['3+2', tr`Blitz 3+2`, 3, 2], ['5+0', tr`Blitz 5+0`, 5, 0], ['10+5', tr`Rapid 10+5`, 10, 5], ['15+10', tr`Rapid 15+10`, 15, 10], ['30+20', tr`Classical 30+20`, 30, 20], ['custom', tr`Custom`, 0, 0]] as const
 interface Cfg { mode: 'engine' | 'local'; style: StyleId; level: number; adaptive: boolean; color: 'w' | 'b' | 'r'; time: string; min: number; inc: number; help: boolean; fen: string }
 const DEFAULT: Cfg = { mode: 'engine', style: 'balanced', level: 4, adaptive: true, color: 'w', time: '10+5', min: 20, inc: 10, help: true, fen: '' }
 interface Live { cfg: Cfg; me: Color; pgn: string; clock: Record<Color, number> | null; inc: number }
@@ -34,7 +35,7 @@ export default function Play() {
     if (err) return say(err)
     const me: Color = c.color === 'r' ? (Math.random() < 0.5 ? 'w' : 'b') : c.color
     const t = TIMES.find((x) => x[0] === c.time)!, min = c.time === 'custom' ? c.min : t[2], inc = c.time === 'custom' ? c.inc : t[3]
-    const opp = c.mode === 'local' ? 'Player 2' : `${styleById(c.style).name}, level ${c.level}`, name = useApp.getState().profile.name || 'You'
+    const opp = c.mode === 'local' ? tr`Player 2` : tr`${styleById(c.style).name}, level ${c.level}`, name = useApp.getState().profile.name || tr`You`
     const g = new Game(fen, { Event: c.mode === 'local' ? 'Local game' : 'Training game', Date: dayOf().replaceAll('-', '.'), White: me === 'w' ? name : opp, Black: me === 'b' ? name : opp, ...(min ? { TimeControl: `${min * 60}+${inc}` } : {}) })
     setLive({ cfg: c, me, pgn: g.pgn(), clock: min ? { w: min * 60_000, b: min * 60_000 } : null, inc: inc * 1000 })
   }
@@ -49,24 +50,24 @@ export default function Play() {
   const set = (p: Partial<Cfg>) => setCfg({ ...cfg, ...p })
   return (
     <>
-      <div className="head"><div><h1>Play</h1><p>Choose an opponent and a clock. Levels are search settings, not human ratings.</p></div></div>
+      <div className="head"><div><h1>{tr`Play`}</h1><p>{tr`Choose an opponent and a clock. Levels are search settings, not human ratings.`}</p></div></div>
       <div className="work">
-        <div className="left"><div className="boardrow plain"><Board fen={cfg.fen.trim() && !fenError(cfg.fen) ? cfg.fen.trim() : START_FEN} orientation={cfg.color === 'b' ? 'b' : 'w'} label="Start position" /></div></div>
+        <div className="left"><div className="boardrow plain"><Board fen={cfg.fen.trim() && !fenError(cfg.fen) ? cfg.fen.trim() : START_FEN} orientation={cfg.color === 'b' ? 'b' : 'w'} label={tr`Start position`} /></div></div>
         <div className="right stack big">
-          <Choice label="Opponent" value={cfg.mode} onChange={(mode) => set({ mode })} options={[['engine', 'Against the computer'], ['local', 'Two players, one board']] as const} />
+          <Choice label={tr`Opponent`} value={cfg.mode} onChange={(mode) => set({ mode })} options={[['engine', tr`Against the computer`], ['local', tr`Two players, one board`]] as const} />
           {cfg.mode === 'engine' && <>
-            <div className="stack"><h2>Playing style</h2><Choice label="Style" value={cfg.style} onChange={(style) => set({ style })} options={STYLES.map((s) => [s.id, s.name] as const)} /><p className="note">{styleById(cfg.style).about}</p></div>
-            <div className="stack"><h2>Level {cfg.level}</h2><input type="range" min={1} max={10} value={cfg.level} aria-label="Level" onChange={(e) => set({ level: +e.target.value, adaptive: false })} />
-              <p className="note">{`Searches ${LEVELS[cfg.level - 1].depth} moves deep${LEVELS[cfg.level - 1].slip ? `, with a chance of an inferior choice in about ${Math.round(LEVELS[cfg.level - 1].slip * 100)}% of moves` : ''}.`}</p>
-              <label className="check"><input type="checkbox" checked={cfg.adaptive} onChange={(e) => set({ adaptive: e.target.checked, level: e.target.checked ? useApp.getState().profile.opponentLevel : cfg.level })} />Adapt the level to my results</label></div>
+            <div className="stack"><h2>{tr`Playing style`}</h2><Choice label={tr`Style`} value={cfg.style} onChange={(style) => set({ style })} options={STYLES.map((s) => [s.id, s.name] as const)} /><p className="note">{styleById(cfg.style).about}</p></div>
+            <div className="stack"><h2>{tr`Level ${cfg.level}`}</h2><input type="range" min={1} max={10} value={cfg.level} aria-label={tr`Level`} onChange={(e) => set({ level: +e.target.value, adaptive: false })} />
+              <p className="note">{tr`Searches ${LEVELS[cfg.level - 1].depth} moves deep${LEVELS[cfg.level - 1].slip ? tr`, with a chance of an inferior choice in about ${Math.round(LEVELS[cfg.level - 1].slip * 100)}% of moves` : ''}.`}</p>
+              <label className="check"><input type="checkbox" checked={cfg.adaptive} onChange={(e) => set({ adaptive: e.target.checked, level: e.target.checked ? useApp.getState().profile.opponentLevel : cfg.level })} />{tr`Adapt the level to my results`}</label></div>
           </>}
-          <div className="stack"><h2>Your colour</h2><Choice label="Colour" value={cfg.color} onChange={(color) => set({ color })} options={[['w', 'White'], ['b', 'Black'], ['r', 'Random']] as const} /></div>
-          <div className="stack"><h2>Clock</h2><Choice label="Time control" value={cfg.time} onChange={(time) => set({ time })} options={TIMES.map((t) => [t[0] as string, t[1]] as const)} />
-            {cfg.time === 'custom' && <div className="row"><label className="field"><span>Minutes</span><input type="number" min={1} max={180} value={cfg.min} onChange={(e) => set({ min: Math.max(1, Math.min(180, +e.target.value || 1)) })} /></label><label className="field"><span>Seconds per move</span><input type="number" min={0} max={60} value={cfg.inc} onChange={(e) => set({ inc: Math.max(0, Math.min(60, +e.target.value || 0)) })} /></label></div>}</div>
-          <label className="check"><input type="checkbox" checked={cfg.help} onChange={(e) => set({ help: e.target.checked })} />Allow hints and takebacks</label>
-          <details><summary>Start from another position</summary><label className="field"><span>FEN</span><input value={cfg.fen} placeholder={START_FEN} onChange={(e) => set({ fen: e.target.value })} aria-invalid={!!cfg.fen.trim() && !!fenError(cfg.fen)} /></label>{cfg.fen.trim() && fenError(cfg.fen) && <p className="note bad">{fenError(cfg.fen)}</p>}</details>
-          <div className="row"><button className="btn main" onClick={() => begin(cfg)}>Start game</button><button className="btn" disabled={!games} onClick={pressure}>Time-pressure exercise</button></div>
-          <p className="note">The exercise drops you into a position from a master game with one minute on the clock.</p>
+          <div className="stack"><h2>{tr`Your colour`}</h2><Choice label={tr`Colour`} value={cfg.color} onChange={(color) => set({ color })} options={[['w', tr`White`], ['b', tr`Black`], ['r', tr`Random`]] as const} /></div>
+          <div className="stack"><h2>{tr`Clock`}</h2><Choice label={tr`Time control`} value={cfg.time} onChange={(time) => set({ time })} options={TIMES.map((t) => [t[0] as string, t[1]] as const)} />
+            {cfg.time === 'custom' && <div className="row"><label className="field"><span>{tr`Minutes`}</span><input type="number" min={1} max={180} value={cfg.min} onChange={(e) => set({ min: Math.max(1, Math.min(180, +e.target.value || 1)) })} /></label><label className="field"><span>{tr`Seconds per move`}</span><input type="number" min={0} max={60} value={cfg.inc} onChange={(e) => set({ inc: Math.max(0, Math.min(60, +e.target.value || 0)) })} /></label></div>}</div>
+          <label className="check"><input type="checkbox" checked={cfg.help} onChange={(e) => set({ help: e.target.checked })} />{tr`Allow hints and takebacks`}</label>
+          <details><summary>{tr`Start from another position`}</summary><label className="field"><span>{tr`FEN`}</span><input value={cfg.fen} placeholder={START_FEN} onChange={(e) => set({ fen: e.target.value })} aria-invalid={!!cfg.fen.trim() && !!fenError(cfg.fen)} /></label>{cfg.fen.trim() && fenError(cfg.fen) && <p className="note bad">{fenError(cfg.fen)}</p>}</details>
+          <div className="row"><button className="btn main" onClick={() => begin(cfg)}>{tr`Start game`}</button><button className="btn" disabled={!games} onClick={pressure}>{tr`Time-pressure exercise`}</button></div>
+          <p className="note">{tr`The exercise drops you into a position from a master game with one minute on the clock.`}</p>
         </div>
       </div>
     </>
@@ -151,7 +152,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
       if (user && cfg.adaptive) {
         const last = (await db.games.orderBy('ts').reverse().filter((g) => g.source === 'arena' && g.vsLevel === cfg.level).limit(3).toArray()).reverse()
         const next = adaptLevel(cfg.level, last.map((g) => (g.result === '1/2-1/2' ? 'draw' : (g.result === '1-0') === (g.userColor === 'w') ? 'win' : 'loss')))
-        if (next !== cfg.level) { await setProfile({ opponentLevel: next }); say(`Your next opponent plays at level ${next}.`) }
+        if (next !== cfg.level) { await setProfile({ opponentLevel: next }); say(tr`Your next opponent plays at level ${next}.`) }
       }
     })()
   }, [over]) // eslint-disable-line
@@ -160,10 +161,10 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
   const resign = () => { const loser = cfg.mode === 'engine' ? me : turn; end({ result: loser === 'w' ? '0-1' : '1-0', reason: 'resignation' }) }
   const offerDraw = async () => {
     if (cfg.mode === 'local') return end({ result: '1/2-1/2', reason: 'agreement' })
-    if (game.mainline().length < 30) return say('Your opponent wants to play on. It is too early for a draw.')
+    if (game.mainline().length < 30) return say(tr`Your opponent wants to play on. It is too early for a draw.`)
     const a = await getEngine('analysis').analyse(liveFen, { depth: 12, movetime: 1000, replace: true })
     const s = a.lines[0], cp = (s?.cp ?? (s?.mate ? Math.sign(s.mate) * 999 : 0)) * (turn === me ? -1 : 1)
-    if (cp < 25) end({ result: '1/2-1/2', reason: 'agreement' }); else say('Draw declined. Your opponent likes the position.')
+    if (cp < 25) end({ result: '1/2-1/2', reason: 'agreement' }); else say(tr`Draw declined. Your opponent likes the position.`)
   }
   const takeback = () => {
     ctl.current?.abort(); game.toEnd()
@@ -183,35 +184,35 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
 
   const bottom: Color = flip ? 'b' : 'w', top = other(bottom)
   const row = (c: Color) => (
-    <div className="player"><span>{game.headers[c === 'w' ? 'White' : 'Black']}{thinking && c === turn ? <span className="note"> is thinking</span> : null}</span>
+    <div className="player"><span>{game.headers[c === 'w' ? 'White' : 'Black']}{thinking && c === turn ? <span className="note">{' '}{tr`is thinking`}</span> : null}</span>
       {clock.current && <span className={`clock${!over && started && turn === c ? ' on' : ''}${clock.current[c] < 20_000 ? ' low' : ''}`} role="timer">{fmt(clock.current[c])}</span>}</div>
   )
   const movable = over || !atLive ? null : cfg.mode === 'local' ? 'both' : me
   const claim = !outcome.over ? outcome.claimable : undefined
   const last = game.current.move
-  const result = useMemo(() => (!outcome.over ? '' : outcome.result === '1/2-1/2' ? `Draw by ${outcome.reason}.` : cfg.mode === 'engine' ? `${(outcome.result === '1-0') === (me === 'w') ? 'You won' : 'You lost'} by ${outcome.reason}.` : `${outcome.result === '1-0' ? 'White' : 'Black'} won by ${outcome.reason}.`), [over, v]) // eslint-disable-line
+  const result = useMemo(() => (!outcome.over ? '' : outcome.result === '1/2-1/2' ? tr`Draw by ${trText(outcome.reason)}.` : cfg.mode === 'engine' ? tr`${(outcome.result === '1-0') === (me === 'w') ? tr`You won` : tr`You lost`} by ${trText(outcome.reason)}.` : tr`${outcome.result === '1-0' ? tr`White` : tr`Black`} won by ${trText(outcome.reason)}.`), [over, v]) // eslint-disable-line
   return (
     <div className="work">
       <div className="left">
-        <h1 className="sr">Game in progress</h1>
+        <h1 className="sr">{tr`Game in progress`}</h1>
         {row(top)}
         <div className="boardrow plain"><Board fen={game.fen} orientation={bottom} movable={movable} onMove={mine} lastMove={last ? { from: last.from, to: last.to } : null} arrows={atLive ? tip?.arrows : []} /></div>
         {row(bottom)}
       </div>
       <div className="right">
-        {over && <div className="panel stack" role="status"><h2>{result}</h2><div className="row">{savedId && <Link className="btn main" to={`/games/${savedId}`}>Review this game</Link>}<button className="btn" onClick={onRematch}>Play again</button><button className="btn" onClick={onNew}>New opponent</button></div></div>}
-        <div className="panel stack"><MoveList game={game} v={v} onGo={(id) => { game.goTo(id); bump() }} /><NavButtons game={game} bump={bump} onFlip={() => setFlip(!flip)} />{!atLive && !over && <p className="note">You are looking at an earlier position. Go to the last move to continue.</p>}</div>
+        {over && <div className="panel stack" role="status"><h2>{result}</h2><div className="row">{savedId && <Link className="btn main" to={`/games/${savedId}`}>{tr`Review this game`}</Link>}<button className="btn" onClick={onRematch}>{tr`Play again`}</button><button className="btn" onClick={onNew}>{tr`New opponent`}</button></div></div>}
+        <div className="panel stack"><MoveList game={game} v={v} onGo={(id) => { game.goTo(id); bump() }} /><NavButtons game={game} bump={bump} onFlip={() => setFlip(!flip)} />{!atLive && !over && <p className="note">{tr`You are looking at an earlier position. Go to the last move to continue.`}</p>}</div>
         {!over && <div className="panel stack">
           <MoveInput onSan={mine} disabled={!movable || (cfg.mode === 'engine' && turn !== me)} />
           <div className="row">
-            {cfg.help && <><button className="btn" onClick={takeback} disabled={!started}>Undo move</button><button className="btn" onClick={redo} disabled={!undone.current.length}>Redo move</button>{cfg.mode === 'engine' && <button className="btn" onClick={askHint} disabled={turn !== me || tip?.step === 2}>{tip ? 'Show the move' : 'Hint'}</button>}</>}
-            {claim && <button className="btn main" onClick={() => end({ result: '1/2-1/2', reason: claim })}>Claim draw ({claim})</button>}
-            <button className="btn" onClick={offerDraw}>Offer draw</button><button className="btn danger" onClick={resign}>Resign</button>
+            {cfg.help && <><button className="btn" onClick={takeback} disabled={!started}>{tr`Undo move`}</button><button className="btn" onClick={redo} disabled={!undone.current.length}>{tr`Redo move`}</button>{cfg.mode === 'engine' && <button className="btn" onClick={askHint} disabled={turn !== me || tip?.step === 2}>{tip ? tr`Show the move` : tr`Hint`}</button>}</>}
+            {claim && <button className="btn main" onClick={() => end({ result: '1/2-1/2', reason: claim })}>{tr`Claim draw (${trText(claim)})`}</button>}
+            <button className="btn" onClick={offerDraw}>{tr`Offer draw`}</button><button className="btn danger" onClick={resign}>{tr`Resign`}</button>
           </div>
           {tip && <p className="feedback mid">{tip.text}</p>}
-          {err && <div className="feedback bad" role="alert"><p>{err}</p><button className="btn" onClick={() => setErr(null)}>Restart the opponent</button></div>}
+          {err && <div className="feedback bad" role="alert"><p>{err}</p><button className="btn" onClick={() => setErr(null)}>{tr`Restart the opponent`}</button></div>}
         </div>}
-        <div className="row"><button className="btn" onClick={() => copy(game.pgn())}>Copy PGN</button><button className="btn" onClick={() => copy(game.fen)}>Copy FEN</button>{over && <Link className="btn" to={`/analysis?fen=${encodeURIComponent(game.fen)}`}>Analyse this position</Link>}</div>
+        <div className="row"><button className="btn" onClick={() => copy(game.pgn())}>{tr`Copy PGN`}</button><button className="btn" onClick={() => copy(game.fen)}>{tr`Copy FEN`}</button>{over && <Link className="btn" to={`/analysis?fen=${encodeURIComponent(game.fen)}`}>{tr`Analyse this position`}</Link>}</div>
       </div>
     </div>
   )

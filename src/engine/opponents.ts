@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess, type Color, type Move, type Square } from 'chess.js'
 import { playLine, positionKey, turnOf } from '../core/game'
 import { OPENINGS } from '../data/openings'
@@ -12,13 +13,13 @@ export interface Style { id: StyleId; name: string; about: string; weights: Weig
 
 const near = (t: number) => (o: { sharp: number }) => 1 / (1 + Math.abs(o.sharp - t))
 export const STYLES: Style[] = [
-  { id: 'balanced', name: 'Balanced', about: 'Plays the move the engine rates highest within its level. No preferences.', weights: W0, book: () => 1, bookPlies: 12, phase: { opening: 0, middle: 0, end: 0 } },
-  { id: 'attacker', name: 'Attacker', about: 'Brings pieces toward your king, pushes pawns at it and gives material for open lines.', weights: { ...W0, check: 40, kingZone: 16, pawnStorm: 22, sacrifice: 35, trade: -25, mobility: 1 }, book: near(9), bookPlies: 14, phase: { opening: 0, middle: 1, end: -2 } },
-  { id: 'defender', name: 'Defender', about: 'Keeps the king covered, trades when under pressure and waits for you to overreach.', weights: { ...W0, trade: 28, kingSafety: 18, retreat: 8, quiet: 8, sacrifice: -50 }, book: near(2), bookPlies: 14, phase: { opening: 0, middle: 1, end: 0 } },
-  { id: 'positional', name: 'Strategist', about: 'Improves pieces, controls the centre and avoids forcing play.', weights: { ...W0, centre: 12, quiet: 22, mobility: 3, check: -15, sacrifice: -15 }, book: near(3), bookPlies: 16, phase: { opening: 0, middle: 0, end: 1 } },
-  { id: 'tactical', name: 'Tactician', about: 'Prefers checks, captures and threats, and steers into complicated positions.', weights: { ...W0, check: 25, capture: 18, sacrifice: 20, mobility: 4, trade: -20 }, book: near(8), bookPlies: 10, phase: { opening: 0, middle: 2, end: -1 } },
-  { id: 'endgame', name: 'Endgame specialist', about: 'Trades queens and pieces early and becomes much stronger once the board empties.', weights: { ...W0, trade: 45, capture: 6, quiet: 4 }, book: near(2), bookPlies: 10, phase: { opening: -1, middle: -1, end: 5 } },
-  { id: 'opening', name: 'Opening specialist', about: 'Knows its theory deep into the game and is sharpest in the first twenty moves.', weights: { ...W0, centre: 8, mobility: 2 }, book: () => 1, bookPlies: 30, phase: { opening: 4, middle: 0, end: -2 } },
+  { id: 'balanced', name: tr`Balanced`, about: tr`Plays the move the engine rates highest within its level. No preferences.`, weights: W0, book: () => 1, bookPlies: 12, phase: { opening: 0, middle: 0, end: 0 } },
+  { id: 'attacker', name: tr`Attacker`, about: tr`Brings pieces toward your king, pushes pawns at it and gives material for open lines.`, weights: { ...W0, check: 40, kingZone: 16, pawnStorm: 22, sacrifice: 35, trade: -25, mobility: 1 }, book: near(9), bookPlies: 14, phase: { opening: 0, middle: 1, end: -2 } },
+  { id: 'defender', name: tr`Defender`, about: tr`Keeps the king covered, trades when under pressure and waits for you to overreach.`, weights: { ...W0, trade: 28, kingSafety: 18, retreat: 8, quiet: 8, sacrifice: -50 }, book: near(2), bookPlies: 14, phase: { opening: 0, middle: 1, end: 0 } },
+  { id: 'positional', name: tr`Strategist`, about: tr`Improves pieces, controls the centre and avoids forcing play.`, weights: { ...W0, centre: 12, quiet: 22, mobility: 3, check: -15, sacrifice: -15 }, book: near(3), bookPlies: 16, phase: { opening: 0, middle: 0, end: 1 } },
+  { id: 'tactical', name: tr`Tactician`, about: tr`Prefers checks, captures and threats, and steers into complicated positions.`, weights: { ...W0, check: 25, capture: 18, sacrifice: 20, mobility: 4, trade: -20 }, book: near(8), bookPlies: 10, phase: { opening: 0, middle: 2, end: -1 } },
+  { id: 'endgame', name: tr`Endgame specialist`, about: tr`Trades queens and pieces early and becomes much stronger once the board empties.`, weights: { ...W0, trade: 45, capture: 6, quiet: 4 }, book: near(2), bookPlies: 10, phase: { opening: -1, middle: -1, end: 5 } },
+  { id: 'opening', name: tr`Opening specialist`, about: tr`Knows its theory deep into the game and is sharpest in the first twenty moves.`, weights: { ...W0, centre: 8, mobility: 2 }, book: () => 1, bookPlies: 30, phase: { opening: 4, middle: 0, end: -2 } },
 ]
 export const styleById = (id: StyleId) => STYLES.find((s) => s.id === id) ?? STYLES[0]
 
@@ -152,5 +153,5 @@ export function adaptLevel(level: number, recent: ('win' | 'draw' | 'loss')[]): 
   if (last.length >= 2 && pts <= -2) return Math.max(1, level - 1)
   return level
 }
-export const colorName = (c: Color) => (c === 'w' ? 'White' : 'Black')
+export const colorName = (c: Color) => (c === 'w' ? tr`White` : tr`Black`)
 export const sideToMove = (fen: string) => colorName(turnOf(fen))

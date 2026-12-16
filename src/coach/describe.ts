@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess, type Color, type Move, type Square } from 'chess.js'
 import { other, playLine } from '../core/game'
 import { PIECE, VAL, exchangeGain, fileOf, files, hanging, outposts, passTurn, pawnStructure, pieces, pins, relRank } from './features'
@@ -43,50 +44,50 @@ function passesThrough(from: string, via: string) {
 }
 
 export const MOTIF_TEXT: Record<Motif, string> = {
-  mate: 'gives checkmate', fork: 'attacks two targets at once', pin: 'creates a pin', discoveredAttack: 'uncovers an attack', hangingPiece: 'wins material that was not sufficiently protected',
-  backRankMate: 'uses the weak back rank', promotion: 'promotes a pawn', capture: 'exchanges',
+  mate: tr`gives checkmate`, fork: tr`attacks two targets at once`, pin: tr`creates a pin`, discoveredAttack: tr`uncovers an attack`, hangingPiece: tr`wins material that was not sufficiently protected`,
+  backRankMate: tr`uses the weak back rank`, promotion: tr`promotes a pawn`, capture: 'exchanges',
 }
-export const list = (a: string[]) => (a.length <= 1 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`)
+export const list = (a: string[]) => (a.length <= 1 ? a.join('') : tr`${a.slice(0, -1).join(', ')} and ${a.at(-1)}`)
 
 /** Purpose of a move in words. Every statement comes from a board check, not from guesswork. */
 export function describeMove(m: Move): string[] {
   const out: string[] = []
   const mot = moveMotifs(m), foe = other(m.color), after = new Chess(m.after)
-  if (mot.includes('mate')) return [`${m.san} is checkmate.`]
-  if (m.isKingsideCastle() || m.isQueensideCastle()) out.push('It brings the king to safety and connects the rooks.')
-  if (mot.includes('hangingPiece')) out.push(`It captures the ${PIECE[m.captured!]} on ${m.to}, which was not sufficiently protected.`)
-  else if (m.captured) out.push(`It ${VAL[m.piece] > VAL[m.captured] + 1 && after.isAttacked(m.to, foe) ? `gives up the ${PIECE[m.piece]} for the ${PIECE[m.captured]} on ${m.to}` : `exchanges on ${m.to}`}.`)
-  if (m.promotion) out.push(`The pawn becomes a ${PIECE[m.promotion]}.`)
-  if (mot.includes('fork')) out.push(`The ${PIECE[m.promotion ?? m.piece]} on ${m.to} attacks ${list(targets(m.after, m.to).map((t) => `the ${PIECE[t.type as 'p']} on ${t.square}`))} at the same time.`)
-  if (m.san.includes('+')) out.push('It comes with check, which limits the replies.')
+  if (mot.includes('mate')) return [tr`${m.san} is checkmate.`]
+  if (m.isKingsideCastle() || m.isQueensideCastle()) out.push(tr`It brings the king to safety and connects the rooks.`)
+  if (mot.includes('hangingPiece')) out.push(tr`It captures the ${PIECE[m.captured!]} on ${m.to}, which was not sufficiently protected.`)
+  else if (m.captured) out.push(tr`It ${VAL[m.piece] > VAL[m.captured] + 1 && after.isAttacked(m.to, foe) ? tr`gives up the ${PIECE[m.piece]} for the ${PIECE[m.captured]} on ${m.to}` : tr`exchanges on ${m.to}`}.`)
+  if (m.promotion) out.push(tr`The pawn becomes a ${PIECE[m.promotion]}.`)
+  if (mot.includes('fork')) out.push(tr`The ${PIECE[m.promotion ?? m.piece]} on ${m.to} attacks ${list(targets(m.after, m.to).map((t) => tr`the ${PIECE[t.type as 'p']} on ${t.square}`))} at the same time.`)
+  if (m.san.includes('+')) out.push(tr`It comes with check, which limits the replies.`)
   if (mot.includes('pin')) {
     const p = pins(m.after).find((x) => x.by === m.to && x.color === foe)
-    if (p) out.push(`It pins the piece on ${p.pinned} to the ${PIECE[after.get(p.to)!.type]} on ${p.to}.`)
+    if (p) out.push(tr`It pins the piece on ${p.pinned} to the ${PIECE[after.get(p.to)!.type]} on ${p.to}.`)
   }
-  if (mot.includes('discoveredAttack')) out.push('By moving away it opens a line for a piece behind it.')
+  if (mot.includes('discoveredAttack')) out.push(tr`By moving away it opens a line for a piece behind it.`)
   const hungBefore = hanging(m.before, m.color), hungAfter = new Set(hanging(m.after, m.color).map((h) => h.square))
   const saved = hungBefore.find((h) => h.square !== m.from && !hungAfter.has(h.square))
-  if (saved) out.push(`It protects the ${PIECE[saved.type]} on ${saved.square}.`)
-  if (hungBefore.some((h) => h.square === m.from) && !hungAfter.has(m.to)) out.push(`It moves the attacked ${PIECE[m.piece]} out of danger.`)
+  if (saved) out.push(tr`It protects the ${PIECE[saved.type]} on ${saved.square}.`)
+  if (hungBefore.some((h) => h.square === m.from) && !hungAfter.has(m.to)) out.push(tr`It moves the attacked ${PIECE[m.piece]} out of danger.`)
   const t = mot.includes('fork') ? null : threatens(m)
   if (t) out.push(t)
-  if (!m.captured && (m.piece === 'n' || m.piece === 'b') && relRank(m.from, m.color) === 1 && relRank(m.to, m.color) > 1) out.push(`It develops the ${PIECE[m.piece]}.`)
-  if ((m.piece === 'n' || m.piece === 'b') && outposts(m.after, m.color).some((o) => o.square === m.to)) out.push(`${m.to} is an outpost: no enemy pawn can chase the ${PIECE[m.piece]} away.`)
+  if (!m.captured && (m.piece === 'n' || m.piece === 'b') && relRank(m.from, m.color) === 1 && relRank(m.to, m.color) > 1) out.push(tr`It develops the ${PIECE[m.piece]}.`)
+  if ((m.piece === 'n' || m.piece === 'b') && outposts(m.after, m.color).some((o) => o.square === m.to)) out.push(tr`${m.to} is an outpost: no enemy pawn can chase the ${PIECE[m.piece]} away.`)
   if (m.piece === 'r') {
     const f = files(m.after), l = m.to[0]
     if (m.from[0] !== l) {
-      if (f.open.includes(l)) out.push(`The rook takes the open ${l}-file.`)
-      else if (f.half[m.color].includes(l)) out.push(targets(m.after, m.to).some((t) => t.type === 'p' && t.square[0] === l) ? `The rook goes to the half-open ${l}-file and looks at the pawn there.` : `The rook goes to the half-open ${l}-file.`)
+      if (f.open.includes(l)) out.push(tr`The rook takes the open ${l}-file.`)
+      else if (f.half[m.color].includes(l)) out.push(targets(m.after, m.to).some((t) => t.type === 'p' && t.square[0] === l) ? tr`The rook goes to the half-open ${l}-file and looks at the pawn there.` : tr`The rook goes to the half-open ${l}-file.`)
     }
-    if (relRank(m.to, m.color) === 7 && relRank(m.from, m.color) !== 7) out.push('A rook on the seventh rank attacks pawns from behind and confines the king.')
+    if (relRank(m.to, m.color) === 7 && relRank(m.from, m.color) !== 7) out.push(tr`A rook on the seventh rank attacks pawns from behind and confines the king.`)
   }
   if (m.piece === 'p' && !m.promotion) {
-    if (pawnStructure(m.after, m.color).passed.includes(m.to)) out.push(`The passed pawn advances to ${m.to}.`)
-    else if (!m.captured && pieces(after).some((p) => p.color === foe && p.type === 'p' && after.attackers(p.square, m.color).includes(m.to))) out.push('It is a pawn break: it challenges the enemy pawns and opens lines.')
-    else if (!m.captured && 'de'.includes(m.to[0]) && '45'.includes(m.to[1])) out.push('It takes space in the centre.')
+    if (pawnStructure(m.after, m.color).passed.includes(m.to)) out.push(tr`The passed pawn advances to ${m.to}.`)
+    else if (!m.captured && pieces(after).some((p) => p.color === foe && p.type === 'p' && after.attackers(p.square, m.color).includes(m.to))) out.push(tr`It is a pawn break: it challenges the enemy pawns and opens lines.`)
+    else if (!m.captured && 'de'.includes(m.to[0]) && '45'.includes(m.to[1])) out.push(tr`It takes space in the centre.`)
   }
-  if (m.piece === 'k' && !out.length && pieces(after).filter((p) => p.type !== 'p' && p.type !== 'k').length <= 4) out.push('In the endgame the king is a fighting piece, and this brings it into play.')
-  if (!out.length) out.push(`It repositions the ${PIECE[m.piece]} without forcing matters.`)
+  if (m.piece === 'k' && !out.length && pieces(after).filter((p) => p.type !== 'p' && p.type !== 'k').length <= 4) out.push(tr`In the endgame the king is a fighting piece, and this brings it into play.`)
+  if (!out.length) out.push(tr`It repositions the ${PIECE[m.piece]} without forcing matters.`)
   return out
 }
 
@@ -95,10 +96,10 @@ function threatens(m: Move): string | null {
   const p = passTurn(m.after)
   if (!p) return null
   const mate = new Chess(p).moves({ verbose: true }).find((x) => x.san.endsWith('#'))
-  if (mate) return `It threatens mate with ${mate.san}.`
+  if (mate) return tr`It threatens mate with ${mate.san}.`
   const before = new Set(hanging(m.before, other(m.color)).map((h) => h.square))
   const h = hanging(m.after, other(m.color)).find((x) => !before.has(x.square) && x.type !== 'p')
-  return h ? `It threatens the ${PIECE[h.type]} on ${h.square}.` : null
+  return h ? tr`It threatens the ${PIECE[h.type]} on ${h.square}.` : null
 }
 
 /** Motifs that appear for the side to move within a line. */

@@ -1,6 +1,8 @@
 # Chess Grandmaster Lab
 
-**Learn chess for free, on your phone or computer.** This project is for everyone who wants to improve but cannot pay for a course. No account, no ads, no payments. After the first visit it also works without internet.
+**English** | [Français](README.fr.md) | [العربية](README.ar.md) | [تونسي](README.aeb.md)
+
+**Learn chess for free, on your phone or computer.** This project is for everyone who wants to improve but cannot pay for a course. No account, no ads, no payments. After the first visit it also works without internet. In English, French, Arabic and Tunisian.
 
 ### [Open the app](https://abdallah-scout.github.io/chess-grandmaster-lab/)
 
@@ -88,6 +90,7 @@ The key stays in the local server and never reaches the browser. Never share or 
 | `npm test` | unit and engine tests |
 | `npm run test:e2e` | browser tests on the last build, with your installed Chrome. For Firefox: `npx playwright install firefox`, then set `BROWSER=firefox` and add `-- --project=desktop` |
 | `npm run build:web`, `npm run test:web` | build and test the web version that GitHub Pages serves |
+| `npm run i18n` | check the translations |
 | `npm run lint` | static checks |
 | `npm run data:*` | rebuild or verify the bundled training data (not needed for normal use) |
 
@@ -100,12 +103,12 @@ The key stays in the local server and never reaches the browser. Never share or 
 
 ## Help and contribute
 
-Found a mistake in a lesson, or something that does not work? Open an issue under **Issues**. Corrections from strong players are very welcome: the lessons were checked with an engine and endgame tablebases, but no titled player has reviewed them yet.
+Found a mistake in a lesson, or something that does not work? Open an issue under **Issues**. Corrections from strong players and native speakers are very welcome ([how to correct a translation](docs/TRANSLATING.md)): the lessons were checked with an engine and endgame tablebases, but no titled player has reviewed them yet.
 
 To publish your own copy, fork the project and choose **GitHub Actions** under Settings, Pages. Every change on `main` is then tested and published.
 
 ## Author and license
 
-A project by [Abdallah-scout](https://github.com/Abdallah-scout), built with the help of Claude Code.
+A project by **Abdallah Djarraya** ([@Abdallah-scout](https://github.com/Abdallah-scout)), built with the help of Claude Code.
 
 [GPL-3.0 or later](LICENSE). You may use, share and change the app for free. If you pass on a changed version, it must stay free under the same license, with its source code. The chess engine is [Stockfish](https://stockfishchess.org), the puzzles come from the [Lichess open database](https://database.lichess.org). All parts: [THIRD_PARTY.md](THIRD_PARTY.md). How it is built: [architecture and roadmap](docs/ARCHITECTURE.md).

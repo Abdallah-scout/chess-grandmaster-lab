@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import Dexie, { type EntityTable } from 'dexie'
 import type { Color } from 'chess.js'
 import { DEFAULT_THRESHOLDS, type Thresholds } from '../engine/classify'
@@ -8,8 +9,8 @@ import type { Card } from '../training/srs'
 
 export type Skill = 'tactics' | 'calculation' | 'strategy' | 'opening' | 'endgame' | 'visualization' | 'time' | 'practical' | 'analysis'
 export const SKILLS: Record<Skill, string> = {
-  tactics: 'Tactical vision', calculation: 'Calculation', strategy: 'Strategic understanding', opening: 'Opening preparation', endgame: 'Endgame knowledge',
-  visualization: 'Visualization', time: 'Time management', practical: 'Practical decisions', analysis: 'Game analysis',
+  tactics: tr`Tactical vision`, calculation: tr`Calculation`, strategy: tr`Strategic understanding`, opening: tr`Opening preparation`, endgame: tr`Endgame knowledge`,
+  visualization: tr`Visualization`, time: tr`Time management`, practical: tr`Practical decisions`, analysis: tr`Game analysis`,
 }
 
 export interface Profile {

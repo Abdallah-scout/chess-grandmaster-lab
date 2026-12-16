@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { addDays, db, dayOf, type DayPlan, type SavedGame, type StudyTime, type Attempt } from '../db/db'
 import { makePlan, programById, programDay, type ActivityId, type PlanBlock } from './plan'
 import { themeLabel } from './puzzles'
@@ -22,8 +23,8 @@ export async function buildPlan(minutes: number, day = dayOf()): Promise<DayPlan
     minutes: active?.revision ? Math.round(m * 0.8) : m, day, skills: skillStats(as), themes: themeStats(as).filter((t) => !t.key.includes(':')), due: await db.cards.where('due').belowOrEqual(Date.now()).count(),
     unreviewedGames: games.filter((g) => g.userColor && !g.review).length, recent, focus: active?.phase.focus, rest: active?.rest, motifLabel: themeLabel,
   })
-  if (active?.revision && !active.rest) blocks.forEach((b) => { b.objective = `Revision week. ${b.objective}` })
-  if (active?.assessment) blocks.unshift({ id: `${day}-assessment`, activity: 'rest', minutes: 0, title: 'Repeat the assessment', objective: 'Compare yourself with four weeks ago.', why: 'Every fourth week the program checks whether the focus is right.', to: '/assessment', measure: 'The same four areas as at the start', next: 'The result moves the priorities of the coming weeks.', done: false })
+  if (active?.revision && !active.rest) blocks.forEach((b) => { b.objective = tr`Revision week. ${b.objective}` })
+  if (active?.assessment) blocks.unshift({ id: `${day}-assessment`, activity: 'rest', minutes: 0, title: tr`Repeat the assessment`, objective: tr`Compare yourself with four weeks ago.`, why: tr`Every fourth week the program checks whether the focus is right.`, to: '/assessment', measure: tr`The same four areas as at the start`, next: tr`The result moves the priorities of the coming weeks.`, done: false })
   return { day, minutes: m, blocks }
 }
 /** Today's plan is made once and then kept, so it does not change under your hands. */

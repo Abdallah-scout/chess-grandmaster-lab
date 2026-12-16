@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import type { Attempt, Skill } from '../db/db'
 import { SKILLS } from '../db/db'
 
@@ -50,5 +51,5 @@ export function strengthRange(declared: number | null, puzzle: { r: number; rd: 
   const mid = declared === null ? p : use ? 0.7 * declared + 0.3 * p : declared
   const half = declared === null ? 150 + puzzle.rd : use ? 125 : 175
   const r = (x: number) => Math.round(x / 25) * 25
-  return { low: r(mid - half), high: r(mid + half), basis: declared === null ? `${puzzleAttempts} rated puzzles` : use ? `your entered rating and ${puzzleAttempts} rated puzzles` : 'the rating you entered' }
+  return { low: r(mid - half), high: r(mid + half), basis: declared === null ? tr`${puzzleAttempts} rated puzzles` : use ? tr`your entered rating and ${puzzleAttempts} rated puzzles` : tr`the rating you entered` }
 }

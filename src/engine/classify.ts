@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import type { Color } from 'chess.js'
 import { forWhite, toCp, winPct, type Analysis, type Score } from './uci'
 
@@ -7,8 +8,8 @@ export interface Thresholds { excellent: number; good: number; inaccuracy: numbe
 export const DEFAULT_THRESHOLDS: Thresholds = { excellent: 2, good: 5, inaccuracy: 10, mistake: 20 }
 export const GRADES: Grade[] = ['best', 'excellent', 'good', 'inaccuracy', 'mistake', 'blunder']
 export const GRADE_INFO: Record<Grade, { label: string; mark: string; nag?: number }> = {
-  best: { label: 'Best', mark: '★' }, excellent: { label: 'Excellent', mark: '✓' }, good: { label: 'Good', mark: '·' },
-  inaccuracy: { label: 'Inaccuracy', mark: '?!', nag: 6 }, mistake: { label: 'Mistake', mark: '?', nag: 2 }, blunder: { label: 'Blunder', mark: '??', nag: 4 },
+  best: { label: tr`Best`, mark: '★' }, excellent: { label: tr`Excellent`, mark: '✓' }, good: { label: tr`Good`, mark: '·' },
+  inaccuracy: { label: tr`Inaccuracy`, mark: '?!', nag: 6 }, mistake: { label: tr`Mistake`, mark: '?', nag: 2 }, blunder: { label: tr`Blunder`, mark: '??', nag: 4 },
 }
 export const isError = (g: Grade) => g === 'inaccuracy' || g === 'mistake' || g === 'blunder'
 

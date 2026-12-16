@@ -2,7 +2,7 @@
 :root {
   --ground: #121413; --panel: #1a1d1b; --raised: #242825; --line: #353a36; --ivory: #ece7da; --muted: #a9ab9e; --brass: #c9a75c; --brass-dim: #7d6a3e;
   --felt: #7fb394; --felt-bg: #1c2d24; --ox: #e08b74; --ox-bg: #35201b; --amber: #e0b45c; --amber-bg: #322917;
-  --r: 6px; --gap: 1rem; --serif: 'Alegreya', Georgia, serif; --sans: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --r: 6px; --gap: 1rem; --serif: 'Alegreya', 'Markazi Text', Georgia, serif; --sans: 'Alegreya Sans', 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif;
   color-scheme: dark; font-family: var(--sans); font-size: 17.5px; line-height: 1.5; color: var(--ivory); background: var(--ground);
 }
 * { box-sizing: border-box }
@@ -18,7 +18,7 @@ button, input, select, textarea { font: inherit; color: inherit }
 
 /* shell */
 .shell { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); min-height: 100dvh }
-.side { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 1.2rem .8rem; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 1.1rem }
+.side { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 1.2rem .8rem; border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; gap: 1.1rem }
 .brand { display: flex; align-items: center; gap: .6rem; padding: 0 .5rem; color: inherit; text-decoration: none; font: 700 1.1rem/1.1 var(--serif) }
 .brand img { width: 2.1rem }
 .side nav { display: grid; gap: 1rem }
@@ -98,9 +98,9 @@ label.field { display: grid; gap: .2rem } label.field > span { color: var(--mute
 /* notation */
 .moves { max-height: 19rem; overflow-y: auto; font-family: var(--serif); line-height: 1.75; position: relative }
 .mv, .pvm { background: none; border: 0; padding: .05rem .28rem; cursor: pointer; border-radius: 4px; font-family: var(--serif) } .mv:hover, .pvm:hover { background: var(--raised) }
-.mv i, .pvm i { color: var(--muted); font-style: normal; margin-right: .2rem; font-variant-numeric: lining-nums } .mv[aria-current] { background: var(--brass); color: #17150e } .mv[aria-current] i { color: inherit }
+.mv i, .pvm i { color: var(--muted); font-style: normal; margin-inline-end: .2rem; font-variant-numeric: lining-nums } .mv[aria-current] { background: var(--brass); color: #17150e } .mv[aria-current] i { color: inherit }
 .mv b { margin-left: .08rem } .g-inaccuracy:not([aria-current]) { color: var(--amber) } .g-mistake:not([aria-current]), .g-blunder:not([aria-current]) { color: var(--ox) }
-.variation { display: block; margin-left: .8rem; padding-left: .6rem; border-left: 2px solid var(--line); font-size: .94em } .comment { color: var(--muted); padding: 0 .3rem; font-style: italic }
+.variation { display: block; margin-inline-start: .8rem; padding-inline-start: .6rem; border-inline-start: 2px solid var(--line); font-size: .94em } .comment { color: var(--muted); padding: 0 .3rem; font-style: italic }
 .lines { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem } .lines li { display: grid; grid-template-columns: 4rem 1fr; gap: .4rem; align-items: start } .score { font-weight: 700; font-variant-numeric: tabular-nums lining-nums; padding: .1rem 0 }
 .moveinput { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center } .moveinput input { max-width: 13rem }
 
@@ -108,10 +108,10 @@ label.field { display: grid; gap: .2rem } label.field > span { color: var(--mute
 .feedback { border-radius: var(--r); padding: .7rem .9rem; background: var(--raised) } .feedback.good { background: var(--felt-bg) } .feedback.good b { color: var(--felt) } .feedback.bad { background: var(--ox-bg) } .feedback.bad b { color: var(--ox) } .feedback.mid { background: var(--amber-bg) } .feedback.mid b { color: var(--amber) } .feedback p { margin: .15rem 0 0 }
 .meter-head { display: flex; justify-content: space-between; gap: .6rem } .meter-track { height: .42rem; background: var(--raised); border-radius: 3px; overflow: hidden } .meter-track div { height: 100%; background: var(--brass); border-radius: 0 3px 3px 0 } .meter-track .good { background: var(--felt) } .meter-track .bad { background: var(--ox) }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1.1rem 1.4rem; margin: 0 } .stats dt { color: var(--muted) } .stats dd { margin: 0; font: 700 1.55rem/1.15 var(--serif); font-variant-numeric: lining-nums } .stats small { display: block; font: 400 .88rem/1.3 var(--sans); color: var(--muted) }
-table { width: 100%; border-collapse: collapse } th { text-align: left; font-weight: 500; color: var(--muted) } th, td { padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); vertical-align: top } td.num, th.num { text-align: right; font-variant-numeric: tabular-nums lining-nums } .scroll { overflow-x: auto }
+table { width: 100%; border-collapse: collapse } th { text-align: start; font-weight: 500; color: var(--muted) } th, td { padding-block: .4rem; padding-inline: 0 .5rem; border-bottom: 1px solid var(--line); vertical-align: top } td.num, th.num { text-align: end; font-variant-numeric: tabular-nums lining-nums } .scroll { overflow-x: auto }
 .plan { list-style: none; counter-reset: s; padding: 0; margin: 0 } .plan > li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .2rem .7rem; padding: .75rem 0; border-top: 1px solid var(--line) } .plan > li:first-child { border-top: 0 } .plan > li::before { content: counter(s); font: 700 1.5rem/1.2 var(--serif); color: var(--brass) } .plan > li.done { opacity: .6 } .plan h3 { display: flex; gap: .6rem; flex-wrap: wrap; align-items: baseline } .plan h3 .num { color: var(--muted); font: 400 1rem var(--sans) }
 .list { list-style: none; padding: 0; margin: 0 } .list > li { border-top: 1px solid var(--line) } .list > li:first-child { border-top: 0 }
-.item { display: flex; justify-content: space-between; align-items: center; gap: .8rem; width: 100%; text-align: left; background: none; border: 0; padding: .55rem .3rem; cursor: pointer; color: inherit; text-decoration: none } .item:hover { background: var(--raised) } .item[aria-current=true] { color: var(--brass) }
+.item { display: flex; justify-content: space-between; align-items: center; gap: .8rem; width: 100%; text-align: start; background: none; border: 0; padding: .55rem .3rem; cursor: pointer; color: inherit; text-decoration: none } .item:hover { background: var(--raised) } .item[aria-current=true] { color: var(--brass) }
 .item small { color: var(--muted); display: block } .tag { font-size: .88rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; white-space: nowrap }
 .task { font: 500 1.25rem/1.35 var(--serif) } details summary { cursor: pointer; color: var(--brass) }
 .coach-sec { border-top: 1px solid var(--line); padding: .7rem 0 } .coach-sec:first-child { border-top: 0; padding-top: 0 } .coach-sec h3 { margin-bottom: .2rem }
@@ -133,3 +133,15 @@ dl.lesson { margin: 0; display: grid; gap: .1rem } dl.lesson dt { color: var(--m
 progress { accent-color: var(--brass) }
 .work.today { --top: 12rem } .head ~ .work, .head ~ .boardwork .work { --top: 10.5rem } .row ~ .work, .tabs ~ .work, .head ~ div + .work { --top: 14rem }
 .plan .stack { align-content: start } .steps + .stack { align-content: start }
+
+/* languages. Boards, moves and engine lines always run from left to right. */
+.side .lang { padding: 0 .6rem; margin-top: auto } .lang select { max-width: 14rem }
+[dir=rtl] { line-height: 1.65 }
+[dir=rtl] h1, [dir=rtl] h2, [dir=rtl] h3 { line-height: 1.3; font-size-adjust: none }
+[dir=rtl] h1 { font-size: 2.5rem } [dir=rtl] h2 { font-size: 1.6rem } [dir=rtl] h3 { font-size: 1.3rem }
+[dir=rtl] .side h2 { font-size: 1rem }
+[dir=rtl] .comment, [dir=rtl] em { font-style: normal }
+[dir=rtl] :is(.boardrow, .moves, .lines, .pv, .navs) { direction: ltr }
+[dir=rtl] .pv { text-align: right }
+@media (max-width: 720px) { [dir=rtl] h1 { font-size: 1.95rem } }
+[dir=rtl] .moves:not(:has(.mv)) { direction: rtl } [dir=rtl] .comment { unicode-bidi: plaintext }

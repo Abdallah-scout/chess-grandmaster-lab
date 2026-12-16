@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import type { Stat } from './skills'
 import { priority } from './skills'
 
@@ -7,32 +8,32 @@ export interface Puzzle { id: string; fen: string; moves: string[]; rating: numb
 export const toPuzzle = (r: RawPuzzle): Puzzle => ({ id: r[0], fen: r[1], moves: r[2].split(' '), rating: r[3], themes: r[4] ? r[4].split(' ') : [], opening: r[5] })
 
 export const THEMES: Record<string, { label: string; tip: string; group: string }> = {
-  fork: { label: 'Forks and double attacks', tip: 'One move, two targets.', group: 'Attack' },
-  pin: { label: 'Pins', tip: 'A pinned piece does not protect anything.', group: 'Attack' },
-  skewer: { label: 'Skewers', tip: 'Attack the valuable piece in front, take the one behind.', group: 'Attack' },
-  discoveredAttack: { label: 'Discovered attacks', tip: 'Which piece opens a line by moving away?', group: 'Attack' },
-  doubleCheck: { label: 'Double check', tip: 'The king must move. Nothing else helps.', group: 'Attack' },
-  xRayAttack: { label: 'X-ray attacks', tip: 'Look through pieces along the line.', group: 'Attack' },
-  hangingPiece: { label: 'Loose pieces', tip: 'Count attackers and defenders.', group: 'Attack' },
-  trappedPiece: { label: 'Trapped pieces', tip: 'Which piece has no safe square?', group: 'Attack' },
-  deflection: { label: 'Deflection and overloading', tip: 'A defender with two duties cannot do both.', group: 'Removing defenders' },
-  attraction: { label: 'Decoy and attraction', tip: 'Force a piece onto a bad square.', group: 'Removing defenders' },
-  capturingDefender: { label: 'Removing the defender', tip: 'What holds the position together? Take it.', group: 'Removing defenders' },
-  interference: { label: 'Interference', tip: 'Cut the line between two defenders.', group: 'Removing defenders' },
-  clearance: { label: 'Clearance sacrifices', tip: 'Your own piece is in the way. Move it with tempo.', group: 'Removing defenders' },
-  intermezzo: { label: 'Zwischenzug', tip: 'Before you recapture, look for something stronger.', group: 'Subtle moves' },
-  quietMove: { label: 'Quiet moves', tip: 'No check, no capture, and still decisive.', group: 'Subtle moves' },
-  defensiveMove: { label: 'Defensive tactics', tip: 'Find the only move that holds.', group: 'Subtle moves' },
-  zugzwang: { label: 'Zugzwang', tip: 'Make the opponent move.', group: 'Subtle moves' },
-  sacrifice: { label: 'Sacrifices', tip: 'Material is only a means.', group: 'Combinations' },
-  kingsideAttack: { label: 'Attack on the king', tip: 'Bring one more attacker than there are defenders.', group: 'Combinations' },
-  exposedKing: { label: 'Exposed king', tip: 'Look at every check.', group: 'Combinations' },
-  veryLong: { label: 'Long combinations', tip: 'Four moves or more. Write the line in your head first.', group: 'Combinations' },
-  mateIn1: { label: 'Mate in 1', tip: 'Check every check.', group: 'Mates' }, mateIn2: { label: 'Mate in 2', tip: 'Take away squares first.', group: 'Mates' }, mateIn3: { label: 'Mate in 3', tip: 'Forcing moves only.', group: 'Mates' },
-  mateIn4: { label: 'Mate in 4', tip: 'Follow the king’s path.', group: 'Mates' }, mateIn5: { label: 'Mate in 5 or more', tip: 'Follow the king’s path.', group: 'Mates' }, backRankMate: { label: 'Back rank', tip: 'Does the king have an escape square?', group: 'Mates' },
-  promotion: { label: 'Promotion', tip: 'Count the steps of the pawn.', group: 'Endgame tactics' }, advancedPawn: { label: 'Advanced pawns', tip: 'A pawn on the seventh ties pieces down.', group: 'Endgame tactics' },
-  pawnEndgame: { label: 'Pawn endings', tip: 'Opposition and tempo.', group: 'Endgame tactics' }, rookEndgame: { label: 'Rook endings', tip: 'Activity comes first.', group: 'Endgame tactics' }, bishopEndgame: { label: 'Bishop endings', tip: 'Colour decides.', group: 'Endgame tactics' },
-  knightEndgame: { label: 'Knight endings', tip: 'Look for forks.', group: 'Endgame tactics' }, queenEndgame: { label: 'Queen endings', tip: 'Checks and centralisation.', group: 'Endgame tactics' },
+  fork: { label: tr`Forks and double attacks`, tip: tr`One move, two targets.`, group: tr`Attack` },
+  pin: { label: tr`Pins`, tip: tr`A pinned piece does not protect anything.`, group: tr`Attack` },
+  skewer: { label: tr`Skewers`, tip: tr`Attack the valuable piece in front, take the one behind.`, group: tr`Attack` },
+  discoveredAttack: { label: tr`Discovered attacks`, tip: tr`Which piece opens a line by moving away?`, group: tr`Attack` },
+  doubleCheck: { label: tr`Double check`, tip: tr`The king must move. Nothing else helps.`, group: tr`Attack` },
+  xRayAttack: { label: tr`X-ray attacks`, tip: tr`Look through pieces along the line.`, group: tr`Attack` },
+  hangingPiece: { label: tr`Loose pieces`, tip: tr`Count attackers and defenders.`, group: tr`Attack` },
+  trappedPiece: { label: tr`Trapped pieces`, tip: tr`Which piece has no safe square?`, group: tr`Attack` },
+  deflection: { label: tr`Deflection and overloading`, tip: tr`A defender with two duties cannot do both.`, group: tr`Removing defenders` },
+  attraction: { label: tr`Decoy and attraction`, tip: tr`Force a piece onto a bad square.`, group: tr`Removing defenders` },
+  capturingDefender: { label: tr`Removing the defender`, tip: tr`What holds the position together? Take it.`, group: tr`Removing defenders` },
+  interference: { label: tr`Interference`, tip: tr`Cut the line between two defenders.`, group: tr`Removing defenders` },
+  clearance: { label: tr`Clearance sacrifices`, tip: tr`Your own piece is in the way. Move it with tempo.`, group: tr`Removing defenders` },
+  intermezzo: { label: tr`Zwischenzug`, tip: tr`Before you recapture, look for something stronger.`, group: tr`Subtle moves` },
+  quietMove: { label: tr`Quiet moves`, tip: tr`No check, no capture, and still decisive.`, group: tr`Subtle moves` },
+  defensiveMove: { label: tr`Defensive tactics`, tip: tr`Find the only move that holds.`, group: tr`Subtle moves` },
+  zugzwang: { label: tr`Zugzwang`, tip: tr`Make the opponent move.`, group: tr`Subtle moves` },
+  sacrifice: { label: tr`Sacrifices`, tip: tr`Material is only a means.`, group: tr`Combinations` },
+  kingsideAttack: { label: tr`Attack on the king`, tip: tr`Bring one more attacker than there are defenders.`, group: tr`Combinations` },
+  exposedKing: { label: tr`Exposed king`, tip: tr`Look at every check.`, group: tr`Combinations` },
+  veryLong: { label: tr`Long combinations`, tip: tr`Four moves or more. Write the line in your head first.`, group: tr`Combinations` },
+  mateIn1: { label: tr`Mate in 1`, tip: tr`Check every check.`, group: tr`Mates` }, mateIn2: { label: tr`Mate in 2`, tip: tr`Take away squares first.`, group: tr`Mates` }, mateIn3: { label: tr`Mate in 3`, tip: tr`Forcing moves only.`, group: tr`Mates` },
+  mateIn4: { label: tr`Mate in 4`, tip: tr`Follow the king’s path.`, group: tr`Mates` }, mateIn5: { label: tr`Mate in 5 or more`, tip: tr`Follow the king’s path.`, group: tr`Mates` }, backRankMate: { label: tr`Back rank`, tip: tr`Does the king have an escape square?`, group: tr`Mates` },
+  promotion: { label: tr`Promotion`, tip: tr`Count the steps of the pawn.`, group: tr`Endgame tactics` }, advancedPawn: { label: tr`Advanced pawns`, tip: tr`A pawn on the seventh ties pieces down.`, group: tr`Endgame tactics` },
+  pawnEndgame: { label: tr`Pawn endings`, tip: tr`Opposition and tempo.`, group: tr`Endgame tactics` }, rookEndgame: { label: tr`Rook endings`, tip: tr`Activity comes first.`, group: tr`Endgame tactics` }, bishopEndgame: { label: tr`Bishop endings`, tip: tr`Colour decides.`, group: tr`Endgame tactics` },
+  knightEndgame: { label: tr`Knight endings`, tip: tr`Look for forks.`, group: tr`Endgame tactics` }, queenEndgame: { label: tr`Queen endings`, tip: tr`Checks and centralisation.`, group: tr`Endgame tactics` },
 }
 export const themeLabel = (t: string) => THEMES[t]?.label ?? t
 

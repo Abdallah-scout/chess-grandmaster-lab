@@ -9,9 +9,10 @@ import './styles.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { registerSW } from 'virtual:pwa-register'
-import { App } from './App'
+import { loadLanguage } from './i18n'
 import { watchInstall } from './install'
 
 watchInstall()
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>)
+// The app module is loaded after the translations, because many texts are fixed when a module is first read.
+void loadLanguage().then(() => import('./App')).then(({ App }) => createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>))
 registerSW({ immediate: true })

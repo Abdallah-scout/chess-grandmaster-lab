@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess } from 'chess.js'
 import { passTurn } from './features'
 import { WEB } from '../site'
@@ -8,9 +9,9 @@ export interface Turn { role: 'user' | 'assistant'; text: string }
 let cached: Promise<LlmStatus> | null = null
 export const llmStatus = (): Promise<LlmStatus> => WEB ? Promise.resolve({ configured: false, provider: null, model: null }) : (cached ??= fetch('/api/coach/status').then((r) => (r.ok ? r.json() : Promise.reject())).catch(() => { cached = null; return { configured: false, provider: null, model: null } }))
 
-export async function askModel(body: { brief: Brief | null; level: number; question: string; profile?: unknown; history?: Turn[]; task?: string }, signal?: AbortSignal): Promise<{ text: string; model: string }> {
+export async function askModel(body: { brief: Brief | null; level: number; question: string; language?: string; profile?: unknown; history?: Turn[]; task?: string }, signal?: AbortSignal): Promise<{ text: string; model: string }> {
   const r = await fetch('/api/coach', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal })
-  const j = await r.json().catch(() => ({ error: 'The coach server did not answer.' }))
+  const j = await r.json().catch(() => ({ error: tr`The coach server did not answer.` }))
   if (!r.ok) throw new Error(j.error)
   return j
 }

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess, type Color, type Move, type Square } from 'chess.js'
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'
@@ -41,7 +42,7 @@ export function fenError(fen: string): string | null {
     const c = new Chess(f)
     const waiting = other(c.turn())
     const king = c.findPiece({ type: 'k', color: waiting })[0]
-    if (king && c.isAttacked(king, c.turn())) return 'The side that is not to move is in check, so this position is impossible.'
+    if (king && c.isAttacked(king, c.turn())) return tr`The side that is not to move is in check, so this position is impossible.`
     return null
   } catch (e) {
     return (e as Error).message.replace(/^Invalid FEN: /, '')
@@ -219,7 +220,7 @@ export class Game {
 
   static fromPgn(pgn: string): Game {
     const games = parsePgn(pgn)
-    if (!games.length) throw new Error('No game found in this PGN.')
+    if (!games.length) throw new Error(tr`No game found in this PGN.`)
     return games[0]
   }
 }
@@ -248,7 +249,7 @@ export function parsePgn(text: string): Game[] {
     const headers: Record<string, string> = {}
     const body = src.replace(/^\s*\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]\s*$/gm, (_, k: string, v: string) => { headers[k] = v.replace(/\\(.)/g, '$1'); return '' })
     let g: Game
-    try { g = new Game(headers.FEN ?? START_FEN, headers) } catch (e) { throw new Error(`Game ${gi + 1}: ${(e as Error).message}`) }
+    try { g = new Game(headers.FEN ?? START_FEN, headers) } catch (e) { throw new Error(tr`Game ${gi + 1}: ${(e as Error).message}`) }
     delete headers.FEN; delete headers.SetUp
     const stack: Node[] = []
     const re = /\{([^}]*)\}|;([^\n]*)|\(|\)|\$(\d+)|(1-0|0-1|1\/2-1\/2|\*)|\d+\.+|([^\s(){};$]+)/g
@@ -261,7 +262,7 @@ export function parsePgn(text: string): Game[] {
         c = c.replace(/\[%[^\]]*\]/g, '').trim()
         if (c) g.current.comment = g.current.comment ? `${g.current.comment} ${c}` : c
       } else if (t === '(') {
-        if (!g.current.parent) throw new Error(`Game ${gi + 1}: a variation starts before any move.`)
+        if (!g.current.parent) throw new Error(tr`Game ${gi + 1}: a variation starts before any move.`)
         stack.push(g.current); g.current = g.current.parent
       } else if (t === ')') {
         const n = stack.pop(); if (n) g.current = n
@@ -274,7 +275,7 @@ export function parsePgn(text: string): Game[] {
         if (/^\.+$/.test(mm[1]) || mm[1] === 'e.p.') continue
         const san = mm[1].replace(/^0-0-0/, 'O-O-O').replace(/^0-0/, 'O-O')
         const at = g.current
-        if (!g.move(san)) throw new Error(`Game ${gi + 1}: "${mm[1]}" is not a legal move after ${at.san ?? 'the start position'} (ply ${at.ply}).`)
+        if (!g.move(san)) throw new Error(tr`Game ${gi + 1}: "${mm[1]}" is not a legal move after ${at.san ?? tr`the start position`} (ply ${at.ply}).`)
         if (mm[2]) g.current.nag = NAGS[mm[2]]
       }
     }

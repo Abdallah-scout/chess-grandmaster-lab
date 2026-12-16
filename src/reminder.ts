@@ -1,3 +1,4 @@
+import { tr } from './i18n'
 import { db, dayOf } from './db/db'
 import { useApp } from './state'
 
@@ -18,9 +19,9 @@ export function startReminder() {
     const today = dayOf(), secs = (await db.time.where('day').equals(today).toArray()).reduce((n, t) => n + t.seconds, 0)
     if (!isDue(reminder, new Date(), localStorage.getItem('gml-reminded'), secs)) return
     localStorage.setItem('gml-reminded', today)
-    const plan = await db.plans.get(today), body = plan?.blocks[0] ? `First on today’s plan: ${plan.blocks[0].title}.` : 'Today’s plan is waiting.'
+    const plan = await db.plans.get(today), body = plan?.blocks[0] ? tr`First on today’s plan: ${plan.blocks[0].title}.` : tr`Today’s plan is waiting.`
     const reg = await navigator.serviceWorker?.getRegistration()
-    if (reg) await reg.showNotification('Time to train', { body, icon: '/icon-192.png' }); else new Notification('Time to train', { body, icon: '/icon-192.png' })
+    if (reg) await reg.showNotification(tr`Time to train`, { body, icon: '/icon-192.png' }); else new Notification(tr`Time to train`, { body, icon: '/icon-192.png' })
   }
   const t = setInterval(() => void look().catch(console.error), 60_000)
   void look().catch(console.error)

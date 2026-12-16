@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { asset } from '../site'
 import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js'
@@ -40,7 +41,7 @@ function reconcile(prev: Sprite[], fen: string): Sprite[] {
   return out.sort((a, b) => a.id - b.id)
 }
 
-export const Board = memo(function Board({ fen, orientation = 'w', movable = null, onMove, lastMove, arrows = [], marks = {}, onSquare, hidden, label = 'Chessboard' }: BoardProps) {
+export const Board = memo(function Board({ fen, orientation = 'w', movable = null, onMove, lastMove, arrows = [], marks = {}, onSquare, hidden, label = tr`Chessboard` }: BoardProps) {
   const { pieceSet, boardTheme, coordinates, animation, showLegal, sound } = useApp((s) => s.settings)
   const box = useRef<HTMLDivElement>(null)
   const [sprites, setSprites] = useState<Sprite[]>(() => reconcile([], fen))
@@ -123,7 +124,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
       setCursor(SQUARES[flip ? (7 - y) * 8 + (7 - x) : y * 8 + x])
     } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (cursor) activate(cursor); else setCursor(c) } else if (e.key === 'Escape') setSel(null)
   }
-  const say = cursor ? (() => { const p = chess.get(cursor); return `${cursor}${p && !hidden ? `, ${SIDE(p.color)} ${PIECE[p.type]}` : ', empty'}${sel === cursor ? ', selected' : targets.has(cursor) ? ', possible move' : ''}` })() : ''
+  const say = cursor ? (() => { const p = chess.get(cursor); return `${cursor}${p && !hidden ? `, ${SIDE(p.color)} ${PIECE[p.type]}` : tr`, empty`}${sel === cursor ? tr`, selected` : targets.has(cursor) ? tr`, possible move` : ''}` })() : ''
 
   const pct = (s: string) => { const p = pos(s); return { transform: `translate(${p.x * 100}%, ${p.y * 100}%)` } }
   const ghost = (s: Square) => { const r = box.current!.getBoundingClientRect(), w = r.width / 8; return { transform: `translate(${drag!.x - r.left - w / 2}px, ${drag!.y - r.top - w / 2}px) scale(1.12)`, transition: 'none', zIndex: 5, ...(s ? {} : {}) } }
@@ -132,7 +133,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     <div className="board-wrap">
       <div
         ref={box} className={`board theme-${boardTheme}${animation ? ' animate' : ''}${onSquare ? ' picking' : ''}`} tabIndex={0} role="application" data-testid="board" data-fen={fen}
-        aria-label={`${label}. ${SIDE(chess.turn())} to move. Use the arrow keys to look around and Enter to pick a piece or square.`}
+        aria-label={tr`${label}. ${SIDE(chess.turn())} to move. Use the arrow keys to look around and Enter to pick a piece or square.`}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} onContextMenu={(e) => e.preventDefault()} onKeyDown={key} onBlur={() => setCursor(null)}
       >
         {SQUARES.map((s) => {
@@ -152,7 +153,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
         ))}
         <Arrows arrows={[...arrows, ...drawn.filter((d) => d.length === 4).map((uci) => ({ uci, kind: 'user' as const }))]} pos={pos} />
         {promo && (
-          <div className="promo" role="dialog" aria-label="Choose a piece for the promotion">
+          <div className="promo" role="dialog" aria-label={tr`Choose a piece for the promotion`}>
             {(['q', 'r', 'b', 'n'] as const).map((t, i) => (
               <button key={t} autoFocus={i === 0} aria-label={PIECE[t]} onPointerDown={(e) => e.stopPropagation()} onClick={() => { const { from, to } = promo; setPromo(null); onMove?.({ from, to, promotion: t }) }}>
                 <img src={asset(`pieces/${pieceSet}/${chess.turn()}${t.toUpperCase()}.svg`)} alt="" />

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { asset } from '../site'
 import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Game, lineToText, playLine, turnOf, type Node } from '../core/game'
@@ -47,7 +48,7 @@ export const arrowsOf = (a: Analysis | null, n = 3): Arrow[] => (a?.lines ?? [])
 export function EvalBar({ score, flip }: { score: Score | null; flip?: boolean }) {
   const p = score ? winPct(score) : 50
   return (
-    <div className={`evalbar${flip ? ' flip' : ''}`} role="img" aria-label={score ? `Evaluation ${scoreText(score)}. ${verdict(score)}.` : 'No evaluation yet'}>
+    <div className={`evalbar${flip ? ' flip' : ''}`} role="img" aria-label={score ? tr`Evaluation ${scoreText(score)}. ${verdict(score)}.` : tr`No evaluation yet`}>
       <div className="evalbar-white" style={{ transform: `scaleY(${p / 100})` }} />
       <span className={p >= 50 ? 'on-white' : 'on-black'}>{score ? scoreText(score).replace(/^[+−-]/, '').replace(/(\.\d)\d$/, '$1') : ''}</span>
     </div>
@@ -56,8 +57,8 @@ export function EvalBar({ score, flip }: { score: Score | null; flip?: boolean }
 
 /** Engine lines. Clicking a move plays the line up to that move. */
 export function EngineLines({ analysis, busy, error, onLine, max = 10 }: { analysis: Analysis | null; busy?: boolean; error?: string | null; onLine?: (ucis: string[]) => void; max?: number }) {
-  if (error) return <p className="note bad" role="alert">{error} The next position starts it again.</p>
-  if (!analysis) return <p className="note">{busy ? 'The engine is starting.' : 'No analysis.'}</p>
+  if (error) return <p className="note bad" role="alert">{tr`${error} The next position starts it again.`}</p>
+  if (!analysis) return <p className="note">{busy ? tr`The engine is starting.` : tr`No analysis.`}</p>
   const t = turnOf(analysis.fen)
   return (
     <ol className="lines">
@@ -108,15 +109,15 @@ export function MoveList({ game, onGo, grades }: { game: Game; v: number; onGo: 
     }
     return out
   }
-  return <div className="moves" ref={ref} aria-label="Moves">{game.root.children.length ? walk(game.root, 0) : <p className="note">No moves yet.</p>}</div>
+  return <div className="moves" ref={ref} aria-label={tr`Moves`}>{game.root.children.length ? walk(game.root, 0) : <p className="note">{tr`No moves yet.`}</p>}</div>
 }
 
 export function NavButtons({ game, bump, onFlip }: { game: Game; bump: () => void; onFlip?: () => void }) {
   const b = (label: string, icon: string, f: () => void, off: boolean) => <button type="button" className="btn icon" aria-label={label} title={label} disabled={off} onClick={() => { f(); bump() }}>{icon}</button>
   return (
     <div className="row navs">
-      {b('First move', '⏮', () => game.toStart(), !game.canUndo)}{b('Back', '◀', () => game.undo(), !game.canUndo)}{b('Forward', '▶', () => game.redo(), !game.canRedo)}{b('Last move', '⏭', () => game.toEnd(), !game.canRedo)}
-      {onFlip && <button type="button" className="btn icon" aria-label="Flip board" title="Flip board (F)" onClick={onFlip}>⇅</button>}
+      {b(tr`First move`, '⏮', () => game.toStart(), !game.canUndo)}{b(tr`Back`, '◀', () => game.undo(), !game.canUndo)}{b(tr`Forward`, '▶', () => game.redo(), !game.canRedo)}{b(tr`Last move`, '⏭', () => game.toEnd(), !game.canRedo)}
+      {onFlip && <button type="button" className="btn icon" aria-label={tr`Flip board`} title={tr`Flip board (F)`} onClick={onFlip}>⇅</button>}
     </div>
   )
 }
@@ -134,22 +135,22 @@ export function MoveInput({ onSan, disabled }: { onSan: (san: string) => boolean
   const [t, setT] = useState(''), [bad, setBad] = useState(false)
   return (
     <form className="moveinput" onSubmit={(e) => { e.preventDefault(); if (!t.trim()) return; if (onSan(t.trim())) { setT(''); setBad(false) } else setBad(true) }}>
-      <input value={t} disabled={disabled} onChange={(e) => { setT(e.target.value); setBad(false) }} placeholder="Type a move, e.g. Nf3" aria-label="Type a move in algebraic notation" aria-invalid={bad} autoComplete="off" spellCheck={false} />
-      {bad && <span className="note bad" role="alert">Not a legal move here.</span>}
+      <input value={t} disabled={disabled} onChange={(e) => { setT(e.target.value); setBad(false) }} placeholder={tr`Type a move, e.g. Nf3`} aria-label={tr`Type a move in algebraic notation`} aria-invalid={bad} autoComplete="off" spellCheck={false} />
+      {bad && <span className="note bad" role="alert">{tr`Not a legal move here.`}</span>}
     </form>
   )
 }
 
 export function Meter({ value, label, text, tone }: { value: number; label: string; text?: string; tone?: 'good' | 'bad' }) {
-  return <div className="meter"><div className="meter-head"><span>{label}</span><span className="num">{text ?? `${Math.round(value * 100)}%`}</span></div><div className="meter-track" role="img" aria-label={`${label}: ${text ?? `${Math.round(value * 100)} percent`}`}><div className={tone} style={{ width: `${value > 0 ? Math.max(2, Math.min(100, value * 100)) : 0}%` }} /></div></div>
+  return <div className="meter"><div className="meter-head"><span>{label}</span><span className="num">{text ?? `${Math.round(value * 100)}%`}</span></div><div className="meter-track" role="img" aria-label={`${label}: ${text ?? tr`${Math.round(value * 100)} percent`}`}><div className={tone} style={{ width: `${value > 0 ? Math.max(2, Math.min(100, value * 100)) : 0}%` }} /></div></div>
 }
 export const Choice = <T extends string | number>({ options, value, onChange, label }: { options: readonly (readonly [T, string])[]; value: T; onChange: (v: T) => void; label: string }) => (
   <div className="choice" role="radiogroup" aria-label={label}>{options.map(([v, t]) => <button key={v} type="button" role="radio" aria-checked={v === value} onClick={() => onChange(v)}>{t}</button>)}</div>
 )
-export const FeedbackBox = ({ ok, partial, text }: { ok: boolean; partial?: boolean; text: string[] }) => <div className={`feedback ${ok ? 'good' : partial ? 'mid' : 'bad'}`} role="status"><b>{ok ? 'Correct' : partial ? 'Partly right' : 'Not quite'}</b>{text.map((t, i) => <p key={i}>{t}</p>)}</div>
+export const FeedbackBox = ({ ok, partial, text }: { ok: boolean; partial?: boolean; text: string[] }) => <div className={`feedback ${ok ? 'good' : partial ? 'mid' : 'bad'}`} role="status"><b>{ok ? tr`Correct` : partial ? tr`Partly right` : tr`Not quite`}</b>{text.map((t, i) => <p key={i}>{t}</p>)}</div>
 export function download(name: string, text: string, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
-export async function copy(text: string) { try { await navigator.clipboard.writeText(text); useApp.getState().say('Copied.') } catch { useApp.getState().say('The browser blocked copying. Select the text and copy it by hand.') } }
-export const fmtTime = (s: number) => (s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? `${Math.floor(s / 60)} min` : `${Math.round(s)} s`)
+export async function copy(text: string) { try { await navigator.clipboard.writeText(text); useApp.getState().say(tr`Copied.`) } catch { useApp.getState().say(tr`The browser blocked copying. Select the text and copy it by hand.`) } }
+export const fmtTime = (s: number) => (s >= 3600 ? tr`${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? tr`${Math.floor(s / 60)} min` : `${Math.round(s)} s`)
 export const lineText = lineToText
 
 let jsonCache: Record<string, Promise<unknown>> = {}
@@ -157,7 +158,7 @@ export function useData<T>(file: string): { data?: T; error?: string } {
   const [s, set] = useState<{ data?: T; error?: string }>({})
   useEffect(() => {
     let on = true
-    ;(jsonCache[file] ??= fetch(asset(`data/${file}`)).then((r) => { if (!r.ok) throw new Error(`Could not load ${file}.`); return r.json() })).then((data) => on && set({ data: data as T }), (e) => { delete jsonCache[file]; if (on) set({ error: (e as Error).message }) })
+    ;(jsonCache[file] ??= fetch(asset(`data/${file}`)).then((r) => { if (!r.ok) throw new Error(tr`Could not load ${file}.`); return r.json() })).then((data) => on && set({ data: data as T }), (e) => { delete jsonCache[file]; if (on) set({ error: (e as Error).message }) })
     return () => { on = false }
   }, [file])
   return s

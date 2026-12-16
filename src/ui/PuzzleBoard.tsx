@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Chess, type Color } from 'chess.js'
@@ -61,19 +62,19 @@ export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { p
   return (
     <div className="work">
       <div className="left">
-        <div className="boardrow plain"><Board fen={intro ? puzzle.fen : pos.fen} orientation={me} movable={open ? (fullLine ? 'both' : myTurn ? me : null) : null} onMove={(m) => enter(m.from + m.to + (m.promotion ?? ''))} lastMove={intro ? null : pos.last ?? { from: first.from, to: first.to }} arrows={arrows} label="Puzzle" /></div>
+        <div className="boardrow plain"><Board fen={intro ? puzzle.fen : pos.fen} orientation={me} movable={open ? (fullLine ? 'both' : myTurn ? me : null) : null} onMove={(m) => enter(m.from + m.to + (m.promotion ?? ''))} lastMove={intro ? null : pos.last ?? { from: first.from, to: first.to }} arrows={arrows} label={tr`Puzzle`} /></div>
       </div>
       <div className="right">
         <div className="stack">
-          <p className="task">{SIDE(me)} to move. {fullLine ? 'Enter the whole line, with your opponent’s best replies, then check it.' : 'Calculate to the end before you touch a piece.'}</p>
+          <p className="task">{tr`${SIDE(me)} to move. ${fullLine ? tr`Enter the whole line, with your opponent’s best replies, then check it.` : tr`Calculate to the end before you touch a piece.`}`}</p>
           {open && <MoveInput onSan={(s) => { try { const m = new Chess(pos.fen).move(s); enter(m.lan); return true } catch { return false } }} />}
-          {fullLine && state === 'play' && <div className="row"><button className="btn main" disabled={!line.length} onClick={submit}>Check my line</button><button className="btn" disabled={!line.length} onClick={() => setLine(line.slice(0, -1))}>Take back</button><span className="note">{lineToText(start, line)}</span></div>}
-          {state === 'ok' && <div className="feedback good" role="status"><b>Solved</b><p>{lineToText(start, puzzle.moves.slice(1))}</p>{!quiet && <p>{describeMove(key)[0]}</p>}</div>}
-          {state === 'fail' && !fullLine && <div className="feedback bad" role="status"><b>Not the move</b><p>Look again and try once more, or see the solution.</p></div>}
-          {state === 'shown' && <div className="feedback mid" role="status"><b>Solution</b><p>{lineToText(start, puzzle.moves.slice(1))}</p><p>{describeMove(key).slice(0, 2).join(' ')}</p></div>}
-          {state === 'fail' && <button className="btn" onClick={() => { setState('shown'); setView(0) }}>Show the solution</button>}
-          {(state === 'shown' || state === 'ok') && <div className="row"><button className="btn icon" aria-label="Step back" disabled={(view ?? puzzle.moves.length - 1) <= 0} onClick={() => setView((view ?? puzzle.moves.length - 1) - 1)}>◀</button><button className="btn icon" aria-label="Step forward" disabled={(view ?? puzzle.moves.length - 1) >= puzzle.moves.length - 1} onClick={() => setView((view ?? puzzle.moves.length - 1) + 1)}>▶</button><Link className="btn" to={`/analysis?fen=${encodeURIComponent(start)}`}>Analyse</Link></div>}
-          {state !== 'play' && <p className="note num">Puzzle rating {puzzle.rating}. {puzzle.themes.map(themeLabel).join(', ')}.</p>}
+          {fullLine && state === 'play' && <div className="row"><button className="btn main" disabled={!line.length} onClick={submit}>{tr`Check my line`}</button><button className="btn" disabled={!line.length} onClick={() => setLine(line.slice(0, -1))}>{tr`Take back`}</button><span className="note">{lineToText(start, line)}</span></div>}
+          {state === 'ok' && <div className="feedback good" role="status"><b>{tr`Solved`}</b><p>{lineToText(start, puzzle.moves.slice(1))}</p>{!quiet && <p>{describeMove(key)[0]}</p>}</div>}
+          {state === 'fail' && !fullLine && <div className="feedback bad" role="status"><b>{tr`Not the move`}</b><p>{tr`Look again and try once more, or see the solution.`}</p></div>}
+          {state === 'shown' && <div className="feedback mid" role="status"><b>{tr`Solution`}</b><p>{lineToText(start, puzzle.moves.slice(1))}</p><p>{describeMove(key).slice(0, 2).join(' ')}</p></div>}
+          {state === 'fail' && <button className="btn" onClick={() => { setState('shown'); setView(0) }}>{tr`Show the solution`}</button>}
+          {(state === 'shown' || state === 'ok') && <div className="row"><button className="btn icon" aria-label={tr`Step back`} disabled={(view ?? puzzle.moves.length - 1) <= 0} onClick={() => setView((view ?? puzzle.moves.length - 1) - 1)}>◀</button><button className="btn icon" aria-label={tr`Step forward`} disabled={(view ?? puzzle.moves.length - 1) >= puzzle.moves.length - 1} onClick={() => setView((view ?? puzzle.moves.length - 1) + 1)}>▶</button><Link className="btn" to={`/analysis?fen=${encodeURIComponent(start)}`}>{tr`Analyse`}</Link></div>}
+          {state !== 'play' && <p className="note num">{tr`Puzzle rating ${puzzle.rating}.`}{' '}{puzzle.themes.map(themeLabel).join(', ')}.</p>}
         </div>
         {children}
       </div>

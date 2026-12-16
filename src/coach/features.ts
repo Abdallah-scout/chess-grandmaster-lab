@@ -1,9 +1,10 @@
+import { tr } from '../i18n'
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js'
 import { other, turnOf } from '../core/game'
 
 export const VAL: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3.25, r: 5, q: 9, k: 0 }
-export const PIECE: Record<PieceSymbol, string> = { p: 'pawn', n: 'knight', b: 'bishop', r: 'rook', q: 'queen', k: 'king' }
-export const SIDE = (c: Color) => (c === 'w' ? 'White' : 'Black')
+export const PIECE: Record<PieceSymbol, string> = { p: tr`pawn`, n: tr`knight`, b: tr`bishop`, r: tr`rook`, q: tr`queen`, k: tr`king` }
+export const SIDE = (c: Color) => (c === 'w' ? tr`White` : tr`Black`)
 const FILES = 'abcdefgh'
 export const SQUARES: Square[] = Array.from({ length: 64 }, (_, i) => (FILES[i % 8] + (8 - Math.floor(i / 8))) as Square)
 export const fileOf = (s: string) => s.charCodeAt(0) - 97
@@ -157,9 +158,9 @@ export function material(fen: string) {
 export function materialText(fen: string): string {
   const { w, b, diff } = material(fen)
   const parts: string[] = []
-  for (const t of ['q', 'r', 'b', 'n', 'p'] as const) { const d = w[t] - b[t]; if (d) parts.push(`${d > 0 ? 'White' : 'Black'} has ${Math.abs(d)} extra ${PIECE[t]}${Math.abs(d) > 1 ? 's' : ''}`) }
-  if (!parts.length) return 'Material is equal.'
-  return `${parts.join('; ')}${Math.abs(diff) < 1 ? ' (about equal in value)' : ''}.`
+  for (const t of ['q', 'r', 'b', 'n', 'p'] as const) { const d = w[t] - b[t]; if (d) parts.push(tr`${d > 0 ? tr`White` : tr`Black`} has ${Math.abs(d)} extra ${PIECE[t]}${Math.abs(d) > 1 ? 's' : ''}`) }
+  if (!parts.length) return tr`Material is equal.`
+  return `${parts.join('; ')}${Math.abs(diff) < 1 ? tr` (about equal in value)` : ''}.`
 }
 export function space(fen: string, color: Color): number {
   return pieces(new Chess(fen)).filter((p) => p.type === 'p' && p.color === color && fileOf(p.square) >= 2 && fileOf(p.square) <= 5).reduce((n, p) => n + Math.max(0, relRank(p.square, color) - 2), 0)

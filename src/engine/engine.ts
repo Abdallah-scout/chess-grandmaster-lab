@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { asset } from '../site'
 import { Chess } from 'chess.js'
 import { parseBestmove, parseInfo, type Analysis, type Line } from './uci'
@@ -15,10 +16,10 @@ export interface AnalyseOptions extends Budget {
 export interface EngineInfo { name: string; threads: number; hash: number; nps: number; restarts: number; state: 'idle' | 'starting' | 'ready' | 'searching' | 'failed'; error?: string }
 
 export const PRESETS = {
-  quick: { label: 'Quick', depth: 14, movetime: 1500, multipv: 2, about: 'About a second. Good for checking a single move.' },
-  standard: { label: 'Standard', depth: 18, movetime: 5000, multipv: 3, about: 'Up to 5 seconds with three lines.' },
-  deep: { label: 'Deep', depth: 26, movetime: 30000, multipv: 3, about: 'Up to 30 seconds. For critical positions.' },
-  prep: { label: 'Tournament preparation', depth: 32, movetime: 120000, multipv: 5, about: 'Up to 2 minutes with five lines. For opening and adjournment work.' },
+  quick: { label: tr`Quick`, depth: 14, movetime: 1500, multipv: 2, about: tr`About a second. Good for checking a single move.` },
+  standard: { label: tr`Standard`, depth: 18, movetime: 5000, multipv: 3, about: tr`Up to 5 seconds with three lines.` },
+  deep: { label: tr`Deep`, depth: 26, movetime: 30000, multipv: 3, about: tr`Up to 30 seconds. For critical positions.` },
+  prep: { label: tr`Tournament preparation`, depth: 32, movetime: 120000, multipv: 5, about: tr`Up to 2 minutes with five lines. For opening and adjournment work.` },
 } as const
 export type PresetId = keyof typeof PRESETS | 'custom'
 
@@ -49,7 +50,7 @@ export class Engine {
   private waitFor(test: (l: string) => boolean, ms: number): Promise<void> {
     return new Promise((res, rej) => {
       const w = { test, done: () => { clearTimeout(to); res() }, fail: (e: Error) => { clearTimeout(to); rej(e) } }
-      const to = setTimeout(() => { this.waiters = this.waiters.filter((x) => x !== w); rej(new Error('The engine did not answer in time.')) }, ms)
+      const to = setTimeout(() => { this.waiters = this.waiters.filter((x) => x !== w); rej(new Error(tr`The engine did not answer in time.`)) }, ms)
       this.waiters.push(w)
     })
   }
@@ -174,7 +175,7 @@ export class Engine {
     const limit = (j.o.movetime ?? 120000) + this.graceMs
     this.watchdog = setTimeout(() => {
       this.t?.post('stop')
-      this.watchdog = setTimeout(() => this.crash(new Error('The engine stopped responding and was restarted.')), this.graceMs)
+      this.watchdog = setTimeout(() => this.crash(new Error(tr`The engine stopped responding and was restarted.`)), this.graceMs)
     }, limit)
   }
 }
@@ -195,7 +196,7 @@ export function workerTransport(url: string): Transport {
   return {
     post: (c) => w.postMessage(c),
     onLine: (cb) => { w.onmessage = (e) => { if (typeof e.data === 'string') for (const l of e.data.split('\n')) cb(l.trim()) } },
-    onError: (cb) => { w.onerror = (e) => cb(new Error(e.message || 'The engine worker failed to load.')) },
+    onError: (cb) => { w.onerror = (e) => cb(new Error(e.message || tr`The engine worker failed to load.`)) },
     terminate: () => w.terminate(),
   }
 }

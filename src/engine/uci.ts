@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import type { Color } from 'chess.js'
 
 /** UCI scores are from the side to move. `mate: 0` means the side to move is already mated. */
@@ -52,7 +53,7 @@ export function scoreText(s: Score): string {
   return `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}`
 }
 export function verdict(white: Score): string {
-  if (white.mate !== undefined) return white.mate > 0 ? 'White is mating' : 'Black is mating'
-  const c = white.cp ?? 0, a = Math.abs(c), who = c > 0 ? 'White' : 'Black'
-  return a < 30 ? 'The position is balanced' : a < 80 ? `${who} is slightly better` : a < 200 ? `${who} is clearly better` : `${who} is winning`
+  if (white.mate !== undefined) return white.mate > 0 ? tr`White is mating` : tr`Black is mating`
+  const c = white.cp ?? 0, a = Math.abs(c), who = c > 0 ? tr`White` : tr`Black`
+  return a < 30 ? tr`The position is balanced` : a < 80 ? tr`${who} is slightly better` : a < 200 ? tr`${who} is clearly better` : tr`${who} is winning`
 }

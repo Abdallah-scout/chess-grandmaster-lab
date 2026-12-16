@@ -15,6 +15,7 @@
     "test:e2e": "playwright test",
     "test:web": "playwright test -c playwright.web.config.ts",
     "typecheck": "tsc -b",
+    "i18n": "node scripts/i18n.mjs",
     "data:puzzles": "node scripts/build-puzzles.mjs",
     "data:games": "node scripts/build-model-games.mjs",
     "data:endgames": "node scripts/verify-endgames.mjs",
@@ -26,6 +27,8 @@
     "@anthropic-ai/sdk": "^1.21.0",
     "@fontsource/alegreya": "^5.3.1",
     "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/markazi-text": "^5.3.1",
     "chess.js": "^1.4.0",
     "dexie": "^4.4.7",
     "react": "^19.3.1",
@@ -35,6 +38,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@babel/parser": "^8.1.8",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",

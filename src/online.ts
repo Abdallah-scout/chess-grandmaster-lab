@@ -1,4 +1,5 @@
 // All network access of the app. Nothing here runs without a user action or the "online" setting.
+import { tr } from './i18n'
 import { useApp } from './state'
 
 let chain: Promise<unknown> = Promise.resolve()
@@ -9,16 +10,16 @@ export class OnlineError extends Error {}
 
 /** One request at a time, as Lichess asks. After HTTP 429 everything pauses for a full minute. */
 function get(url: string, as: 'json' | 'text', headers: Record<string, string> = {}): Promise<unknown> {
-  if (!useApp.getState().settings.online) return Promise.reject(new OnlineError('Online features are switched off in Settings.'))
+  if (!useApp.getState().settings.online) return Promise.reject(new OnlineError(tr`Online features are switched off in Settings.`))
   if (cache.has(url)) return Promise.resolve(cache.get(url))
   const run = chain.then(async () => {
-    if (Date.now() < pausedUntil) throw new OnlineError(`Request limit reached. Try again in ${Math.ceil((pausedUntil - Date.now()) / 1000)} seconds.`)
+    if (Date.now() < pausedUntil) throw new OnlineError(tr`Request limit reached. Try again in ${Math.ceil((pausedUntil - Date.now()) / 1000)} seconds.`)
     let r: Response
-    try { r = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) }) } catch { throw new OnlineError('No connection. Offline features keep working.') }
-    if (r.status === 429) { pausedUntil = Date.now() + 60_000; throw new OnlineError('Request limit reached. The app waits one minute before asking again.') }
-    if (r.status === 404) throw new OnlineError('Nothing found under this name.')
-    if (r.status === 401) throw new OnlineError('This service currently asks for a login. The built-in lines keep working.')
-    if (!r.ok) throw new OnlineError(`The service answered with status ${r.status}.`)
+    try { r = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) }) } catch { throw new OnlineError(tr`No connection. Offline features keep working.`) }
+    if (r.status === 429) { pausedUntil = Date.now() + 60_000; throw new OnlineError(tr`Request limit reached. The app waits one minute before asking again.`) }
+    if (r.status === 404) throw new OnlineError(tr`Nothing found under this name.`)
+    if (r.status === 401) throw new OnlineError(tr`This service currently asks for a login. The built-in lines keep working.`)
+    if (!r.ok) throw new OnlineError(tr`The service answered with status ${r.status}.`)
     const v = as === 'json' ? await r.json() : await r.text()
     cache.set(url, v)
     if (cache.size > 300) cache.delete(cache.keys().next().value!)

@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { Chess, type Square } from 'chess.js'
 import { PIECE, SIDE } from '../coach/features'
 
@@ -10,7 +11,7 @@ export function makeFollow(sans: string[], plies: number, rand: () => number = M
   for (const s of sans.slice(0, from)) c.move(s)
   const start = c.fen(), ms = sans.slice(from, from + plies).map((s) => c.move(s)), end = c.fen(), before = new Chess(start)
   const base = { start, end, line: ms.map((m) => m.lan) }
-  const at = (g: Chess, s: Square) => { const p = g.get(s); return p ? `${SIDE(p.color)} ${PIECE[p.type]}` : 'Empty' }
+  const at = (g: Chess, s: Square) => { const p = g.get(s); return p ? `${SIDE(p.color)} ${PIECE[p.type]}` : tr`Empty` }
   const changed = [...new Set(ms.flatMap((m) => [m.from, m.to]))].filter((s) => at(before, s) !== at(c, s))
   if (!changed.length) return null
   const r = rand()
@@ -18,10 +19,10 @@ export function makeFollow(sans: string[], plies: number, rand: () => number = M
     // a piece that moved and can be named without ambiguity
     const moved = changed.map((s) => ({ s, p: c.get(s) })).filter((x) => x.p && c.findPiece({ type: x.p.type, color: x.p.color }).length === 1)
     const x = moved[Math.floor(rand() * moved.length)]
-    if (x?.p) return { ...base, kind: 'where', question: `Where is the ${SIDE(x.p.color)} ${PIECE[x.p.type]} now?`, options: [], answer: x.s, square: x.s }
+    if (x?.p) return { ...base, kind: 'where', question: tr`Where is the ${SIDE(x.p.color)} ${PIECE[x.p.type]} now?`, options: [], answer: x.s, square: x.s }
   }
   const s = changed[Math.floor(rand() * changed.length)], answer = at(c, s)
-  const opts = new Set([answer, at(before, s), 'Empty'])
-  for (const o of ['White knight', 'Black pawn', 'White bishop', 'Black knight', 'White pawn']) { if (opts.size >= 4) break; opts.add(o) }
-  return { ...base, kind: 'what', question: `What stands on ${s} now?`, options: [...opts].sort(), answer, square: s }
+  const opts = new Set([answer, at(before, s), tr`Empty`])
+  for (const o of [tr`White knight`, tr`Black pawn`, tr`White bishop`, tr`Black knight`, tr`White pawn`]) { if (opts.size >= 4) break; opts.add(o) }
+  return { ...base, kind: 'what', question: tr`What stands on ${s} now?`, options: [...opts].sort(), answer, square: s }
 }

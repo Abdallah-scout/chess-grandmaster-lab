@@ -26,6 +26,7 @@ Local server ── server/ ................... static files, security headers, 
 | Stockfish "lite" network | 1 to 4 MB instead of about 100 MB, starts at once | weaker than the full network, still far stronger than any human |
 | Three engine instances (analysis, opponent, batch) | a game, live analysis and a review never block each other | more memory |
 | Web version on GitHub Pages (`--mode web`) | phones need an https address to install an app; costs nothing | single-threaded engine and no language coach there, because Pages has no server and no custom headers |
+| Texts as tr`...` with English as the key, language loaded before the app | pages keep readable English in the code, a missing translation never breaks anything | changing the language reloads the page; texts saved in plans and lessons keep their language |
 | Own board component | no GPL in the interface, keyboard and screen-reader support | own code to maintain |
 | Mistakes measured in expected result, not pawns | a pawn matters less in a decided position | numbers differ from other sites |
 | Rule-based coach | every sentence can be traced to a board feature or engine line | less fluent than a language model |

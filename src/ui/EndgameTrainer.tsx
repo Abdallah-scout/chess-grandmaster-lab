@@ -1,3 +1,4 @@
+import { tr, trText } from '../i18n'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Color } from 'chess.js'
@@ -39,11 +40,11 @@ export function EndgameTrainer({ pos, swap, onResult }: { pos: EndgamePosition; 
   const over = (): boolean => {
     const o = game.outcome()
     if (!o.over) {
-      if (o.claimable) { finish(goal !== 'win', `Draw by ${o.claimable}.`); return true }
+      if (o.claimable) { finish(goal !== 'win', tr`Draw by ${o.claimable}.`); return true }
       return false
     }
     const won = o.result !== '1/2-1/2' && (o.result === '1-0') === (me === 'w')
-    finish(goal === 'win' ? won : goal === 'draw' ? o.result === '1/2-1/2' || won : o.result === '1/2-1/2' || won, o.result === '1/2-1/2' ? `Draw by ${o.reason}.` : `${won ? 'You won' : 'You lost'} by ${o.reason} after ${moves.current} moves.`)
+    finish(goal === 'win' ? won : goal === 'draw' ? o.result === '1/2-1/2' || won : o.result === '1/2-1/2' || won, o.result === '1/2-1/2' ? tr`Draw by ${trText(o.reason)}.` : tr`${won ? tr`You won` : tr`You lost`} by ${trText(o.reason)} after ${moves.current} moves.`)
     return true
   }
   const reply = async () => {
@@ -54,11 +55,11 @@ export function EndgameTrainer({ pos, swap, onResult }: { pos: EndgamePosition; 
       setExact(x.exact)
       const mine: Res = x.r === 'win' ? 'loss' : x.r === 'loss' ? 'win' : 'draw'
       const worse = (goal === 'win' && mine !== 'win') || (goal === 'draw' && mine === 'loss')
-      if (worse && moves.current > 0) { setSlips((n) => n + 1); setSlip(goal === 'win' ? `${game.current.san} lets the win slip. Take it back and find the right method.` : `${game.current.san} loses. Take it back and find the move that holds.`); setBusy(false); return }
+      if (worse && moves.current > 0) { setSlips((n) => n + 1); setSlip(goal === 'win' ? tr`${game.current.san} lets the win slip. Take it back and find the right method.` : tr`${game.current.san} loses. Take it back and find the move that holds.`); setBusy(false); return }
       // the point is made: no need to play sixty more moves
       const basic = pos.id.startsWith('mate')
-      if (goal === 'win' && !basic && moves.current >= 5 && x.cp < -900) { finish(true, 'The position is now completely winning. Technique shown.'); setBusy(false); return }
-      if (goal === 'draw' && moves.current >= 15 && mine === 'draw') { finish(true, `You held the draw for ${moves.current} moves against best play.`); setBusy(false); return }
+      if (goal === 'win' && !basic && moves.current >= 5 && x.cp < -900) { finish(true, tr`The position is now completely winning. Technique shown.`); setBusy(false); return }
+      if (goal === 'draw' && moves.current >= 15 && mine === 'draw') { finish(true, tr`You held the draw for ${moves.current} moves against best play.`); setBusy(false); return }
       if (x.reply) game.move({ from: x.reply.slice(0, 2), to: x.reply.slice(2, 4), promotion: x.reply[4] })
       bump(); over()
     } catch (e) { if (alive.current) setErr((e as Error).message) }
@@ -73,24 +74,24 @@ export function EndgameTrainer({ pos, swap, onResult }: { pos: EndgamePosition; 
     return true
   }
   const back = () => { game.takeback(1); moves.current--; setSlip(null); bump() }
-  const give = () => finish(false, 'Stopped. Read the method and try the position again.', 1)
+  const give = () => finish(false, tr`Stopped. Read the method and try the position again.`, 1)
   const last = game.current.move
   return (
     <div className="work">
-      <div className="left"><div className="boardrow plain"><Board fen={game.fen} orientation={me} movable={!busy && !res && !slip && atEnd ? me : null} onMove={mine} lastMove={last ? { from: last.from, to: last.to } : null} label="Endgame" /></div></div>
+      <div className="left"><div className="boardrow plain"><Board fen={game.fen} orientation={me} movable={!busy && !res && !slip && atEnd ? me : null} onMove={mine} lastMove={last ? { from: last.from, to: last.to } : null} label={tr`Endgame`} /></div></div>
       <div className="right">
         <div className="stack">
-          <p className="task">{pos.title}. {goal === 'win' ? `Win with ${SIDE(me)}.` : goal === 'draw' ? `Hold the draw with ${SIDE(me)}.` : `You are ${SIDE(me)}, the losing side. Resist as long as you can and watch the winning method.`}</p>
+          <p className="task">{pos.title}. {goal === 'win' ? tr`Win with ${SIDE(me)}.` : goal === 'draw' ? tr`Hold the draw with ${SIDE(me)}.` : tr`You are ${SIDE(me)}, the losing side. Resist as long as you can and watch the winning method.`}</p>
           {!res && !slip && <MoveInput onSan={mine} disabled={busy || game.turn !== me} />}
-          <p className="note" role="status">{busy ? 'Your opponent is looking for the best defence.' : exact === null ? '' : exact ? 'Checked with the endgame tablebase.' : 'Checked with the engine. With a connection and seven pieces or fewer, the exact tablebase is used.'}</p>
-          {err && <div className="feedback bad" role="alert"><p>{err}</p><button className="btn" onClick={() => void reply()}>Try again</button></div>}
-          {slip && <div className="feedback bad" role="status"><b>The result changed</b><p>{slip}</p><button className="btn main" onClick={back}>Take back</button></div>}
+          <p className="note" role="status">{busy ? tr`Your opponent is looking for the best defence.` : exact === null ? '' : exact ? tr`Checked with the endgame tablebase.` : tr`Checked with the engine. With a connection and seven pieces or fewer, the exact tablebase is used.`}</p>
+          {err && <div className="feedback bad" role="alert"><p>{err}</p><button className="btn" onClick={() => void reply()}>{tr`Try again`}</button></div>}
+          {slip && <div className="feedback bad" role="status"><b>{tr`The result changed`}</b><p>{slip}</p><button className="btn main" onClick={back}>{tr`Take back`}</button></div>}
           {hint && <p className="feedback mid">{pos.hint}</p>}
-          {res && <><FeedbackBox ok={res.ok} text={[res.text, ...(slips ? [`${slips} move${slips > 1 ? 's' : ''} changed the result on the way, so this position comes back soon.`] : [])]} /><p><b>Method.</b> {pos.technique}</p></>}
-          {!res && <div className="row"><button className="btn" onClick={() => setHint(true)} disabled={hint}>Hint</button><button className="btn" onClick={give}>Stop here</button></div>}
+          {res && <><FeedbackBox ok={res.ok} text={[res.text, ...(slips ? [tr`${slips} move${slips > 1 ? 's' : ''} changed the result on the way, so this position comes back soon.`] : [])]} /><p><b>{tr`Method.`}</b> {pos.technique}</p></>}
+          {!res && <div className="row"><button className="btn" onClick={() => setHint(true)} disabled={hint}>{tr`Hint`}</button><button className="btn" onClick={give}>{tr`Stop here`}</button></div>}
         </div>
         <div className="panel stack"><MoveList game={game} v={v} onGo={(id) => { game.goTo(id); bump() }} /><NavButtons game={game} bump={bump} /></div>
-        <p><Link to={`/analysis?fen=${encodeURIComponent(game.fen)}`}>Open this position in Analysis</Link></p>
+        <p><Link to={`/analysis?fen=${encodeURIComponent(game.fen)}`}>{tr`Open this position in Analysis`}</Link></p>
       </div>
     </div>
   )

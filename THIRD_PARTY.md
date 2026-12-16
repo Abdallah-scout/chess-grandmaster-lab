@@ -11,6 +11,7 @@
 | Workbox runtime (through vite-plugin-pwa) | 7.4 | MIT | offline use |
 | @anthropic-ai/sdk | 1.21 | Apache-2.0 | local server only, optional coach |
 | Alegreya, Alegreya Sans | Fontsource 5.3 | OFL-1.1 | Juan Pablo del Peral, Huerta Tipográfica |
+| Markazi Text, IBM Plex Sans Arabic | Fontsource 5 | OFL-1.1 | Arabic letters; Borna Izadpanah and others; IBM |
 | Pieces "Chessnut" | from lichess-org/lila | Apache-2.0 | Alexis Luengas |
 | Pieces "Fantasy", "Celtic", "Spatial" | from lichess-org/lila | MIT | Maurizio Monge |
 | Puzzles (`puzzles.json`) | sample of 5,281 | CC0 | Lichess open database, <https://database.lichess.org> |

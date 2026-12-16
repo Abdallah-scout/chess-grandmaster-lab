@@ -24,10 +24,12 @@ Rules:
 - Write short paragraphs of plain text in standard algebraic notation. No headings, no tables. Match the requested depth.`
 const DEPTH = { 1: 'Simple: about 80 words for a beginner.', 2: 'Intermediate: about 150 words.', 3: 'Advanced: about 250 words, with structure and plans for both sides.', 4: 'Deep: up to 450 words, walking through the critical lines of the brief.' }
 
-export function buildMessages({ brief, level = 2, question = '', profile = null, history = [], task = '' }) {
+const LANGUAGE = { fr: 'French', ar: 'Modern Standard Arabic', aeb: 'Tunisian Arabic (Derja), in Arabic script' }
+
+export function buildMessages({ brief, level = 2, question = '', profile = null, history = [], task = '', language = 'en' }) {
   const turns = history.slice(-8).filter((h) => (h.role === 'user' || h.role === 'assistant') && typeof h.text === 'string').map((h) => ({ role: h.role, content: h.text.slice(0, 4000) }))
   while (turns.length && turns[0].role !== 'user') turns.shift()
-  const ask = [`<brief>${JSON.stringify(brief ?? null)}</brief>`, profile && `<profile>${JSON.stringify(profile)}</profile>`, `Depth: ${DEPTH[level] ?? DEPTH[2]}`, task && `Task: ${String(task).slice(0, 1000)}`, `<question>${String(question || 'Explain this position.').slice(0, 2000)}</question>`].filter(Boolean).join('\n')
+  const ask = [`<brief>${JSON.stringify(brief ?? null)}</brief>`, profile && `<profile>${JSON.stringify(profile)}</profile>`, `Depth: ${DEPTH[level] ?? DEPTH[2]}`, LANGUAGE[language] && `Answer in ${LANGUAGE[language]}. Keep moves in standard notation (Nf3).`, task && `Task: ${String(task).slice(0, 1000)}`, `<question>${String(question || 'Explain this position.').slice(0, 2000)}</question>`].filter(Boolean).join('\n')
   return [...turns, { role: 'user', content: ask }]
 }
 

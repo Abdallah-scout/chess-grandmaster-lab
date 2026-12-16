@@ -1,3 +1,4 @@
+import { tr } from '../i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { db, dayOf } from '../db/db'
@@ -8,18 +9,18 @@ import { Choice, Meter, useData } from '../ui/parts'
 import { PuzzleBoard, type PuzzleResult } from '../ui/PuzzleBoard'
 
 type Mode = 'adaptive' | 'daily' | 'timed' | 'streak' | 'mistakes'
-const MODES = [['adaptive', 'Training'], ['daily', 'Daily three'], ['timed', 'Timed'], ['streak', 'Streak'], ['mistakes', 'My misses']] as const
+const MODES = [['adaptive', tr`Training`], ['daily', tr`Daily three`], ['timed', tr`Timed`], ['streak', tr`Streak`], ['mistakes', tr`My misses`]] as const
 const ABOUT: Record<Mode, string> = {
-  adaptive: 'Difficulty follows your puzzle rating. Themes you miss come up more often.', daily: 'The same three puzzles all day: one easier, one at your level, one harder.', timed: 'Solve as many as you can. Three misses end the run.',
-  streak: 'Each puzzle is harder than the last. One miss ends the streak.', mistakes: 'Puzzles you missed, until you solve them. They also return on your review schedule.',
+  adaptive: tr`Difficulty follows your puzzle rating. Themes you miss come up more often.`, daily: tr`The same three puzzles all day: one easier, one at your level, one harder.`, timed: tr`Solve as many as you can. Three misses end the run.`,
+  streak: tr`Each puzzle is harder than the last. One miss ends the streak.`, mistakes: tr`Puzzles you missed, until you solve them. They also return on your review schedule.`,
 }
 
 export default function Tactics() {
   useStudy('tactics')
   const { data, error } = useData<RawPuzzle[]>('puzzles.json')
   const all = useMemo(() => data?.map(toPuzzle), [data])
-  if (error) return <p className="feedback bad" role="alert">{error} Reload the page to try again.</p>
-  if (!all) return <p className="note">Loading puzzles.</p>
+  if (error) return <p className="feedback bad" role="alert">{tr`${error} Reload the page to try again.`}</p>
+  if (!all) return <p className="note">{tr`Loading puzzles.`}</p>
   return <Trainer all={all} />
 }
 
@@ -42,10 +43,10 @@ function Trainer({ all }: { all: Puzzle[] }) {
     const seen = new Set(as.slice(-1500).map((a) => a.ref)), r = useApp.getState().profile.puzzle.r
     let p: Puzzle | null = null
     if (m === 'adaptive') p = pick(all, { target: r - 40, theme: th || (opening ? undefined : pickTheme(themeStats(as))), opening: opening || undefined, seen })
-    else if (m === 'daily') { const done = new Set(as.filter((a) => a.meta?.daily === dayOf()).map((a) => a.ref)); const key = `gml-daily-${dayOf()}`; let ids = JSON.parse(localStorage.getItem(key) ?? 'null') as string[] | null; if (!ids) { ids = daily(all, dayOf(), r).map((x) => x.id); for (const k of Object.keys(localStorage)) if (k.startsWith('gml-daily-')) localStorage.removeItem(k); localStorage.setItem(key, JSON.stringify(ids)) } p = ids.map((i) => byId.get(i)!).find((x) => x && !done.has(x.id)) ?? null; if (!p) setNote('Today’s three are done. New ones arrive tomorrow.') }
+    else if (m === 'daily') { const done = new Set(as.filter((a) => a.meta?.daily === dayOf()).map((a) => a.ref)); const key = `gml-daily-${dayOf()}`; let ids = JSON.parse(localStorage.getItem(key) ?? 'null') as string[] | null; if (!ids) { ids = daily(all, dayOf(), r).map((x) => x.id); for (const k of Object.keys(localStorage)) if (k.startsWith('gml-daily-')) localStorage.removeItem(k); localStorage.setItem(key, JSON.stringify(ids)) } p = ids.map((i) => byId.get(i)!).find((x) => x && !done.has(x.id)) ?? null; if (!p) setNote(tr`Today’s three are done. New ones arrive tomorrow.`) }
     else if (m === 'timed') p = pick(all, { target: r - 350 + level * 25, theme: th || undefined, seen })
     else if (m === 'streak') p = pick(all, { target: 700 + level * 70, theme: th || undefined, seen })
-    else { const last = new Map(as.map((a) => [a.ref, a.score])); const miss = [...last].filter(([, s]) => s < 0.5).map(([i]) => i); p = byId.get(miss[Math.floor(Math.random() * miss.length)] ?? '') ?? null; if (!p) setNote('No open misses. Solve some puzzles first, or enjoy the clean sheet.') }
+    else { const last = new Map(as.map((a) => [a.ref, a.score])); const miss = [...last].filter(([, s]) => s < 0.5).map(([i]) => i); p = byId.get(miss[Math.floor(Math.random() * miss.length)] ?? '') ?? null; if (!p) setNote(tr`No open misses. Solve some puzzles first, or enjoy the clean sheet.`) }
     setPuzzle(p)
   }, [all, byId, opening])
 
@@ -75,26 +76,26 @@ function Trainer({ all }: { all: Puzzle[] }) {
   const groups = [...new Set(Object.values(THEMES).map((t) => t.group))]
   return (
     <>
-      <div className="head"><div><h1>Tactics</h1><p>{opening && mode === 'adaptive' ? `Puzzles from games with the ${opening.replaceAll('_', ' ')}.` : ABOUT[mode]}</p></div><p className="num"><b>{Math.round(profile.puzzle.r)}</b> puzzle rating{profile.puzzle.rd > 110 ? ' (still settling)' : ''}</p></div>
+      <div className="head"><div><h1>{tr`Tactics`}</h1><p>{opening && mode === 'adaptive' ? tr`Puzzles from games with the ${opening.replaceAll('_', ' ')}.` : ABOUT[mode]}</p></div><p className="num"><b>{Math.round(profile.puzzle.r)}</b>{' '}{tr`puzzle rating${profile.puzzle.rd > 110 ? tr` (still settling)` : ''}`}</p></div>
       <div className="row between" style={{ marginBottom: '1rem' }}>
-        <Choice label="Mode" value={mode} onChange={setMode} options={MODES} />
-        <div className="row"><select aria-label="Theme" value={theme} disabled={mode === 'daily' || mode === 'mistakes'} onChange={(e) => setQ(e.target.value ? { theme: e.target.value } : {})} style={{ width: 'auto' }}><option value="">All themes</option>{groups.map((g) => <optgroup key={g} label={g}>{Object.entries(THEMES).filter(([, t]) => t.group === g).map(([k, t]) => <option key={k} value={k}>{t.label}</option>)}</optgroup>)}</select>
-          {!running && <label className="check"><input type="checkbox" checked={full} disabled={!!result} onChange={(e) => setFull(e.target.checked)} />Enter the full line</label>}</div>
+        <Choice label={tr`Mode`} value={mode} onChange={setMode} options={MODES} />
+        <div className="row"><select aria-label={tr`Theme`} value={theme} disabled={mode === 'daily' || mode === 'mistakes'} onChange={(e) => setQ(e.target.value ? { theme: e.target.value } : {})} style={{ width: 'auto' }}><option value="">{tr`All themes`}</option>{groups.map((g) => <optgroup key={g} label={g}>{Object.entries(THEMES).filter(([, t]) => t.group === g).map(([k, t]) => <option key={k} value={k}>{t.label}</option>)}</optgroup>)}</select>
+          {!running && <label className="check"><input type="checkbox" checked={full} disabled={!!result} onChange={(e) => setFull(e.target.checked)} />{tr`Enter the full line`}</label>}</div>
       </div>
-      {running && <p className="task num" role="status">{mode === 'timed' ? `${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')} left, ` : ''}{run.ok} solved{mode === 'timed' ? `, ${run.miss} of 3 misses` : ''}. Best {Math.max(run.best, run.ok)}.</p>}
-      {finished ? <div className="panel stack"><h2>{mode === 'timed' ? `${run.ok} solved in this run` : `Streak of ${run.ok}`}</h2><p>{run.ok > run.best ? 'A new personal best.' : 'Replay your misses before you start again. That is where the learning is.'}</p><div className="row"><button className="btn main" onClick={restart}>Start again</button><button className="btn" onClick={() => setMode('mistakes')}>Replay misses</button></div></div>
+      {running && <p className="task num" role="status">{tr`${mode === 'timed' ? tr`${Math.floor(run.left / 60)}:${String(run.left % 60).padStart(2, '0')} left, ` : ''}${run.ok} solved${mode === 'timed' ? tr`, ${run.miss} of 3 misses` : ''}. Best ${Math.max(run.best, run.ok)}.`}</p>}
+      {finished ? <div className="panel stack"><h2>{mode === 'timed' ? tr`${run.ok} solved in this run` : tr`Streak of ${run.ok}`}</h2><p>{run.ok > run.best ? tr`A new personal best.` : tr`Replay your misses before you start again. That is where the learning is.`}</p><div className="row"><button className="btn main" onClick={restart}>{tr`Start again`}</button><button className="btn" onClick={() => setMode('mistakes')}>{tr`Replay misses`}</button></div></div>
         : puzzle ? (
           <PuzzleBoard key={puzzle.id + mode + full} puzzle={puzzle} onResult={done} fullLine={full && !running}>
-            {result && mode !== 'timed' && <div className="row"><button className="btn main" onClick={() => void next(mode, theme, run.ok)}>Next puzzle</button>{delta !== null && <span className={`num ${delta >= 0 ? 'good-t' : 'bad-t'}`}>{delta >= 0 ? `+${delta}` : `−${-delta}`} rating</span>}</div>}
+            {result && mode !== 'timed' && <div className="row"><button className="btn main" onClick={() => void next(mode, theme, run.ok)}>{tr`Next puzzle`}</button>{delta !== null && <span className={`num ${delta >= 0 ? 'good-t' : 'bad-t'}`}>{tr`${delta >= 0 ? `+${delta}` : `−${-delta}`} rating`}</span>}</div>}
             {theme && !result && <p className="note">{THEMES[theme].tip}</p>}
-            <details open={!!result && mode !== 'timed'}><summary>Your themes</summary><ThemeTable stats={stats} /></details>
+            <details open={!!result && mode !== 'timed'}><summary>{tr`Your themes`}</summary><ThemeTable stats={stats} /></details>
           </PuzzleBoard>
-        ) : <p className="panel">{note || 'Choosing a puzzle.'}</p>}
+        ) : <p className="panel">{note || tr`Choosing a puzzle.`}</p>}
     </>
   )
 }
 function ThemeTable({ stats }: { stats: ReturnType<typeof themeStats> }) {
   const s = stats.filter((x) => THEMES[x.key]).sort((a, b) => a.value - b.value).slice(0, 10)
-  if (!s.length) return <p className="note">Your weakest themes appear here after the first puzzles.</p>
-  return <div className="stack"><p className="note">50 means as expected for your level. The weakest come first.</p>{s.map((x) => <Meter key={x.key} label={themeLabel(x.key)} value={x.value} text={`${Math.round(x.value * 100)}, ${x.n} tries`} tone={x.value < 0.42 ? 'bad' : x.value > 0.58 ? 'good' : undefined} />)}</div>
+  if (!s.length) return <p className="note">{tr`Your weakest themes appear here after the first puzzles.`}</p>
+  return <div className="stack"><p className="note">{tr`50 means as expected for your level. The weakest come first.`}</p>{s.map((x) => <Meter key={x.key} label={themeLabel(x.key)} value={x.value} text={tr`${Math.round(x.value * 100)}, ${x.n} tries`} tone={x.value < 0.42 ? 'bad' : x.value > 0.58 ? 'good' : undefined} />)}</div>
 }
