@@ -33,7 +33,7 @@ Checks: typecheck passes; 80 unit tests pass, 1 is skipped; 35 browser tests pas
 
 1. **The app is silent.** `sound: false` in `src/db/db.ts`; most people never learn there is sound.
 2. **Every move sounds the same.** Five beeps for everything in `src/ui/sound.ts`; a capture, castling and a quiet pawn move cannot be told apart.
-3. **The first visit is a form.** Nine fields and no chess before the first click, in `src/pages/Assessment.tsx`.
+3. **The first visit is a form.** Eleven questions and no chess before the first click, in `src/pages/Assessment.tsx`.
 4. **Captures have no weight.** The taken piece disappears in one frame, before the other piece arrives: `reconcile()` in `src/ui/Board.tsx` drops it at once.
 5. **Winning feels like nothing.** A plain panel with one line of text, in `src/pages/Play.tsx`.
 6. **Solving a puzzle is a green box.** No reaction on the board, where the eyes are: `src/ui/PuzzleBoard.tsx`.
