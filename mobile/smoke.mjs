@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 const ID = 'io.github.abdallahscout.chessgrandmasterlab', adb = (...a) => execFileSync('adb', a, { encoding: 'utf8' }).trim(), sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-const until = async (what, f, n = 90) => { let last; for (let i = 0; i < n; i++) { try { const v = await f(); if (v) return v } catch (e) { last = e } await sleep(2000) } throw new Error(`Timed out: ${what}. ${last?.message ?? ''}`) }
+const until = async (what, f, n = 90) => { let last; for (let i = 0; i < n; i++) { try { const v = await f(); if (v) return v } catch (e) { if (e.message !== last?.message) console.log(`${what}, try ${i}: ${e.message}`); last = e } await sleep(2000) } throw new Error(`Timed out: ${what}. ${last?.message ?? ''}`) }
 let shot = () => {}
 try {
   adb('shell', 'am', 'start', '-W', '-n', `${ID}/.MainActivity`)
@@ -35,7 +35,9 @@ try {
   if (!await run(`!!Capacitor.Plugins.Share || Capacitor.isPluginAvailable('Share')`)) throw new Error('The share menu is missing')
   console.log('SMOKE OK', await run(`navigator.userAgent + ' | ' + document.querySelector('.lines li').textContent.slice(0, 40)`)); process.exit(0)
 } catch (e) {
-  let log = ''
-  try { shot('android-failed.png'); log = adb('logcat', '-d', '-t', '3000').split('\n').filter((l) => /AndroidRuntime|FATAL|chromium|Capacitor|lowmemory|WebView|has died|ANR in/i.test(l)).slice(-25).join('%0A') } catch { /* no phone */ }
-  console.log(`::error::SMOKE FAILED ${e.message}%0A${log}`); process.exit(1)
+  const ask = (f) => { try { return f() } catch (x) { return `(${x.message.split('\n')[0]})` } }
+  ask(() => shot('android-failed.png'))
+  const log = ask(() => adb('logcat', '-d')).split('\n').filter((l) => /AndroidRuntime|FATAL|F DEBUG|chromium|Capacitor\/|lowmemorykiller|has died|ANR in|crash/i.test(l)).slice(-30).map((l) => l.slice(0, 220))
+  const parts = [`SMOKE FAILED ${e.message}`, `devices: ${ask(() => adb('devices'))}`, `pid: ${ask(() => adb('shell', 'pidof', ID))}`, `exit: ${ask(() => adb('shell', 'dumpsys', 'activity', 'exit-info', ID)).slice(0, 900)}`, ...log]
+  console.log(`::error::${parts.join('\n').replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`); process.exit(1)
 }
