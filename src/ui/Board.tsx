@@ -78,7 +78,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
   const landed = useRef<number | null>(null) // sprite that was just dropped: it must not slide from its origin
   const fxRef = useRef<Particles | null>(null)
   const finaleDone = useRef<string | null>(null)
-  const tip = useRef<Animation | null>(null)
+  const tip = useRef<Animation | null>(null), landing = useRef<ReturnType<typeof setTimeout>>(undefined)
   const sheenPoint = useRef<{ rect: DOMRect; x: number; y: number } | null>(null)
   const sheenFrame = useRef(0)
 
@@ -93,7 +93,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
   useEffect(() => { // the one place where the position changes: sound, then the board effects
     const prev = heard.current, dropped = landed.current
     heard.current = fen; landed.current = null
-    tip.current?.cancel(); tip.current = null
+    tip.current?.cancel(); tip.current = null; clearTimeout(landing.current) // a quick next move: the last one no longer lands
     if (prev === fen || !lastMove) return
     moveSound(prev, fen, lastMove, orientation === 'b')
     setTimeout(() => setGhosts([]), 700) // a ghost whose animation never ends (effects switched off) goes anyway
@@ -105,7 +105,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     fx()?.trail(at(m.from), at(m.to))
     haptic(m.captured ? 'capture' : /[+#]$/.test(m.san) ? 'check' : 'tap')
     const delay = animation && !dropped ? 170 : 0 // the piece slides first, then it lands
-    setTimeout(() => {
+    landing.current = setTimeout(() => {
       const p = fx(), mover = el(m.to)
       if (mover) springTo(mover, [{ transform: 'scale(1,1)' }, { transform: m.captured ? 'scale(1.05,.9)' : 'scale(1.02,.94)' }, { transform: 'scale(1,1)' }], { duration: m.captured ? 170 : 140 })
       if (m.promotion && mover) springTo(mover, [{ transform: 'rotate(-90deg) scale(.6)' }, { transform: 'rotate(0deg) scale(1)' }], { duration: 420 })
@@ -126,7 +126,8 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     const p = (fxRef.current ??= makeParticles(box.current!))
     if (finale === 'win') p.confetti(); else p.shimmer()
   }, [finale, fen, fxOn]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => () => { fxRef.current?.destroy(); fxRef.current = null }, [])
+  useEffect(() => () => { fxRef.current?.destroy(); fxRef.current = null; clearTimeout(landing.current); cancelAnimationFrame(sheenFrame.current) }, [])
+  useEffect(() => { fxRef.current?.clear() }, [orientation]) // turned board: running particles would be on the wrong squares
 
   const flip = orientation === 'b'
   const pos = (s: string) => ({ x: flip ? 7 - fileOf(s) : fileOf(s), y: flip ? rankOf(s) - 1 : 8 - rankOf(s) })
@@ -171,7 +172,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
       if (!sheenFrame.current) sheenFrame.current = requestAnimationFrame(() => {
         sheenFrame.current = 0
         const p = sheenPoint.current, r = p?.rect
-        if (p && r) sheen.current!.style.transform = `translate(${p.x - r.left - r.width * 0.3}px, ${p.y - r.top - r.width * 0.3}px)`
+        if (p && r && sheen.current) sheen.current.style.transform = `translate(${p.x - r.left - r.width * 0.3}px, ${p.y - r.top - r.width * 0.3}px)`
       })
     }
   }
@@ -204,7 +205,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     }
   }
   const key = (e: KeyboardEvent) => {
-    if (promo) { if (e.key === 'Escape') setPromo(null); return }
+    if (promo) { if (e.key === 'Escape') { landed.current = null; setPromo(null) } return }
     const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
     const c = cursor ?? (flip ? 'e7' : 'e2')
     if (d[e.key]) {
@@ -231,7 +232,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
       <div
         ref={box} className={`board theme-${boardTheme}${animation ? ' animate' : ''}${onSquare ? ' picking' : ''}${mate ? ' mate' : ''}`} tabIndex={0} role="application" data-testid="board" data-fen={fen}
         aria-label={tr`${label}. ${SIDE(chess.turn())} to move. Use the arrow keys to look around and Enter to pick a piece or square.`}
-        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} onPointerEnter={enter} onPointerLeave={leave} onContextMenu={(e) => e.preventDefault()} onKeyDown={key} onBlur={() => setCursor(null)}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { landed.current = null; setDrag(null) }} onPointerEnter={enter} onPointerLeave={leave} onContextMenu={(e) => e.preventDefault()} onKeyDown={key} onBlur={() => setCursor(null)}
       >
         {SQUARES.map((s) => {
           const p = pos(s), dark = (p.x + p.y) % 2 === 1
