@@ -148,7 +148,12 @@ export const Choice = <T extends string | number>({ options, value, onChange, la
   <div className="choice" role="radiogroup" aria-label={label}>{options.map(([v, t]) => <button key={v} type="button" role="radio" aria-checked={v === value} onClick={() => onChange(v)}>{t}</button>)}</div>
 )
 export const FeedbackBox = ({ ok, partial, text }: { ok: boolean; partial?: boolean; text: string[] }) => <div className={`feedback ${ok ? 'good' : partial ? 'mid' : 'bad'}`} role="status"><b>{ok ? tr`Correct` : partial ? tr`Partly right` : tr`Not quite`}</b>{text.map((t, i) => <p key={i}>{t}</p>)}</div>
-export function download(name: string, text: string, type = 'text/plain') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
+interface Native { isNativePlatform?: () => boolean; nativePromise: (plugin: string, method: string, o: object) => Promise<{ uri: string }> }
+export function download(name: string, text: string, type = 'text/plain') {
+  const n = (window as { Capacitor?: Native }).Capacitor
+  // The Android app has no download folder of its own: it hands the file to the share menu (Files, Drive, e-mail).
+  if (n?.isNativePlatform?.()) { void n.nativePromise('Filesystem', 'writeFile', { path: name, data: text, directory: 'CACHE', encoding: 'utf8' }).then((f) => n.nativePromise('Share', 'share', { title: name, files: [f.uri] })).catch(() => undefined); return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
 export async function copy(text: string) { try { await navigator.clipboard.writeText(text); useApp.getState().say(tr`Copied.`) } catch { useApp.getState().say(tr`The browser blocked copying. Select the text and copy it by hand.`) } }
 export const fmtTime = (s: number) => (s >= 3600 ? tr`${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? tr`${Math.floor(s / 60)} min` : `${Math.round(s)} s`)
 export const lineText = lineToText

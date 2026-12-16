@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { START_FEN } from '../core/game'
 import { asset, WEB } from '../site'
 import { LanguagePicker } from '../ui/Language'
-import { install, isApple, useInstall } from '../install'
+import { install, useInstall } from '../install'
 import { llmStatus, type LlmStatus } from '../coach/llm'
 import { CLEARABLE, TABLES, checkIntegrity, clearTables, exportAll, importAll, repair, type Issue } from '../db/backup'
 import { dayOf } from '../db/db'
@@ -16,7 +16,7 @@ import { Board } from '../ui/Board'
 import { Choice, download, useEngineInfo } from '../ui/parts'
 import { play } from '../ui/sound'
 
-const THEMES = [['boxwood', tr`Boxwood`], ['walnut', tr`Walnut`], ['felt', tr`Felt`], ['slate', tr`Slate`], ['ivory', tr`Ivory`]] as [string, string][]
+const THEMES = [['gold', tr`Gold`], ['boxwood', tr`Boxwood`], ['walnut', tr`Walnut`], ['felt', tr`Felt`], ['slate', tr`Slate`], ['ivory', tr`Ivory`]] as [string, string][]
 const SETS = [['chessnut', tr`Chessnut`], ['fantasy', tr`Fantasy`], ['celtic', tr`Celtic`], ['spatial', tr`Spatial`]] as [string, string][]
 export default function Settings() {
   const { settings: s, setSettings: set, say } = useApp(), info = useEngineInfo(), r = useRef(resources()).current
@@ -61,11 +61,7 @@ function Llm() {
 }
 function Install() {
   const { offer, installed } = useInstall()
-  return <section className="panel stack"><h2>{tr`Install the app`}</h2>{installed ? <p>{tr`The app is installed on this device. It also opens without internet.`}</p> : <>
-    {offer ? <button className="btn main" style={{ justifySelf: 'start' }} onClick={() => void install()}>{tr`Install on this device`}</button>
-      : isApple() ? <p>{tr`Open this page in Safari, tap the Share button, then choose`}{' '}<b>{tr`Add to Home Screen`}</b>.</p>
-      : <p>{tr`Open the browser menu and choose`}{' '}<b>{tr`Install app`}</b>{' '}{tr`or`}{' '}<b>{tr`Add to Home screen`}</b>{tr`. On a computer, Chrome and Edge show an install icon in the address bar.`}</p>}
-    <p className="note">{tr`It is free and then also opens without internet.${isApple() && tr` Safari can delete the data of a page you have not opened for a week. The app on the home screen is not affected, so install it before you start training.`}`}</p></>}</section>
+  return <section className="panel stack"><h2>{tr`Install the app`}</h2><p>{installed ? tr`The app is installed on this device. It also opens without internet.` : tr`For Windows, Linux, Mac, Android, iPhone and iPad.`}</p><div className="row">{offer && !installed && <button className="btn main" onClick={() => void install()}>{tr`Install on this device`}</button>}<Link className="btn" to="/install">{tr`Get the app`}</Link></div></section>
 }
 function Reminder() {
   const { settings: s, setSettings, say } = useApp(), [state, setState] = useState(reminderState())

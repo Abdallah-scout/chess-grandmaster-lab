@@ -130,7 +130,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
   const ghost = (s: Square) => { const r = box.current!.getBoundingClientRect(), w = r.width / 8; return { transform: `translate(${drag!.x - r.left - w / 2}px, ${drag!.y - r.top - w / 2}px) scale(1.12)`, transition: 'none', zIndex: 5, ...(s ? {} : {}) } }
 
   return (
-    <div className="board-wrap">
+    <div className="board-wrap"><div className="board-frame">
       <div
         ref={box} className={`board theme-${boardTheme}${animation ? ' animate' : ''}${onSquare ? ' picking' : ''}`} tabIndex={0} role="application" data-testid="board" data-fen={fen}
         aria-label={tr`${label}. ${SIDE(chess.turn())} to move. Use the arrow keys to look around and Enter to pick a piece or square.`}
@@ -161,7 +161,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
             ))}
           </div>
         )}
-      </div>
+      </div></div>
       <span className="sr" aria-live="polite">{say}</span>
     </div>
   )

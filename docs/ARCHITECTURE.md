@@ -50,8 +50,13 @@ Local server ── server/ ................... static files, security headers, 
 
 The server listens on 127.0.0.1 only and rejects model requests from other origins. Strict content security policy; outgoing connections only to the four documented hosts. Imported PGN and backups are parsed and validated, never executed. Keys live in `.env`, which is excluded from git.
 
+## Installed programs
+
+`vite build --mode app` makes a build without service worker. `desktop/main.cjs` serves it from a private `app://` address with cross-origin isolation, so the engine uses several cores; the page has no access to Node, and links open in the normal browser. `mobile/` packs the same build for Android, where the engine runs on one core. Both start offline from the first time. `.github/workflows/release.yml` installs every program on its system, starts it and waits for engine lines.
+
 ## Known limits
 
+- The programs do not update themselves. Windows and Mac files are not signed.
 - The strength levels of the opponents are search settings. They were not calibrated against human ratings.
 - The puzzle data has no separate "overloading" tag, and decoys are tagged as attraction. The app groups them that way and says so in the theme names.
 - Prophylaxis, positional sacrifices and restriction have no automatic right answer. There you grade your own plan against the coach's view.

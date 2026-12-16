@@ -1,0 +1,13 @@
+{
+  "name": "chess-grandmaster-lab",
+  "productName": "Chess Grandmaster Lab",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Free chess training: play, puzzles, coach, openings, endgames and game review. Works offline.",
+  "homepage": "https://abdallah-scout.github.io/chess-grandmaster-lab/",
+  "author": { "name": "Abdallah Djarraya", "email": "73775699+Abdallah-scout@users.noreply.github.com" },
+  "license": "GPL-3.0-or-later",
+  "main": "main.cjs",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "45.7.0", "electron-builder": "26.18.0" }
+}

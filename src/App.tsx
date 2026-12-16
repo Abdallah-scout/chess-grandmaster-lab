@@ -2,6 +2,7 @@ import { tr } from './i18n'
 import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
 import { BrowserRouter, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { asset } from './site'
+import { Icon } from './ui/icons'
 import { LanguagePicker } from './ui/Language'
 import { startReminder } from './reminder'
 import { useApp } from './state'
@@ -10,13 +11,13 @@ const P = {
   Dashboard: lazy(() => import('./pages/Dashboard')), Play: lazy(() => import('./pages/Play')), Analysis: lazy(() => import('./pages/Analysis')), Games: lazy(() => import('./pages/Games')), Review: lazy(() => import('./pages/GameReview')),
   Coach: lazy(() => import('./pages/Coach')), Tactics: lazy(() => import('./pages/Tactics')), Due: lazy(() => import('./pages/Due')), Calculation: lazy(() => import('./pages/Calculation')), Visualization: lazy(() => import('./pages/Visualization')),
   Openings: lazy(() => import('./pages/Openings')), Strategy: lazy(() => import('./pages/Strategy')), Endgames: lazy(() => import('./pages/Endgames')), Progress: lazy(() => import('./pages/Progress')), Program: lazy(() => import('./pages/Program')),
-  Assessment: lazy(() => import('./pages/Assessment')), Settings: lazy(() => import('./pages/Settings')), Notes: lazy(() => import('./pages/Notes')),
+  Assessment: lazy(() => import('./pages/Assessment')), Settings: lazy(() => import('./pages/Settings')), Notes: lazy(() => import('./pages/Notes')), Install: lazy(() => import('./pages/Install')),
 }
 const NAV: [string, [string, string][]][] = [
   [tr`Today`, [['/', tr`Dashboard`], ['/review', tr`Reviews due`], ['/program', tr`Program`]]],
   [tr`Board`, [['/play', tr`Play`], ['/analysis', tr`Analysis`], ['/games', tr`My games`], ['/coach', tr`Coach`]]],
   [tr`Academy`, [['/tactics', tr`Tactics`], ['/calculation', tr`Calculation`], ['/visualization', tr`Visualization`], ['/openings', tr`Openings`], ['/strategy', tr`Positional play`], ['/endgames', tr`Endgames`]]],
-  [tr`You`, [['/progress', tr`Progress`], ['/notes', tr`Lessons`], ['/assessment', tr`Assessment`], ['/settings', tr`Settings`]]],
+  [tr`You`, [['/progress', tr`Progress`], ['/notes', tr`Lessons`], ['/assessment', tr`Assessment`], ['/settings', tr`Settings`], ['/install', tr`Get the app`]]],
 ]
 
 class Boundary extends Component<{ children: ReactNode; at: string }, { error: Error | null }> {
@@ -38,7 +39,7 @@ function Shell() {
     <div className="shell">
       <header className={`side${menu ? ' open' : ''}`}>
         <NavLink to="/" className="brand"><img src={asset('favicon.svg')} alt="" />{tr`Grandmaster Lab`}</NavLink>
-        <nav aria-label={tr`Main`}>{NAV.map(([t, ls]) => <div key={t}><h2>{t}</h2><ul>{ls.map(([to, n]) => <li key={to}><NavLink to={to} end={to === '/'}>{n}</NavLink></li>)}</ul></div>)}</nav>
+        <nav aria-label={tr`Main`}>{NAV.map(([t, ls]) => <div key={t}><h2>{t}</h2><ul>{ls.map(([to, n]) => <li key={to}><NavLink to={to} end={to === '/'}><Icon of={to} />{n}</NavLink></li>)}</ul></div>)}</nav>
         <LanguagePicker />
       </header>
       <main id="main">
@@ -51,7 +52,7 @@ function Shell() {
                 <Route path="/play" element={<P.Play />} /><Route path="/analysis" element={<P.Analysis />} /><Route path="/games" element={<P.Games />} /><Route path="/games/:id" element={<P.Review />} />
                 <Route path="/coach" element={<P.Coach />} /><Route path="/tactics" element={<P.Tactics />} /><Route path="/review" element={<P.Due />} /><Route path="/calculation" element={<P.Calculation />} /><Route path="/visualization" element={<P.Visualization />} />
                 <Route path="/openings" element={<P.Openings />} /><Route path="/strategy" element={<P.Strategy />} /><Route path="/endgames" element={<P.Endgames />} /><Route path="/progress" element={<P.Progress />} /><Route path="/program" element={<P.Program />} />
-                <Route path="/assessment" element={<P.Assessment />} /><Route path="/settings" element={<P.Settings />} /><Route path="/notes" element={<P.Notes />} />
+                <Route path="/assessment" element={<P.Assessment />} /><Route path="/settings" element={<P.Settings />} /><Route path="/notes" element={<P.Notes />} /><Route path="/install" element={<P.Install />} />
                 <Route path="*" element={<div className="stack"><h1>{tr`No such page`}</h1><p>{tr`Pick a section from the menu.`}</p></div>} />
               </Routes>
             </Suspense>
@@ -59,8 +60,8 @@ function Shell() {
         )}
       </main>
       <nav className="bottom" aria-label={tr`Quick`}>
-        <NavLink to="/" end>{tr`Today`}</NavLink><NavLink to="/play">{tr`Play`}</NavLink><NavLink to="/tactics">{tr`Tactics`}</NavLink><NavLink to="/coach">{tr`Coach`}</NavLink>
-        <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? tr`Close` : tr`More`}</button>
+        <NavLink to="/" end><Icon of="/" />{tr`Today`}</NavLink><NavLink to="/play"><Icon of="/play" />{tr`Play`}</NavLink><NavLink to="/tactics"><Icon of="/tactics" />{tr`Tactics`}</NavLink><NavLink to="/coach"><Icon of="/coach" />{tr`Coach`}</NavLink>
+        <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon of={menu ? 'close' : 'more'} />{menu ? tr`Close` : tr`More`}</button>
       </nav>
       {toast && <div className="toast" role="status">{toast.text}</div>}
     </div>

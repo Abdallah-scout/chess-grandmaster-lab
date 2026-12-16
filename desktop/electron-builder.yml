@@ -1,0 +1,30 @@
+appId: io.github.abdallahscout.chessgrandmasterlab
+productName: Chess Grandmaster Lab
+directories: { output: release }
+files: [main.cjs, icon.png, package.json, web/**]
+extraResources: [{ from: ../LICENSE, to: LICENSE.txt }, { from: ../THIRD_PARTY.md, to: THIRD_PARTY.md }]
+electronLanguages: [en-US, fr, ar]
+icon: icon.png
+win: { target: [{ target: nsis, arch: [x64] }], artifactName: ChessGrandmasterLab-Windows.exe }
+nsis: { oneClick: true, perMachine: false, deleteAppDataOnUninstall: false }
+mac:
+  target: [{ target: dmg, arch: [universal] }]
+  artifactName: ChessGrandmasterLab-Mac.dmg
+  category: public.app-category.board-games
+  # No Apple account: an ad-hoc signature, which Apple chips need to start the app at all.
+  identity: '-'
+  hardenedRuntime: false
+linux:
+  target: [AppImage, deb, rpm, pacman]
+  executableName: chess-grandmaster-lab
+  category: Game
+  synopsis: Free chess training that works offline
+  maintainer: Abdallah Djarraya <73775699+Abdallah-scout@users.noreply.github.com>
+  desktop: { entry: { Keywords: chess;stockfish;puzzles;coach;, Categories: "Game;BoardGame;" } }
+# This runtime also starts on systems without the old FUSE 2 library.
+toolsets: { appimage: 1.0.3 }
+appImage: { artifactName: ChessGrandmasterLab-Linux.AppImage }
+deb: { artifactName: ChessGrandmasterLab-Debian-Ubuntu.deb }
+rpm: { artifactName: ChessGrandmasterLab-Fedora.rpm }
+# The default list names packages that Arch no longer has, so the needed ones are written out.
+pacman: { artifactName: ChessGrandmasterLab-Arch.pacman, depends: [gtk3, nss, alsa-lib, libxss, libnotify, xdg-utils] }

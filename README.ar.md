@@ -18,7 +18,12 @@
 |---|---|
 | أندرويد | افتح الرابط في Chrome، ثم القائمة، ثم **تثبيت التطبيق** |
 | آيفون وآيباد | افتح الرابط في **Safari**، اضغط **مشاركة**، ثم **إضافة إلى الشاشة الرئيسية** |
-| ويندوز وماك ولينكس | في Chrome أو Edge اضغط رمز التثبيت في شريط العنوان |
+| Windows | [تنزيل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Windows.exe) |
+| Arch Linux | [تنزيل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Arch.pacman), `sudo pacman -U ./ChessGrandmasterLab-Arch.pacman` |
+| Linux | [Ubuntu وDebian وMint](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Debian-Ubuntu.deb), [Fedora](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Fedora.rpm), [أي لينكس آخر (AppImage)](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Linux.AppImage) |
+| Mac | [تنزيل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Mac.dmg) |
+
+ملفات ويندوز وماك بلا توقيع مدفوع، لذلك يطلب النظام تأكيدًا عند أول تشغيل.
 
 تُختار اللغة من صفحة الترحيب أو من الإعدادات. مبارياتك ونتائجك تبقى على جهازك، فاحفظ نسخة احتياطية من الإعدادات بين حين وآخر.
 

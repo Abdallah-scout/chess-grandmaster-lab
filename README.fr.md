@@ -16,7 +16,12 @@ Parties contre l’ordinateur, analyse avec Stockfish, coach, 5 281 problèmes t
 |---|---|
 | Android | ouvre le lien dans Chrome, menu, puis **Installer l’application** |
 | iPhone, iPad | ouvre le lien dans **Safari**, touche **Partager**, puis **Sur l’écran d’accueil** |
-| Windows, Mac, Linux | dans Chrome ou Edge, clique sur l’icône d’installation dans la barre d’adresse |
+| Windows | [Télécharger](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Windows.exe) |
+| Arch Linux | [Télécharger](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Arch.pacman), `sudo pacman -U ./ChessGrandmasterLab-Arch.pacman` |
+| Linux | [Ubuntu, Debian, Mint](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Debian-Ubuntu.deb), [Fedora](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Fedora.rpm), [tout autre Linux (AppImage)](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Linux.AppImage) |
+| Mac | [Télécharger](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Mac.dmg) |
+
+Les fichiers pour Windows et Mac n’ont pas de signature payante : le système demande donc une confirmation au premier lancement.
 
 La langue se choisit sur la page d’accueil ou dans les réglages. Tes parties et tes résultats restent sur ton appareil : pense à enregistrer une sauvegarde de temps en temps dans les réglages.
 

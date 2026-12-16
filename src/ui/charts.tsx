@@ -1,7 +1,7 @@
 import { tr } from '../i18n'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
-const BRASS = '#c9a75c', LINE = '#353a36', MUTED = '#a9ab9e', IVORY = '#ece7da'
+const BRASS = '#dcb557', LINE = '#3d3423', MUTED = '#b5aa90', IVORY = '#f3ecd9'
 const axis = { stroke: LINE, tick: { fill: MUTED, fontSize: 13 }, tickLine: false } as const
 const Tip = ({ active, payload, unit, text }: { active?: boolean; payload?: { payload: Record<string, unknown>; value: number }[]; unit?: string; text?: (p: Record<string, unknown>) => string }) =>
   active && payload?.length ? <div className="tip">{text ? text(payload[0].payload) : `${payload[0].payload.full ?? payload[0].payload.x}: ${payload[0].value}${unit ?? ''}`}</div> : null

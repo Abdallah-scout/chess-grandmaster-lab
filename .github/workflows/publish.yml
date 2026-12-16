@@ -14,6 +14,8 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm test
+      # The Android button appears on the download page once a signed file has been released.
+      - run: if curl -sfIL -o /dev/null "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/ChessGrandmasterLab-Android.apk"; then echo VITE_APK=1 >> "$GITHUB_ENV"; fi
       - run: npm run build:web
         env: { BASE_PATH: '/${{ github.event.repository.name }}/' }
       - if: github.ref == 'refs/heads/main'

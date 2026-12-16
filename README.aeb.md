@@ -18,7 +18,12 @@
 |---|---|
 | أندرويد | حلّ الرابط في Chrome، المينيو، وبعد **Installer l’application** |
 | آيفون وآيباد | حلّ الرابط في **Safari**، انزل على **Partager**، وبعد **Sur l’écran d’accueil** |
-| البيسي | في Chrome ولا Edge، انزل على علامة التركيب في شريط العنوان |
+| Windows | [نزّل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Windows.exe) |
+| Arch Linux | [نزّل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Arch.pacman), `sudo pacman -U ./ChessGrandmasterLab-Arch.pacman` |
+| Linux | [Ubuntu وDebian وMint](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Debian-Ubuntu.deb), [Fedora](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Fedora.rpm), [أي لينكس آخر (AppImage)](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Linux.AppImage) |
+| Mac | [نزّل](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Mac.dmg) |
+
+ملفات ويندوز وماك ما فيهمش توقيع بالفلوس، على هذاكا السيستام يطلب تأكيد أوّل مرّة.
 
 اللغة تختارها في أوّل صفحة ولا في الإعدادات. البارتيات والنتايج متاعك يقعدو في جهازك، أما سجّل نسخة احتياطية من وقت لوقت من الإعدادات.
 

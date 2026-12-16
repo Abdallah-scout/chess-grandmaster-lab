@@ -1,6 +1,10 @@
 node_modules
 dist
 dist-*
+desktop/web
+desktop/release
+desktop/icon.png
+mobile/web
 .env
 .env.*
 !.env.example

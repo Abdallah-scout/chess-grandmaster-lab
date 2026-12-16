@@ -1,0 +1,115 @@
+# Builds the installable programs, starts each one and lets the engine think. A tag like v1.2.0 also publishes them.
+name: Programs
+on:
+  push: { tags: ['v*'], branches: ['try/**'] }
+permissions: { contents: read }
+env: { CAPACITOR_TELEMETRY: '0' }
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix: { os: [windows-latest, ubuntu-latest, macos-latest] }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: '**/package-lock.json' }
+      - run: npm ci && npm run build:desktop && cp public/icon-512.png desktop/icon.png
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools xvfb
+      - working-directory: desktop
+        run: npm ci && npx electron-builder --publish never && ls -la release
+      - name: Install and start (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          ./desktop/release/ChessGrandmasterLab-Windows.exe //S
+          for i in $(seq 60); do app=$(find "$LOCALAPPDATA/Programs" -name 'Chess Grandmaster Lab.exe' 2>/dev/null | head -1); [ -n "$app" ] && break; sleep 2; done
+          sleep 5; echo "$app"; "$app" --smoke
+      - name: Install and start (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y ./desktop/release/ChessGrandmasterLab-Debian-Ubuntu.deb
+          xvfb-run -a chess-grandmaster-lab --smoke
+          chmod +x desktop/release/*.AppImage
+          xvfb-run -a desktop/release/ChessGrandmasterLab-Linux.AppImage --smoke
+      - name: Open the disk image and start (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach desktop/release/ChessGrandmasterLab-Mac.dmg -mountpoint /tmp/lab
+          cp -R "/tmp/lab/Chess Grandmaster Lab.app" /Applications/ && hdiutil detach /tmp/lab
+          codesign --verify --deep "/Applications/Chess Grandmaster Lab.app"
+          "/Applications/Chess Grandmaster Lab.app/Contents/MacOS/Chess Grandmaster Lab" --smoke
+      - uses: actions/upload-artifact@v7
+        with: { name: 'desktop-${{ runner.os }}', path: 'desktop/release/ChessGrandmasterLab-*.*', if-no-files-found: error }
+  other-linux:
+    needs: desktop
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { image: 'archlinux:latest', install: 'pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth && pacman -U --noconfirm ./ChessGrandmasterLab-Arch.pacman' }
+          - { image: 'fedora:latest', install: 'dnf install -y xorg-x11-server-Xvfb xorg-x11-xauth ./ChessGrandmasterLab-Fedora.rpm' }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: desktop-Linux }
+      # A container has no sandbox of its own for the window, hence the extra option. Normal systems do not need it.
+      - run: docker run --rm --shm-size=1g -v "$PWD:/lab" -w /lab ${{ matrix.image }} bash -c "${{ matrix.install }} && xvfb-run -a chess-grandmaster-lab --no-sandbox --smoke"
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm, cache-dependency-path: '**/package-lock.json' }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run build:mobile
+      - run: npm ci && npx cap sync android
+        working-directory: mobile
+      - run: sh ./gradlew --no-daemon assembleDebug
+        working-directory: mobile/android
+      - run: mkdir -p out && cp mobile/android/app/build/outputs/apk/debug/app-debug.apk out/debug.apk
+      - uses: actions/upload-artifact@v7
+        with: { name: android-debug, path: out/debug.apk }
+      - name: Signed files
+        if: startsWith(github.ref, 'refs/tags/v')
+        env: { KEY: '${{ secrets.ANDROID_KEY_BASE64 }}', ANDROID_KEY_PASSWORD: '${{ secrets.ANDROID_KEY_PASSWORD }}' }
+        run: |
+          if [ -z "$KEY" ]; then echo "::notice::No signing key yet, so this release has no Android file. See docs/STORES.md."; exit 0; fi
+          export ANDROID_KEY_FILE="$RUNNER_TEMP/release.p12"; printf %s "$KEY" | base64 -d > "$ANDROID_KEY_FILE"
+          (cd mobile/android && sh ./gradlew --no-daemon assembleRelease bundleRelease); rm -f "$ANDROID_KEY_FILE"
+          cp mobile/android/app/build/outputs/apk/release/app-release.apk out/ChessGrandmasterLab-Android.apk
+          cp mobile/android/app/build/outputs/bundle/release/app-release.aab out/ChessGrandmasterLab-GooglePlay.aab
+      - uses: actions/upload-artifact@v7
+        with: { name: android-release, path: 'out/ChessGrandmasterLab-*', if-no-files-found: ignore }
+  android-test:
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { name: android-debug }
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 35, target: google_apis, arch: x86_64, profile: pixel_6, script: 'adb install debug.apk && node mobile/smoke.mjs' }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: android-pictures, path: 'android-*.png' }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, other-linux, android, android-test]
+    runs-on: ubuntu-latest
+    permissions: { contents: write, actions: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with: { path: files, merge-multiple: true }
+      - run: |
+          rm -f files/debug.apk files/*.png files/*.blockmap
+          cd files && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt && cd ..
+          gh release create "$GITHUB_REF_NAME" files/* --verify-tag --title "Chess Grandmaster Lab ${GITHUB_REF_NAME#v}" --notes-file docs/RELEASE.md
+          gh workflow run publish.yml --ref main

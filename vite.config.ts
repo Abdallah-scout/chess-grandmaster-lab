@@ -18,11 +18,12 @@ export default defineConfig(({ mode }) => {
     react(),
     { name: 'coach-api', configureServer: (s) => { s.middlewares.use(coachMiddleware()) }, configurePreviewServer: (s) => { s.middlewares.use(coachMiddleware()) } },
     VitePWA({
+      disable: mode === 'app',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
         name: 'Chess Grandmaster Lab', short_name: 'GM Lab', description: 'A personal chess academy that is free and runs on your own phone or computer.',
-        theme_color: '#121413', background_color: '#121413', display: 'standalone', start_url: base, scope: base, id: base,
+        theme_color: '#120f0a', background_color: '#120f0a', display: 'standalone', start_url: base, scope: base, id: base,
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

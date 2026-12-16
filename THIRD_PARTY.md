@@ -20,9 +20,13 @@
 
 Texts about openings, endgames and strategy were written for this project. The icons were drawn for it.
 
+## Installed programs
+
+Windows, Linux and Mac: Electron (MIT) with Chromium and its components (license texts in `LICENSES.chromium.html` next to the program). Android: Capacitor and its App, Filesystem and Share plugins (MIT), AndroidX (Apache-2.0).
+
 ## Development only
 
-Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, oxlint, fzstd (MIT); TypeScript, Playwright, fake-indexeddb (Apache-2.0).
+Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, oxlint, fzstd (MIT); electron-builder (MIT); TypeScript, Playwright, fake-indexeddb (Apache-2.0).
 
 ## License of this project
 

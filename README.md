@@ -18,9 +18,12 @@ Open the link above on your device, then:
 |---|---|
 | Android | Chrome menu, then **Install app** or **Add to Home screen** |
 | iPhone, iPad | open the link in **Safari**, tap **Share**, then **Add to Home Screen** |
-| Windows, Mac, Linux | in Chrome or Edge, click the install icon in the address bar |
+| Windows | [Download](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Windows.exe) |
+| Arch Linux | [Download](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Arch.pacman), `sudo pacman -U ./ChessGrandmasterLab-Arch.pacman` |
+| Linux | [Ubuntu, Debian, Mint](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Debian-Ubuntu.deb), [Fedora](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Fedora.rpm), [any other Linux (AppImage)](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Linux.AppImage) |
+| Mac | [Download](https://github.com/Abdallah-scout/chess-grandmaster-lab/releases/latest/download/ChessGrandmasterLab-Mac.dmg) |
 
-The app also has an **Install** section in Settings. On an iPhone, install it before you start training: Safari can delete the data of a page you have not opened for a week, but not that of an app on the home screen.
+The page **Get the app** inside the app has the same files and the steps. The Windows and Mac files have no paid signature, so the system asks before the first start. You can also install from Chrome or Edge: click the install icon in the address bar. On an iPhone, install it before you start training: Safari can delete the data of a page you have not opened for a week, but not that of an app on the home screen.
 
 The first visit loads about 7 MB. Wait until the page has fully opened once before you go offline.
 
@@ -100,6 +103,10 @@ The key stays in the local server and never reaches the browser. Never share or 
 - **The engine uses one thread only:** open the app through `npm start` or `npm run dev`. Other web servers do not send the headers that several threads need.
 - **After an update you still see the old version:** close all tabs of the app and open it again.
 - **Data is missing:** check the address (`localhost`, not `127.0.0.1`) and that you use the same browser profile.
+
+## Build the programs
+
+`desktop/` holds the Windows, Linux and Mac program (Electron), `mobile/` the Android app (Capacitor). GitHub builds, starts and publishes them for every version tag. [docs/STORES.md](docs/STORES.md) explains new versions, the Android signing key, Google Play and the App Store.
 
 ## Help and contribute
 
