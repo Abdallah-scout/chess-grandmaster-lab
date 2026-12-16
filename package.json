@@ -22,7 +22,9 @@
     "data:puzzles": "node scripts/build-puzzles.mjs",
     "data:games": "node scripts/build-model-games.mjs",
     "data:endgames": "node scripts/verify-endgames.mjs",
-    "data:strategy": "vitest run -c vitest.data.config.ts",
+    "data:strategy": "vitest run -c vitest.data.config.ts scripts/build-strategy.test.ts",
+    "measure:levels": "vitest run -c vitest.data.config.ts scripts/measure-levels.test.ts",
+    "rate:levels": "node scripts/rate-levels.mjs",
     "data:licenses": "node scripts/build-licenses.mjs",
     "data:icons": "node scripts/build-icons.mjs"
   },

@@ -1,0 +1,9 @@
+name: Chess content or translation
+description: A wrong answer, a wrong explanation or a better wording
+body:
+  - type: input
+    attributes: { label: Where, placeholder: "Page, lesson or exercise, and language" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: What is wrong, and what is right? }
+    validations: { required: true }
