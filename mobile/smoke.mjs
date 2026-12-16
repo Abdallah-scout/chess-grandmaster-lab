@@ -39,7 +39,7 @@ try {
   const ask = (f) => { try { return f() } catch (x) { return `(${x.message.split('\n')[0]})` } }
   ask(() => shot('android-failed.png'))
   const log = ask(() => adb('logcat', '-d')).split('\n').filter((l) => /AndroidRuntime|FATAL|F DEBUG|chromium|Capacitor\/|lowmemorykiller|has died|ANR in|crash/i.test(l)).slice(-30).map((l) => l.slice(0, 220))
-  const host = ask(() => execFileSync('sh', ['-c', 'uptime; free -m | sed -n 2p; ps -eo pid,stat,pcpu,rss,comm --sort=-pcpu | head -6'], { encoding: 'utf8' }))
+  const host = ask(() => execFileSync('sh', ['-c', 'uptime; free -m | sed -n 2p; ps -eo pid,stat,pcpu,rss,comm --sort=-pcpu | head -6; ps -eo pid,stat,comm | grep -i qemu; sudo -n dmesg | tail -4'], { encoding: 'utf8' }))
   const parts = [`SMOKE FAILED ${e.message}`, host, `devices: ${ask(() => adb('devices'))}`, `pid: ${ask(() => adb('shell', 'pidof', ID))}`, `exit: ${ask(() => adb('shell', 'dumpsys', 'activity', 'exit-info', ID)).slice(0, 900)}`, ...log]
   console.log(`::error::${parts.join('\n').replaceAll('%', '%25').replaceAll('\r', '').replaceAll('\n', '%0A')}`); process.exit(1)
 }
