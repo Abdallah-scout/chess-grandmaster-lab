@@ -37,9 +37,10 @@ export const useApp = create<App>((set, get) => ({
   },
   setSettings: async (p) => {
     const settings = { ...get().settings, ...p }
-    set({ settings }); await db.settings.put(settings)
+    set({ settings })
     if ('effects' in p) setFx(settings.effects)
-    applyAudio(settings)
+    applyAudio(settings) // before saving, so that a test sound right after a change uses the new volume
+    await db.settings.put(settings)
     if ('hash' in p || 'threads' in p) applyEngine(settings)
   },
   setProfile: async (p) => { const profile = { ...get().profile, ...p }; set({ profile }); await db.profile.put(profile) },
