@@ -26,7 +26,7 @@ test('backup, full reset and restore bring everything back', async ({ page }, in
   await page.getByLabel('Backup file').setInputFiles(f); await page.getByRole('button', { name: 'Replace my data' }).click(); await expect(page.getByText(/^Restored/)).toBeVisible(); await page.goto('/notes'); await expect(page.getByText('Keep the king safe')).toBeVisible()
 })
 test('settings persist: board theme, pieces, engine budget', async ({ page }) => {
-  await page.goto('/settings'); await page.getByRole('radio', { name: 'Walnut' }).click(); await page.getByRole('radio', { name: 'Celtic' }).click(); await page.getByRole('radio', { name: 'Deep' }).click(); await page.waitForTimeout(300); await page.goto('/analysis'); await expect(page.getByTestId('board')).toHaveClass(/theme-walnut/); await expect(page.locator('.piece').first()).toHaveAttribute('src', /celtic/); await expect(page.getByRole('radio', { name: 'Deep' })).toBeChecked()
+  await page.goto('/settings'); await page.getByRole('radiogroup', { name: 'Board colours' }).getByRole('radio', { name: 'Walnut' }).click(); await page.getByRole('radio', { name: 'Celtic' }).click(); await page.getByRole('radio', { name: 'Deep' }).click(); await page.waitForTimeout(300); await page.goto('/analysis'); await expect(page.getByTestId('board')).toHaveClass(/theme-walnut/); await expect(page.locator('.piece').first()).toHaveAttribute('src', /celtic/); await expect(page.getByRole('radio', { name: 'Deep' })).toBeChecked()
 })
 test('missing files and a broken engine show a message, not an empty page', async ({ browser }) => {
   const c = await browser.newContext({ serviceWorkers: 'block' }), page = await c.newPage(); await onboard(page)

@@ -1,3 +1,4 @@
+import { tr } from './i18n'
 import { liveQuery } from 'dexie'
 import { useEffect, useRef, useState } from 'react'
 import { create } from 'zustand'
@@ -5,6 +6,7 @@ import { db, dayOf, defaultProfile, defaultSettings, getProfile, getSettings, lo
 import { PRESETS, getEngine, resources, type Budget } from './engine/engine'
 import { newCard, review, type Card } from './training/srs'
 import { decay, expected, update } from './training/rating'
+import { configureAudio, sfx } from './ui/audio'
 import { setFx } from './ui/fx'
 
 export interface Toast { text: string; id: number; out?: boolean }
@@ -26,7 +28,10 @@ export const useApp = create<App>((set, get) => ({
     try {
       const [settings, profile] = [await getSettings(), await getProfile()]
       set({ settings, profile, ready: true })
-      setFx(settings.effects)
+      setFx(settings.effects); applyAudio(settings)
+      // Sound used to be off for everybody. Who saved settings back then keeps "off" and hears about it once.
+      const saved = await db.settings.get('app')
+      if (saved && !saved.sound && saved.volume === undefined) { await db.settings.put(settings); get().say(tr`The app has new sounds. You can turn them on in Settings.`) }
       applyEngine(settings)
     } catch (e) { set({ error: (e as Error).message, ready: true }) }
   },
@@ -34,6 +39,7 @@ export const useApp = create<App>((set, get) => ({
     const settings = { ...get().settings, ...p }
     set({ settings }); await db.settings.put(settings)
     if ('effects' in p) setFx(settings.effects)
+    applyAudio(settings)
     if ('hash' in p || 'threads' in p) applyEngine(settings)
   },
   setProfile: async (p) => { const profile = { ...get().profile, ...p }; set({ profile }); await db.profile.put(profile) },
@@ -43,10 +49,13 @@ export const useApp = create<App>((set, get) => ({
     if (last && !last.out && last.text === text) return
     const leaving = new Set(live.slice(0, Math.max(0, live.length - MAX_TOASTS + 1)).map((t) => t.id))
     set({ toasts: [...list.map((t) => (leaving.has(t.id) ? { ...t, out: true } : t)), { text, id }] })
+    sfx('notify')
     leaving.forEach(remove)
     setTimeout(() => { set({ toasts: get().toasts.map((t) => (t.id === id ? { ...t, out: true } : t)) }); remove(id) }, TOAST_MS)
   },
 }))
+
+const applyAudio = (s: Settings) => configureAudio({ sound: s.sound, volume: s.volume, sfx: s.sfxVolume, ui: s.uiVolume, music: s.music, musicVolume: s.musicVolume, pack: s.soundPack })
 
 /** 0 means automatic. */
 function applyEngine(s: Settings) {

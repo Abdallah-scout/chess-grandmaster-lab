@@ -2249,7 +2249,20 @@
   "Each app keeps its own training data. To take yours along, save a backup in Settings and restore it in the other app.": "كل تطبيقة عندها المعطيات متاعها. باش تهزّ متاعك معاك، سجّل نسخة احتياطية في الإعدادات ورجّعها في التطبيقة الأخرى.",
   "For a newer version, download the file again. Your data stays.": "باش تاخو نسخة أجدد، عاود نزّل الملف. المعطيات متاعك تقعد.",
   "All versions and the source code": "النسخ الكل والكود سورس",
-  "For Windows, Linux, Mac, Android, iPhone and iPad.": "لويندوز ولينكس وماك وأندرويد وآيفون وآيباد."
+  "For Windows, Linux, Mac, Android, iPhone and iPad.": "لويندوز ولينكس وماك وأندرويد وآيفون وآيباد.",
+  "Sound": "الصوت",
+  "Sound pack": "مجموعة الأصوات",
+  "Crystal": "كريستال",
+  "Arcade": "لعب قديم",
+  "Minimal": "بسيط",
+  "Listen": "اسمع",
+  "Volume": "قوة الصوت",
+  "Board and results": "الرقعة والنتايج",
+  "Buttons and messages": "الأزرار والرسايل",
+  "Calm background music": "موسيقى هادية في الخلفية",
+  "Music": "الموسيقى",
+  "All sounds are made by the app itself. Pieces sound from the side of the board where they land.": "الأصوات الكل يصنعهم التطبيق بيدو. تسمع القطعة من جيهة الرقعة اللي تنزل فيها.",
+  "The app has new sounds. You can turn them on in Settings.": "التطبيق ولّى فيه أصوات جدد. تنجم تشغّلهم من الإعدادات."
  },
  "forms": {
   "al": {

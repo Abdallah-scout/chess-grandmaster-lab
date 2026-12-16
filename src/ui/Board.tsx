@@ -4,7 +4,7 @@ import { memo, useEffect, useMemo, useRef, useState, type KeyboardEvent, type Po
 import { Chess, type Color, type Move, type PieceSymbol, type Square } from 'chess.js'
 import { SQUARES, fileOf, rankOf, PIECE, SIDE } from '../coach/features'
 import { useApp } from '../state'
-import { play } from './sound'
+import { moveSound, sfx } from './audio'
 
 export interface Arrow { uci: string; kind?: 'best' | 'alt' | 'threat' | 'user' }
 export type Mark = 'good' | 'bad' | 'pick' | 'hint'
@@ -42,7 +42,7 @@ function reconcile(prev: Sprite[], fen: string): Sprite[] {
 }
 
 export const Board = memo(function Board({ fen, orientation = 'w', movable = null, onMove, lastMove, arrows = [], marks = {}, onSquare, hidden, label = tr`Chessboard` }: BoardProps) {
-  const { pieceSet, boardTheme, coordinates, animation, showLegal, sound } = useApp((s) => s.settings)
+  const { pieceSet, boardTheme, coordinates, animation, showLegal } = useApp((s) => s.settings)
   const box = useRef<HTMLDivElement>(null)
   const [sprites, setSprites] = useState<Sprite[]>(() => reconcile([], fen))
   const [spriteFen, setSpriteFen] = useState(fen)
@@ -60,9 +60,9 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
   const check = chess.inCheck() ? chess.findPiece({ type: 'k', color: chess.turn() })[0] : null
   const targets = useMemo(() => new Map(legal.filter((m) => m.from === (sel ?? drag?.from)).map((m) => [m.to, m])), [legal, sel, drag?.from])
 
-  const first = useRef(true)
+  const heard = useRef(fen)
   useEffect(() => { setSel(null); setDrag(null); setPromo(null); setDrawn([]) }, [fen])
-  useEffect(() => { if (first.current) { first.current = false; return } if (sound && lastMove) play(chess.isCheckmate() ? 'end' : chess.inCheck() ? 'check' : 'move') }, [fen, sound]) // eslint-disable-line
+  useEffect(() => { const prev = heard.current; heard.current = fen; if (prev !== fen && lastMove) moveSound(prev, fen, lastMove, orientation === 'b') }, [fen]) // eslint-disable-line
 
   const flip = orientation === 'b'
   const pos = (s: string) => ({ x: flip ? 7 - fileOf(s) : fileOf(s), y: flip ? rankOf(s) - 1 : 8 - rankOf(s) })
@@ -112,7 +112,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     const { from, moved } = drag
     setDrag(null)
     if (s === from) { if (wasSelected.current && !moved) setSel(null); return }
-    if (moved && (!s || !tryMove(from, s))) setSel(null)
+    if (moved && (!s || !tryMove(from, s))) { setSel(null); if (s) sfx('illegal', { square: s, flip }) }
   }
   const key = (e: KeyboardEvent) => {
     if (promo) { if (e.key === 'Escape') setPromo(null); return }

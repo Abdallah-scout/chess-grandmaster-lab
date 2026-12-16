@@ -93,3 +93,11 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 ## Changes to the plan during the work
 
 - **Page changes** use a short CSS fade and not the View Transitions API. The API takes a still picture of the page and ignores clicks while it runs, and it left the page one step behind the address in our router.
+- **Sound samples:** none were needed. The engine can take a recorded sound for any event later (`setSample`).
+
+## Results
+
+| Phase | Size kept offline, gzipped | Tests |
+|---|---|---|
+| before | 4107 KB | 80 unit, 35 browser |
+| 2. Motion and sound | 4114 KB (+7) | 93 unit, 41 browser |

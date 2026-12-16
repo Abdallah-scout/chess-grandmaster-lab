@@ -7,10 +7,9 @@ import { SIDE } from '../coach/features'
 import { describeMove } from '../coach/describe'
 import type { Puzzle } from '../training/puzzles'
 import { themeLabel } from '../training/puzzles'
-import { useApp } from '../state'
 import { Board, type Arrow } from './Board'
 import { MoveInput } from './parts'
-import { play } from './sound'
+import { sfx } from './audio'
 
 export interface PuzzleResult { ok: boolean; ms: number; wrong?: string }
 /** Checks a whole line: the solver's moves must match, except that any checkmate is accepted. */
@@ -27,6 +26,8 @@ export function checkLine(p: Puzzle, line: string[]): { ok: boolean; at: number 
   return { ok: true, at: p.moves.length }
 }
 
+/** Puzzles solved in a row in this session: each one sounds a step higher. */
+let combo = 0
 /** One puzzle. `onResult` fires once, after the first wrong move or the full solution. */
 export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { puzzle: Puzzle; onResult: (r: PuzzleResult) => void; fullLine?: boolean; quiet?: boolean; children?: React.ReactNode }) {
   const start = useMemo(() => { const c = new Chess(puzzle.fen); c.move(parseUci(puzzle.moves[0])); return c.fen() }, [puzzle])
@@ -35,11 +36,10 @@ export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { p
   const [state, setState] = useState<'play' | 'ok' | 'fail' | 'shown'>('play')
   const [view, setView] = useState<number | null>(null)
   const t0 = useRef(performance.now()), reported = useRef(false)
-  const sound = useApp((s) => s.settings.sound)
   useEffect(() => { const t = setTimeout(() => { setIntro(false); t0.current = performance.now() }, 450); return () => clearTimeout(t) }, [puzzle])
 
   const pos = useMemo(() => { const c = new Chess(start); const ms = (view === null ? line : puzzle.moves.slice(1, 1 + view)).map((u) => c.move(parseUci(u))); return { fen: c.fen(), last: ms.at(-1) } }, [start, line, view, puzzle])
-  const report = (ok: boolean, wrong?: string) => { if (reported.current) return; reported.current = true; if (sound) play(ok ? 'good' : 'bad'); onResult({ ok, ms: performance.now() - t0.current, wrong }) }
+  const report = (ok: boolean, wrong?: string) => { if (reported.current) return; reported.current = true; combo = ok ? combo + 1 : 0; if (combo > 1) sfx('streak', { n: combo }); else sfx(ok ? 'puzzleRight' : 'puzzleWrong'); onResult({ ok, ms: performance.now() - t0.current, wrong }) }
   const finish = (ok: boolean, wrong?: string) => { setState(ok ? 'ok' : 'fail'); report(ok, wrong) }
 
   const enter = (u: string) => {

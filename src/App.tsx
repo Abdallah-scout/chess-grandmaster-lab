@@ -5,8 +5,11 @@ import { asset } from './site'
 import { Icon } from './ui/icons'
 import { LanguagePicker } from './ui/Language'
 import { startReminder } from './reminder'
+import { initAudio } from './ui/audio'
 import { useApp } from './state'
 import { Skeleton } from './ui/Skeleton'
+
+initAudio() // nothing sounds before the first click or key
 
 const P = {
   Dashboard: lazy(() => import('./pages/Dashboard')), Play: lazy(() => import('./pages/Play')), Analysis: lazy(() => import('./pages/Analysis')), Games: lazy(() => import('./pages/Games')), Review: lazy(() => import('./pages/GameReview')),

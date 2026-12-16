@@ -10,6 +10,7 @@ import { getEngine } from '../engine/engine'
 import { LEVELS, STYLES, adaptLevel, opponentMove, styleById, type StyleId } from '../engine/opponents'
 import { openingOf } from '../training/openingName'
 import { useApp, useStudy } from '../state'
+import { sfx } from '../ui/audio'
 import { Board, type Arrow } from '../ui/Board'
 import { Choice, MoveInput, MoveList, NavButtons, copy, useData, useGame, useKeys } from '../ui/parts'
 
@@ -37,6 +38,7 @@ export default function Play() {
     const t = TIMES.find((x) => x[0] === c.time)!, min = c.time === 'custom' ? c.min : t[2], inc = c.time === 'custom' ? c.inc : t[3]
     const opp = c.mode === 'local' ? tr`Player 2` : tr`${styleById(c.style).name}, level ${c.level}`, name = useApp.getState().profile.name || tr`You`
     const g = new Game(fen, { Event: c.mode === 'local' ? 'Local game' : 'Training game', Date: dayOf().replaceAll('-', '.'), White: me === 'w' ? name : opp, Black: me === 'b' ? name : opp, ...(min ? { TimeControl: `${min * 60}+${inc}` } : {}) })
+    sfx('gameStart')
     setLive({ cfg: c, me, pgn: g.pgn(), clock: min ? { w: min * 60_000, b: min * 60_000 } : null, inc: inc * 1000 })
   }
   const pressure = () => {
@@ -86,7 +88,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
   const clock = useRef(live.clock ? { ...live.clock } : null)
   const [, tick] = useState(0)
   const undone = useRef<string[]>([])
-  const lastTick = useRef(performance.now())
+  const lastTick = useRef(performance.now()), beatRef = useRef(-1)
   const ctl = useRef<AbortController | null>(null)
   const { say, setProfile } = useApp.getState()
 
@@ -133,10 +135,19 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
       const now = performance.now(), c = clock.current!
       c[turn] -= now - lastTick.current; lastTick.current = now
       if (c[turn] <= 0) { c[turn] = 0; ctl.current?.abort(); const opp = other(turn); game.ended = canMate(liveFen, opp) ? { result: opp === 'w' ? '1-0' : '0-1', reason: 'time' } : { result: '1/2-1/2', reason: 'time, but there is not enough material to mate' }; persist(); bump() }
+      // Under ten seconds your own clock ticks, under five twice as fast.
+      if (c[turn] > 0 && c[turn] < 10_000 && (cfg.mode === 'local' || turn === me)) { const urgent = c[turn] < 5000, beat = Math.floor(c[turn] / (urgent ? 500 : 1000)); if (beat !== beatRef.current) { beatRef.current = beat; sfx('lowTime', { urgent }) } }
       tick((x) => x + 1)
     }, 100)
     return () => clearInterval(t)
   }, [turn, over, started, liveFen]) // eslint-disable-line
+
+  // the end of the game, just after the last move
+  useEffect(() => {
+    if (!over) return
+    const t = setTimeout(() => sfx(outcome.result === '1/2-1/2' ? 'draw' : cfg.mode === 'local' || (outcome.result === '1-0') === (me === 'w') ? 'win' : 'loss'), 350)
+    return () => clearTimeout(t)
+  }, [over]) // eslint-disable-line
 
   // store the finished game once
   const storing = useRef(false)

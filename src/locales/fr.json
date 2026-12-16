@@ -2249,7 +2249,20 @@
   "Each app keeps its own training data. To take yours along, save a backup in Settings and restore it in the other app.": "Chaque application garde ses propres données. Pour emporter les tiennes, enregistre une sauvegarde dans les Réglages et restaure-la dans l’autre application.",
   "For a newer version, download the file again. Your data stays.": "Pour une version plus récente, télécharge à nouveau le fichier. Tes données restent.",
   "All versions and the source code": "Toutes les versions et le code source",
-  "For Windows, Linux, Mac, Android, iPhone and iPad.": "Pour Windows, Linux, Mac, Android, iPhone et iPad."
+  "For Windows, Linux, Mac, Android, iPhone and iPad.": "Pour Windows, Linux, Mac, Android, iPhone et iPad.",
+  "Sound": "Son",
+  "Sound pack": "Jeu de sons",
+  "Crystal": "Cristal",
+  "Arcade": "Arcade",
+  "Minimal": "Minimal",
+  "Listen": "Écouter",
+  "Volume": "Volume",
+  "Board and results": "Échiquier et résultats",
+  "Buttons and messages": "Boutons et messages",
+  "Calm background music": "Musique de fond calme",
+  "Music": "Musique",
+  "All sounds are made by the app itself. Pieces sound from the side of the board where they land.": "Tous les sons sont créés par l’application elle-même. Chaque pièce s’entend du côté où elle se pose.",
+  "The app has new sounds. You can turn them on in Settings.": "L’application a de nouveaux sons. Tu peux les activer dans les Réglages."
  },
  "forms": {
   "le": {

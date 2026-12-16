@@ -9,6 +9,7 @@ import { getEngine } from '../engine/engine'
 import { toCp } from '../engine/uci'
 import { tablebase, tbResult } from '../online'
 import { useApp } from '../state'
+import { sfx } from './audio'
 import { Board } from './Board'
 import { FeedbackBox, MoveInput, MoveList, NavButtons, useGame } from './parts'
 
@@ -36,7 +37,7 @@ export function EndgameTrainer({ pos, swap, onResult }: { pos: EndgamePosition; 
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const goal: Res = swap ? (pos.goal === 'win' ? 'loss' : 'draw') : pos.goal
 
-  const finish = (ok: boolean, text: string, extra = 0) => { setRes({ ok, text }); if (!reported.current) { reported.current = true; onResult({ ok: ok && slips + extra === 0, slips: slips + extra, ms: performance.now() - t0.current, rated: !swap }) } }
+  const finish = (ok: boolean, text: string, extra = 0) => { setRes({ ok, text }); sfx(ok ? 'puzzleRight' : 'puzzleWrong'); if (!reported.current) { reported.current = true; onResult({ ok: ok && slips + extra === 0, slips: slips + extra, ms: performance.now() - t0.current, rated: !swap }) } }
   const over = (): boolean => {
     const o = game.outcome()
     if (!o.over) {
@@ -55,7 +56,7 @@ export function EndgameTrainer({ pos, swap, onResult }: { pos: EndgamePosition; 
       setExact(x.exact)
       const mine: Res = x.r === 'win' ? 'loss' : x.r === 'loss' ? 'win' : 'draw'
       const worse = (goal === 'win' && mine !== 'win') || (goal === 'draw' && mine === 'loss')
-      if (worse && moves.current > 0) { setSlips((n) => n + 1); setSlip(goal === 'win' ? tr`${game.current.san} lets the win slip. Take it back and find the right method.` : tr`${game.current.san} loses. Take it back and find the move that holds.`); setBusy(false); return }
+      if (worse && moves.current > 0) { setSlips((n) => n + 1); sfx('mistake'); setSlip(goal === 'win' ? tr`${game.current.san} lets the win slip. Take it back and find the right method.` : tr`${game.current.san} loses. Take it back and find the move that holds.`); setBusy(false); return }
       // the point is made: no need to play sixty more moves
       const basic = pos.id.startsWith('mate')
       if (goal === 'win' && !basic && moves.current >= 5 && x.cp < -900) { finish(true, tr`The position is now completely winning. Technique shown.`); setBusy(false); return }

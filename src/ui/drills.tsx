@@ -10,9 +10,9 @@ import { judgeMove, tryMove, type MoveVerdict } from '../training/judge'
 import { useApp } from '../state'
 import { Board, type Mark } from './Board'
 import { Choice, FeedbackBox, MoveInput } from './parts'
-import { play } from './sound'
+import { sfx } from './audio'
 
-const beep = (ok: boolean) => { if (useApp.getState().settings.sound) play(ok ? 'good' : 'bad') }
+const beep = (ok: boolean) => sfx(ok ? 'puzzleRight' : 'puzzleWrong')
 const uciFrom = (m: { from: string; to: string; promotion?: string }) => m.from + m.to + (m.promotion ?? '')
 
 /** Opening recall: you play your side, the line answers for the other. */
