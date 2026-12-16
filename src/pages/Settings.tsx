@@ -15,11 +15,14 @@ import { useApp } from '../state'
 import { Board } from '../ui/Board'
 import { Choice, download, useEngineInfo } from '../ui/parts'
 import { play } from '../ui/sound'
+import { reducedMotion, useFx } from '../ui/fx'
 
 const THEMES = [['gold', tr`Gold`], ['boxwood', tr`Boxwood`], ['walnut', tr`Walnut`], ['felt', tr`Felt`], ['slate', tr`Slate`], ['ivory', tr`Ivory`]] as [string, string][]
 const SETS = [['chessnut', tr`Chessnut`], ['fantasy', tr`Fantasy`], ['celtic', tr`Celtic`], ['spatial', tr`Spatial`]] as [string, string][]
 export default function Settings() {
   const { settings: s, setSettings: set, say } = useApp(), info = useEngineInfo(), r = useRef(resources()).current
+  useFx()
+  const reduced = reducedMotion()
   const tick = (k: 'sound' | 'coordinates' | 'animation' | 'showLegal' | 'online' | 'llm', t: string) => <label className="check"><input type="checkbox" checked={s[k]} onChange={(e) => { void set({ [k]: e.target.checked }); if (k === 'sound' && e.target.checked) play('move') }} />{t}</label>
   const num = (label: string, v: number, min: number, max: number, f: (n: number) => void) => <NumField label={label} value={v} min={min} max={max} onSave={f} />
   const th = (k: keyof Thresholds, v: number) => {
@@ -31,7 +34,7 @@ export default function Settings() {
     <>
       <div className="head"><div><h1>{tr`Settings`}</h1><p>{tr`Changes are saved at once.`}{' '}<Link to="/assessment">{tr`Your rating, goals and daily time`}</Link>{' '}{tr`are on the assessment page.`}{' '}<a href={asset('licenses.txt')} target="_blank" rel="noreferrer">{tr`Licenses`}</a></p></div></div>
       <div className="cols wide">
-        <section className="panel stack"><h2>{tr`Board`}</h2><div style={{ maxWidth: '15rem' }}><Board fen={START_FEN} label={tr`Preview`} /></div><p className="note">{tr`Colours`}</p><Choice label={tr`Board colours`} value={s.boardTheme} onChange={(boardTheme) => void set({ boardTheme })} options={THEMES} /><p className="note">{tr`Pieces`}</p><Choice label={tr`Pieces`} value={s.pieceSet} onChange={(pieceSet) => void set({ pieceSet })} options={SETS} />{tick('coordinates', tr`Show coordinates`)}{tick('showLegal', tr`Show legal moves`)}{tick('animation', tr`Animate moves`)}{tick('sound', tr`Play sounds`)}</section>
+        <section className="panel stack"><h2>{tr`Board`}</h2><div style={{ maxWidth: '15rem' }}><Board fen={START_FEN} label={tr`Preview`} /></div><p className="note">{tr`Colours`}</p><Choice label={tr`Board colours`} value={s.boardTheme} onChange={(boardTheme) => void set({ boardTheme })} options={THEMES} /><p className="note">{tr`Pieces`}</p><Choice label={tr`Pieces`} value={s.pieceSet} onChange={(pieceSet) => void set({ pieceSet })} options={SETS} />{tick('coordinates', tr`Show coordinates`)}{tick('showLegal', tr`Show legal moves`)}<Choice label={tr`Effects`} value={s.effects} onChange={(effects) => void set({ effects })} options={[['off', tr`Off`], ['subtle', tr`Subtle`], ['full', tr`Full`]]} />{reduced ? <p className="note">{tr`Your device asks for less motion, so effects are off.`}</p> : <p className="note">{tr`Page changes, button presses and toasts.`}</p>}{tick('animation', tr`Animate moves`)}{tick('sound', tr`Play sounds`)}</section>
         <section className="panel stack"><h2>{tr`Engine`}</h2><p className="note">{tr`${info.name}, ${info.threads} thread${info.threads > 1 ? 's' : ''}, ${info.hash} MB. ${r.multi ? tr`${r.cores} logical cores found; at most ${Math.max(1, r.cores - 2)} should be used so the interface stays smooth.` : tr`This browser session allows one thread only.`}`}</p>
           <Choice label={tr`Default budget`} value={s.preset} onChange={(preset) => void set({ preset })} options={[...Object.entries(PRESETS).map(([k, p]) => [k, p.label] as [string, string]), ['custom', tr`Custom`]]} />
           {s.preset === 'custom' && <div className="row">{num(tr`Depth`, s.customDepth, 1, 60, (customDepth) => void set({ customDepth }))}{num(tr`Seconds`, s.customTime, 1, 600, (customTime) => void set({ customTime }))}{num(tr`Lines`, s.customLines, 1, 8, (customLines) => void set({ customLines }))}</div>}

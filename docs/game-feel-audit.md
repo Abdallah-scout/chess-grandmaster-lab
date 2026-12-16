@@ -76,7 +76,7 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 | 4. Rewards: XP, streak flame, 25 to 40 achievements, Puzzle Rush, end-of-game screen, welcome | `Dashboard.tsx`, `Tactics.tsx`, `Play.tsx`, `db.ts`, `backup.ts`, new pages | +35 KB with three translations | full Rush run; achievements survive a reload; old backups still open |
 | 5. Proof: speed, offline, axe, pictures and clips, four READMEs | `e2e/`, `docs/` | 0 | offline start; axe on every page |
 
-## Proposed decisions
+## Approved decisions
 
 1. **Lint:** repair the 2 old errors first, so that the check after each phase means something.
 2. **Sound on:** new visitors get sound at 60 %. Anyone who has ever changed a setting has "off" stored, and the app cannot tell whether they chose it, so they keep "off" and see one small note that sound is new.
@@ -89,3 +89,7 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 9. **Budget:** "first load" is read as everything stored for offline use.
 10. **60 frames a second** is tested in Chrome slowed down four times, and reported as such.
 11. **The first visit:** the welcome can be skipped, and the eleven questions come after it.
+
+## Changes to the plan during the work
+
+- **Page changes** use a short CSS fade and not the View Transitions API. The API takes a still picture of the page and ignores clicks while it runs, and it left the page one step behind the address in our router.

@@ -1,5 +1,11 @@
 {
  "texts": {
+  "Effects": "المؤثرات",
+  "Off": "مطفي",
+  "Subtle": "خفيف",
+  "Full": "كامل",
+  "Your device asks for less motion, so effects are off.": "الجهاز متاعك يطلب حركة أقل، على هذاكا المؤثرات مطفية.",
+  "Page changes, button presses and toasts.": "تبدّل الصفحات وضغطة الأزرار والرسائل الصغيرة.",
   "Today": "اليوم",
   "Dashboard": "لوحة المتابعة",
   "Reviews due": "مراجعات لازمة",

@@ -1,5 +1,6 @@
 /* Trophy room: warm black, gold leaf, a walnut board frame with a gold inlay. The frame is the one rich object; the rest stays quiet. */
 :root {
+  --dur-1: 90ms; --dur-2: 180ms; --dur-3: 320ms; --ease-out: cubic-bezier(.2, .7, .2, 1); --ease-in-out: cubic-bezier(.65, 0, .35, 1); --ease-spring: linear(0, .42 22%, 1.07 58%, .98 79%, 1);
   --ground: #120f0a; --panel: #1b1710; --raised: #282217; --line: #3d3423; --ivory: #f3ecd9; --muted: #b5aa90; --brass: #dcb557; --brass-dim: #8f7333;
   --leaf: linear-gradient(175deg, #f6e2a3 0%, #dfb958 42%, #c2932f 100%);
   --felt: #7fb394; --felt-bg: #1c2d24; --ox: #e08b74; --ox-bg: #35201b; --amber: #e0b45c; --amber-bg: #322917;
@@ -35,7 +36,7 @@ main { padding: 1.6rem clamp(1rem, 2.6vw, 2.6rem) 4rem; max-width: 1480px; width
 .head { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: end; justify-content: space-between; margin-bottom: 1.3rem }
 .head p { color: var(--muted); max-width: 65ch; margin: .25rem 0 0 }
 .bottom { display: none }
-.toast { position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%); background: var(--ivory); color: #1a1a17; padding: .55rem 1rem; border-radius: var(--r); z-index: 50; max-width: 90vw }
+
 
 /* layout pieces */
 .work { display: grid; grid-template-columns: minmax(0, min(100%, calc(100dvh - var(--top, 9.5rem)))) minmax(19rem, 1fr); gap: 1.6rem; align-items: start }
@@ -131,7 +132,7 @@ table { width: 100%; border-collapse: collapse } th { text-align: start; font-we
   .shell { grid-template-columns: minmax(0, 1fr) } .side { display: none } .side.open { display: flex; position: fixed; inset: 0 0 calc(3.6rem + env(safe-area-inset-bottom)); padding-top: calc(1rem + env(safe-area-inset-top)); z-index: 30; background: var(--ground); height: auto } .side.open nav { grid-template-columns: 1fr 1fr }
   main { padding: calc(1rem + env(safe-area-inset-top)) .8rem calc(5.5rem + env(safe-area-inset-bottom)) } h1 { font-size: 1.6rem }
   .bottom { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; inset: auto 0 0; background: var(--panel); border-top: 1px solid var(--line); z-index: 31; padding-bottom: env(safe-area-inset-bottom) } .bottom a, .bottom button { display: grid; place-items: center; align-content: center; gap: .1rem; min-height: 3.5rem; color: var(--ivory); text-decoration: none; background: none; border: 0; font-size: .85rem; cursor: pointer } .bottom .active { color: var(--brass); font-weight: 700 }
-  .plan > li { grid-template-columns: 1.6rem minmax(0, 1fr) } .plan > li > .row { grid-column: 2 } .toast { bottom: 4.6rem }
+  .plan > li { grid-template-columns: 1.6rem minmax(0, 1fr) } .plan > li > .row { grid-column: 2 }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; animation: none !important } }
 dl.lesson { margin: 0; display: grid; gap: .1rem } dl.lesson dt { color: var(--muted); margin-top: .45rem } dl.lesson dd { margin: 0 }
@@ -152,7 +153,55 @@ progress { accent-color: var(--brass) }
 [dir=rtl] .pv { text-align: right }
 @media (max-width: 720px) { [dir=rtl] h1 { font-size: 1.95rem } }
 /* headings carry the gold, as a short bar under the page title */
-.head h1 { padding-bottom: .45rem; background: var(--leaf) left bottom / 3.2rem 3px no-repeat } [dir=rtl] .head h1 { background-position: right bottom }
+.head h1 { position: relative; padding-bottom: .45rem }
 [dir=rtl] .moves:not(:has(.mv)) { direction: rtl } [dir=rtl] .comment { unicode-bidi: plaintext }
 
 .getapp .mine { border-color: var(--brass) } .cmd { display: block; overflow-x: auto; white-space: nowrap; padding: .55rem .7rem; background: var(--ground); border: 1px solid var(--line); border-radius: 4px; text-align: left; font-size: .85rem }
+
+/* effects. data-fx is set on <html> from the Effects setting; reduced motion from the device forces off. */
+html[data-fx=off] *, html[data-fx=off] *::before, html[data-fx=off] *::after { transition: none !important; animation: none !important }
+/* a page change: the new page fades in with a few px rise, under 250 ms; the side and bottom navs do not move */
+.page { animation: page-in var(--dur-2) var(--ease-out) backwards }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px) } }
+/* the gold bar under a page title draws in on every page; it starts from the inline start, so it mirrors in Arabic */
+.head h1::after { content: ''; position: absolute; inset-block-end: 0; inset-inline-start: 0; width: 3.2rem; height: 3px; background: var(--leaf); transform-origin: left; animation: bar-in var(--dur-3) var(--ease-out) both }
+[dir=rtl] .head h1::after { transform-origin: right }
+@keyframes bar-in { from { transform: scaleX(0) } }
+/* buttons press down; the main button gets a glint on hover (pointer devices only) */
+html:not([data-fx=off]) :is(.btn, .choice button) { transition: transform var(--dur-1) var(--ease-out) }
+html:not([data-fx=off]) :is(.btn, .choice button):active:not(:disabled) { transform: scale(.97) }
+.btn.main { position: relative; overflow: hidden }
+.btn.main::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, #fff8d85c 50%, transparent 65%); transform: translateX(-100%); pointer-events: none }
+[dir=rtl] .btn.main::after { transform: translateX(100%) }
+@media (hover: hover) {
+  html:not([data-fx=off]) .btn.main:hover:not(:disabled)::after { animation: glint var(--dur-3) var(--ease-out) }
+  html:not([data-fx=off])[dir=rtl] .btn.main:hover:not(:disabled)::after { animation-name: glint-rtl }
+  html:not([data-fx=off]) .item { transition: transform var(--dur-1) var(--ease-out) }
+  html:not([data-fx=off]) .item:hover { transform: translateY(-1px) }
+}
+@keyframes glint { to { transform: translateX(100%) } }
+@keyframes glint-rtl { to { transform: translateX(-100%) } }
+/* toasts: up to three stacked above the bottom nav, each with a thin line that runs out in 4.5 s */
+.toasts { position: fixed; bottom: 1.4rem; inset-inline: 0; display: grid; justify-items: center; gap: .45rem; padding-inline: 1rem; z-index: 50; pointer-events: none }
+.toast { position: relative; overflow: hidden; background: var(--ivory); color: #1a1a17; padding: .55rem 1rem; border-radius: var(--r); max-width: min(90vw, 36rem); animation: toast-in var(--dur-3) var(--ease-out) both }
+.toast.out { animation: toast-out var(--dur-2) var(--ease-out) both }
+.toast-bar { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: var(--brass-dim); transform-origin: left; animation: toast-bar 4.5s linear both }
+[dir=rtl] .toast-bar { transform-origin: right }
+@keyframes toast-in { from { opacity: 0; transform: translateY(.6rem) } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(.6rem) } }
+@keyframes toast-bar { to { transform: scaleX(0) } }
+@media (max-width: 800px) { .toasts { bottom: calc(4.6rem + env(safe-area-inset-bottom)) } }
+/* loading shapes: the board shape has the same frame as the board, so nothing jumps when the page arrives */
+.skeleton { display: grid; gap: .7rem; min-width: 0 }
+.skeleton.page, .skeleton.list { max-width: 40rem }
+.skeleton.board .board-wrap { width: min(100%, calc(100dvh - 10.5rem)) }
+.skeleton > div { display: grid; gap: .6rem }
+.sk { position: relative; overflow: hidden; display: block; height: 1rem; border-radius: var(--r); background: var(--raised) }
+.sk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, #f3ecd914, transparent); transform: translateX(-100%) }
+.sk-title { width: 40%; height: 1.8rem } .sk-short { width: 60% }
+.sk-rows { display: grid; gap: .5rem } .sk-rows .sk { height: 2.6rem }
+.skeleton .board.sk { height: auto; background: var(--d) }
+html:not([data-fx=off]) .sk::after { animation: sk-shimmer 1.4s var(--ease-in-out) infinite }
+html[dir=rtl]:not([data-fx=off]) .sk::after { animation-name: sk-shimmer-rtl }
+@keyframes sk-shimmer { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+@keyframes sk-shimmer-rtl { from { transform: translateX(100%) } to { transform: translateX(-100%) } }

@@ -6,6 +6,7 @@ import { Icon } from './ui/icons'
 import { LanguagePicker } from './ui/Language'
 import { startReminder } from './reminder'
 import { useApp } from './state'
+import { Skeleton } from './ui/Skeleton'
 
 const P = {
   Dashboard: lazy(() => import('./pages/Dashboard')), Play: lazy(() => import('./pages/Play')), Analysis: lazy(() => import('./pages/Analysis')), Games: lazy(() => import('./pages/Games')), Review: lazy(() => import('./pages/GameReview')),
@@ -32,7 +33,7 @@ class Boundary extends Component<{ children: ReactNode; at: string }, { error: E
 
 function Shell() {
   const { pathname } = useLocation()
-  const { ready, error, toast, profile } = useApp()
+  const { ready, error, toasts, profile } = useApp()
   const [menu, setMenu] = useState(false)
   useEffect(() => { setMenu(false); window.scrollTo(0, 0); const t = NAV.flatMap((n) => n[1]).find((n) => n[0] === pathname)?.[1]; document.title = t && pathname !== '/' ? tr`${t} | Chess Grandmaster Lab` : 'Chess Grandmaster Lab' }, [pathname])
   return (
@@ -43,10 +44,11 @@ function Shell() {
         <LanguagePicker />
       </header>
       <main id="main">
+        <div className="page" key={pathname}>
         {error && <p className="feedback bad" role="alert">{tr`The local database could not be opened: ${error} Training works, but nothing will be saved. Private windows often block storage.`}</p>}
-        {!ready ? <p className="note">{tr`Opening your training book.`}</p> : (
+        {!ready ? <Skeleton shape="page" label={tr`Opening your training book.`} /> : (
           <Boundary at={pathname}>
-            <Suspense fallback={<p className="note">{tr`Setting up the board.`}</p>}>
+            <Suspense fallback={<Skeleton shape="board" label={tr`Setting up the board.`} />}>
               <Routes>
                 <Route path="/" element={profile.onboarded ? <P.Dashboard /> : <Navigate to="/assessment" replace />} />
                 <Route path="/play" element={<P.Play />} /><Route path="/analysis" element={<P.Analysis />} /><Route path="/games" element={<P.Games />} /><Route path="/games/:id" element={<P.Review />} />
@@ -58,12 +60,13 @@ function Shell() {
             </Suspense>
           </Boundary>
         )}
+        </div>
       </main>
       <nav className="bottom" aria-label={tr`Quick`}>
         <NavLink to="/" end><Icon of="/" />{tr`Today`}</NavLink><NavLink to="/play"><Icon of="/play" />{tr`Play`}</NavLink><NavLink to="/tactics"><Icon of="/tactics" />{tr`Tactics`}</NavLink><NavLink to="/coach"><Icon of="/coach" />{tr`Coach`}</NavLink>
         <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><Icon of={menu ? 'close' : 'more'} />{menu ? tr`Close` : tr`More`}</button>
       </nav>
-      {toast && <div className="toast" role="status">{toast.text}</div>}
+      <div className="toasts" role="status">{toasts.map((t) => <div key={t.id} className={`toast${t.out ? ' out' : ''}`}>{t.text}<span className="toast-bar" /></div>)}</div>
     </div>
   )
 }

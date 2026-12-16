@@ -6,6 +6,7 @@ import { THEMES, daily, pick, pickTheme, themeLabel, toPuzzle, type Puzzle, type
 import { themeStats } from '../training/skills'
 import { ratePuzzle, schedule, useApp, useLive, useStudy } from '../state'
 import { Choice, Meter, useData } from '../ui/parts'
+import { Skeleton } from '../ui/Skeleton'
 import { PuzzleBoard, type PuzzleResult } from '../ui/PuzzleBoard'
 
 type Mode = 'adaptive' | 'daily' | 'timed' | 'streak' | 'mistakes'
@@ -20,7 +21,7 @@ export default function Tactics() {
   const { data, error } = useData<RawPuzzle[]>('puzzles.json')
   const all = useMemo(() => data?.map(toPuzzle), [data])
   if (error) return <p className="feedback bad" role="alert">{tr`${error} Reload the page to try again.`}</p>
-  if (!all) return <p className="note">{tr`Loading puzzles.`}</p>
+  if (!all) return <Skeleton shape="board" label={tr`Loading puzzles.`} />
   return <Trainer all={all} />
 }
 

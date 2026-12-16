@@ -1,5 +1,11 @@
 {
  "texts": {
+  "Effects": "Effets",
+  "Off": "Aucun",
+  "Subtle": "Discrets",
+  "Full": "Complets",
+  "Your device asks for less motion, so effects are off.": "Ton appareil demande moins de mouvement, donc les effets sont désactivés.",
+  "Page changes, button presses and toasts.": "Changements de page, appuis sur les boutons et messages.",
   "Today": "Aujourd’hui",
   "Dashboard": "Tableau de bord",
   "Reviews due": "Révisions à faire",

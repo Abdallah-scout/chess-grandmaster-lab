@@ -1,6 +1,7 @@
 import { locale, tr } from '../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Skeleton } from '../ui/Skeleton'
 import { Chess } from 'chess.js'
 import { SIDE } from '../coach/features'
 import { parseUci, turnOf } from '../core/game'
@@ -24,7 +25,7 @@ export default function Dashboard() {
   const d = useLive(async () => ({ as: await db.attempts.toArray(), time: await db.time.toArray(), games: await db.games.toArray(), ms: await db.mistakes.toArray(), due: await db.cards.where('due').belowOrEqual(Date.now()).count(), prog: await db.program.get('active') }))
   const plan = useLive(() => db.plans.get(today)), [range, setRange] = useState<'week' | 'month'>('week')
   useEffect(() => { void todayPlan(useApp.getState().profile.minutes) }, [])
-  if (!d) return <p className="note">{tr`Opening your training book.`}</p>
+  if (!d) return <Skeleton shape="list" label={tr`Opening your training book.`} />
   const { as, time, games, ms, prog } = d
   const puzzles = as.filter((a) => a.kind === 'puzzle'), sk = skillStats(as), range2 = strengthRange(profile.rating, profile.puzzle, puzzles.length), rec = record(games)
   const active = new Set([...time.filter((t) => t.seconds >= 30).map((t) => t.day), ...as.map((a) => dayOf(a.ts))]), st = streak(active, today, (x) => addDays(x, -1)), total = time.reduce((n, t) => n + t.seconds, 0)
@@ -39,7 +40,7 @@ export default function Dashboard() {
     <>
       <div className="head"><div><h1>{profile.name ? tr`Welcome back, ${profile.name}` : tr`Today`}</h1><p>{pd && !pd.finished && pd.n >= 0 ? tr`${p!.name}, day ${pd.n + 1} of ${p!.days}. ${pd.phase.name}: ${pd.phase.goal}` : st ? tr`${st} day${st > 1 ? 's' : ''} in a row. ${d.due ? tr`${d.due} position${d.due > 1 ? 's are' : ' is'} waiting for review.` : tr`No reviews are due.`}` : tr`One good session today starts a new streak.`}</p></div></div>
       <div className="work today"><div className="left"><DailyBoard /></div>
-        <div className="right">{plan ? <Plan plan={plan} time={time.filter((t) => t.day === today)} /> : <p className="note">{tr`Making today’s plan.`}</p>}</div></div>
+        <div className="right">{plan ? <Plan plan={plan} time={time.filter((t) => t.day === today)} /> : <Skeleton shape="list" label={tr`Making today’s plan.`} />}</div></div>
       <section style={{ margin: '2rem 0' }}><h2 style={{ marginBottom: '.8rem' }}>{tr`Where you stand`}</h2><dl className="stats">
         <div><dt>{tr`Estimated strength`}</dt><dd>{range2 ? tr`${range2.low} to ${range2.high}` : tr`Not enough data`}</dd><small>{range2 ? tr`An estimate from ${range2.basis}. Not an official rating.` : tr`Enter your rating or solve 15 puzzles.`}</small></div>
         <div><dt>{tr`Puzzle rating`}</dt><dd>{Math.round(profile.puzzle.r)}</dd><small>{tr`${puzzles.length} puzzles, give or take ${Math.round(profile.puzzle.rd * 1.5)}`}</small></div>

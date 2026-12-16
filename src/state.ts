@@ -5,30 +5,47 @@ import { db, dayOf, defaultProfile, defaultSettings, getProfile, getSettings, lo
 import { PRESETS, getEngine, resources, type Budget } from './engine/engine'
 import { newCard, review, type Card } from './training/srs'
 import { decay, expected, update } from './training/rating'
+import { setFx } from './ui/fx'
+
+export interface Toast { text: string; id: number; out?: boolean }
+const TOAST_MS = 4500, MAX_TOASTS = 3, LEAVE_MS = 240
+let seq = 0
+/** Removes a toast after its slide-out. */
+const remove = (id: number) => setTimeout(() => useApp.setState((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })), LEAVE_MS)
 
 interface App {
-  ready: boolean; error: string | null; settings: Settings; profile: Profile; toast: { text: string; id: number } | null
+  ready: boolean; error: string | null; settings: Settings; profile: Profile; toasts: Toast[]
   load: () => Promise<void>
   setSettings: (p: Partial<Settings>) => Promise<void>
   setProfile: (p: Partial<Profile>) => Promise<void>
   say: (text: string) => void
 }
 export const useApp = create<App>((set, get) => ({
-  ready: false, error: null, settings: defaultSettings(), profile: defaultProfile(), toast: null,
+  ready: false, error: null, settings: defaultSettings(), profile: defaultProfile(), toasts: [],
   load: async () => {
     try {
       const [settings, profile] = [await getSettings(), await getProfile()]
       set({ settings, profile, ready: true })
+      setFx(settings.effects)
       applyEngine(settings)
     } catch (e) { set({ error: (e as Error).message, ready: true }) }
   },
   setSettings: async (p) => {
     const settings = { ...get().settings, ...p }
     set({ settings }); await db.settings.put(settings)
+    if ('effects' in p) setFx(settings.effects)
     if ('hash' in p || 'threads' in p) applyEngine(settings)
   },
   setProfile: async (p) => { const profile = { ...get().profile, ...p }; set({ profile }); await db.profile.put(profile) },
-  say: (text) => { const id = Date.now(); set({ toast: { text, id } }); setTimeout(() => { if (get().toast?.id === id) set({ toast: null }) }, 4500) },
+  // Up to three toasts stack. The oldest one leaves when a fourth comes; the same text twice in a row is shown once.
+  say: (text) => {
+    const list = get().toasts, last = list.at(-1), live = list.filter((t) => !t.out), id = ++seq
+    if (last && !last.out && last.text === text) return
+    const leaving = new Set(live.slice(0, Math.max(0, live.length - MAX_TOASTS + 1)).map((t) => t.id))
+    set({ toasts: [...list.map((t) => (leaving.has(t.id) ? { ...t, out: true } : t)), { text, id }] })
+    leaving.forEach(remove)
+    setTimeout(() => { set({ toasts: get().toasts.map((t) => (t.id === id ? { ...t, out: true } : t)) }); remove(id) }, TOAST_MS)
+  },
 }))
 
 /** 0 means automatic. */

@@ -20,7 +20,7 @@ export interface Profile {
   puzzle: Rating; opponentLevel: number; createdAt: number
 }
 export interface Settings {
-  id: 'app'; boardTheme: string; pieceSet: string; sound: boolean; coordinates: boolean; animation: boolean; showLegal: boolean
+  id: 'app'; boardTheme: string; pieceSet: string; sound: boolean; coordinates: boolean; animation: boolean; effects: 'off' | 'subtle' | 'full'; showLegal: boolean
   preset: string; customDepth: number; customTime: number; customLines: number; hash: number; threads: number
   thresholds: Thresholds; online: boolean; lichessUser: string; llm: boolean; coachLevel: 1 | 2 | 3 | 4; reminder: string
 }
@@ -61,7 +61,7 @@ export const defaultProfile = (): Profile => ({
   styleSharp: 5, styleTheory: 5, onboarded: false, puzzle: { r: 1500, rd: 300 }, opponentLevel: 4, createdAt: Date.now(),
 })
 export const defaultSettings = (): Settings => ({
-  id: 'app', boardTheme: 'gold', pieceSet: 'chessnut', sound: false, coordinates: true, animation: true, showLegal: true,
+  id: 'app', boardTheme: 'gold', pieceSet: 'chessnut', sound: false, coordinates: true, animation: true, effects: 'subtle', showLegal: true,
   preset: 'standard', customDepth: 20, customTime: 10, customLines: 3, hash: 0, threads: 0, thresholds: DEFAULT_THRESHOLDS, online: true, lichessUser: '', llm: false, coachLevel: 2, reminder: '',
 })
 export const getProfile = async () => ({ ...defaultProfile(), ...(await db.profile.get('me')) })

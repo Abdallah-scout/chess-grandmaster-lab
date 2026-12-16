@@ -25,7 +25,7 @@ export function detect(saved: string | null, prefs: readonly string[]): Lang {
   }
   return 'en'
 }
-export function useCatalog(l: Lang, c: Catalog) { lang = l; cat = c; patterns = null }
+export function loadCatalog(l: Lang, c: Catalog) { lang = l; cat = c; patterns = null }
 export async function loadLanguage() {
   let saved: string | null = null
   try { saved = localStorage.getItem(KEY) } catch { /* storage blocked: follow the browser */ }
@@ -33,10 +33,10 @@ export async function loadLanguage() {
   try {
     if (l !== 'en') {
       const c = l === 'fr' ? await import('./locales/fr.json') : l === 'ar' ? await import('./locales/ar.json') : await import('./locales/aeb.json')
-      useCatalog(l, c.default as Catalog)
+      loadCatalog(l, c.default as Catalog)
       if (isRtl(l)) await import('./arabic')
     }
-  } catch { useCatalog('en', { texts: {} }) }
+  } catch { loadCatalog('en', { texts: {} }) }
   document.documentElement.lang = lang === 'aeb' ? 'ar-TN' : lang // screen readers know ar-TN, not aeb
   document.documentElement.dir = isRtl() ? 'rtl' : 'ltr'
 }
