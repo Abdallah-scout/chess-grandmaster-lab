@@ -10,6 +10,7 @@
     "build:web": "tsc -b && vite build --mode web --outDir dist-web && node scripts/finish-web.mjs",
     "build:desktop": "tsc -b && vite build --mode app --outDir desktop/web --emptyOutDir",
     "build:mobile": "tsc -b && vite build --mode app --outDir mobile/web --emptyOutDir",
+    "android:key": "node scripts/android-key.mjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "start": "node server/index.mjs",

@@ -6,8 +6,8 @@ The app works on every phone without a store (see *Get the app* inside it). A st
 
 Android only installs signed files. The key belongs to the owner and must never be in the repository.
 
-1. Make the key with `keytool` or `openssl` as a PKCS12 file named `release.p12` with the alias `release`. Keep a copy of the file and its password in a safe place: without them the app can never be updated.
-2. On GitHub open *Settings, Secrets and variables, Actions* and add two secrets: `ANDROID_KEY_BASE64` (the file as base64 text) and `ANDROID_KEY_PASSWORD`.
+1. Run `npm run android:key` once. It makes the folder `chess-android-key` in your home folder. Keep a copy in a safe place and show it to nobody: without it the app can never be updated.
+2. Open the [secrets page of the repository](https://github.com/Abdallah-scout/chess-grandmaster-lab/settings/secrets/actions) and add two secrets, `ANDROID_KEY_BASE64` and `ANDROID_KEY_PASSWORD`. The folder has one text file for each, with the value inside.
 3. The next release then contains `ChessGrandmasterLab-Android.apk` for direct download and `ChessGrandmasterLab-GooglePlay.aab` for the store. The download page shows the Android button by itself.
 
 ## Google Play
