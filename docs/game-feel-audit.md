@@ -25,7 +25,7 @@ Lighthouse, production build on a local server. A first visit to `/` lands on `/
 | `/tactics` | phone | 75 | 100 | 100 | 8.8 s | 20 ms |
 | `/tactics` | computer | 93 | 100 | 100 | 1.7 s | 0 ms |
 
-The local server does not compress files, so the phone numbers are worse than on GitHub Pages (the puzzle file is 672 KB here and 266 KB compressed). Compare them only with numbers made the same way.
+The local server does not compress files, so the phone numbers are worse than on GitHub Pages (the puzzle file is 672 KB here and 242 KB compressed). Compare them only with numbers made the same way.
 
 Checks: typecheck passes; 80 unit tests pass, 1 is skipped; 35 browser tests pass. **`npm run lint` already fails** with 2 errors in `src/i18n.ts` (a function called `useCatalog` is mistaken for a React hook).
 
@@ -57,3 +57,35 @@ Checks: typecheck passes; 80 unit tests pass, 1 is skipped; 35 browser tests pas
 - **Vibration** needs a permission line in the Android app and does nothing on iPhones, because Safari does not offer it.
 - **The training level is calculated**, one level for five hours or 150 exercises. XP can be the same number in finer steps (10 XP for an exercise, 5 XP for a minute, 1500 XP for a level), so nobody's level changes.
 - **The speed of the effects** can be measured here in Chrome slowed down four times. That is not the same as a real mid-range phone.
+
+## Plan
+
+**Goal:** every move, capture, puzzle and win can be seen, heard and (on Android) felt, and nothing the app does well today gets worse.
+
+**Done means:** the 15 gaps are closed; typecheck, lint, unit tests and browser tests pass after every phase; the offline size stays under 4707 KB gzipped; no serious axe issue on any page; with effects off nothing moves, and with sound off nothing plays; the four languages are complete.
+
+No new library in the app: CSS, the Web Animations API and one canvas are enough. All sounds are made in code, so there is nothing to download and no new licence. The only new package is `@axe-core/playwright` (MPL-2.0), for tests only.
+
+Each phase is built by a worker, checked by a checker, and reviewed before its commit. The sizes are estimates; the real ones are reported after each phase.
+
+| Phase | Main files | Size | New tests |
+|---|---|---|---|
+| 1. Motion: Effects setting, page changes, buttons, cards, toasts, loading shapes | `styles.css`, `App.tsx`, `state.ts`, `db.ts`, `Settings.tsx`, new `ui/fx/` | +5 KB | effects off means no animation; reduced motion forces off |
+| 2. Sound: four packs, volumes, stereo, combo melody, quiet music | new `ui/audio/` in place of `ui/sound.ts`, `Board.tsx`, `Play.tsx`, `drills.tsx`, `PuzzleBoard.tsx` | +10 KB | every event has a sound; sound off never starts audio |
+| 3. Board: pick-up, drop, captures, check, mate, castling, promotion, arrows, badges, clock, Marble & Gold | `Board.tsx`, new canvas layer, `classify.ts`, `review.ts`, `GameReview.tsx`, `parts.tsx` | +15 KB | flipped, right-to-left, keyboard, blindfold and touch; rules for brilliant and great |
+| 4. Rewards: XP, streak flame, 25 to 40 achievements, Puzzle Rush, end-of-game screen, welcome | `Dashboard.tsx`, `Tactics.tsx`, `Play.tsx`, `db.ts`, `backup.ts`, new pages | +35 KB with three translations | full Rush run; achievements survive a reload; old backups still open |
+| 5. Proof: speed, offline, axe, pictures and clips, four READMEs | `e2e/`, `docs/` | 0 | offline start; axe on every page |
+
+## Proposed decisions
+
+1. **Lint:** repair the 2 old errors first, so that the check after each phase means something.
+2. **Sound on:** new visitors get sound at 60 %. Anyone who has ever changed a setting has "off" stored, and the app cannot tell whether they chose it, so they keep "off" and see one small note that sound is new.
+3. **Effects and "Animate moves":** Effects decides about everything; with Effects on, "Animate moves" still decides whether pieces slide. The reduced-motion setting of the device always means Off.
+4. **Great:** the engine's first choice, when the second choice loses at least 10 points of expected result. **Brilliant:** a great or best move that gives up at least a minor piece, in a position that was not already won (under 90) and is not lost afterwards (at least 50). **Book:** from the opening list already in the app. No existing limit changes. Games reviewed before need a new review.
+5. **Puzzle Rush** takes the place of "Timed" and keeps its best score.
+6. **Achievements** get a new table; backups made before it still import.
+7. **XP** shows the present level in finer steps; nobody's level changes.
+8. **Vibration** on Android only. No premove sound, because there are no premoves.
+9. **Budget:** "first load" is read as everything stored for offline use.
+10. **60 frames a second** is tested in Chrome slowed down four times, and reported as such.
+11. **The first visit:** the welcome can be skipped, and the eleven questions come after it.
