@@ -1,0 +1,60 @@
+{
+  "name": "chess-grandmaster-lab",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:web": "tsc -b && vite build --mode web --outDir dist-web && node scripts/finish-web.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "start": "node server/index.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:web": "playwright test -c playwright.web.config.ts",
+    "typecheck": "tsc -b",
+    "data:puzzles": "node scripts/build-puzzles.mjs",
+    "data:games": "node scripts/build-model-games.mjs",
+    "data:endgames": "node scripts/verify-endgames.mjs",
+    "data:strategy": "vitest run -c vitest.data.config.ts",
+    "data:licenses": "node scripts/build-licenses.mjs",
+    "data:icons": "node scripts/build-icons.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "chess.js": "^1.4.0",
+    "dexie": "^4.4.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "recharts": "^3.11.3",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "fzstd": "^0.1.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^4.1.12"
+  },
+  "description": "Local-first chess training: engine analysis, coach, academy, programs",
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^15.0.5"
+    }
+  }
+}

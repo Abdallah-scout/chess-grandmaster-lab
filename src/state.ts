@@ -1,0 +1,85 @@
+import { liveQuery } from 'dexie'
+import { useEffect, useRef, useState } from 'react'
+import { create } from 'zustand'
+import { db, dayOf, defaultProfile, defaultSettings, getProfile, getSettings, logAttempt, type Attempt, type Profile, type Settings } from './db/db'
+import { PRESETS, getEngine, resources, type Budget } from './engine/engine'
+import { newCard, review, type Card } from './training/srs'
+import { decay, expected, update } from './training/rating'
+
+interface App {
+  ready: boolean; error: string | null; settings: Settings; profile: Profile; toast: { text: string; id: number } | null
+  load: () => Promise<void>
+  setSettings: (p: Partial<Settings>) => Promise<void>
+  setProfile: (p: Partial<Profile>) => Promise<void>
+  say: (text: string) => void
+}
+export const useApp = create<App>((set, get) => ({
+  ready: false, error: null, settings: defaultSettings(), profile: defaultProfile(), toast: null,
+  load: async () => {
+    try {
+      const [settings, profile] = [await getSettings(), await getProfile()]
+      set({ settings, profile, ready: true })
+      applyEngine(settings)
+    } catch (e) { set({ error: (e as Error).message, ready: true }) }
+  },
+  setSettings: async (p) => {
+    const settings = { ...get().settings, ...p }
+    set({ settings }); await db.settings.put(settings)
+    if ('hash' in p || 'threads' in p) applyEngine(settings)
+  },
+  setProfile: async (p) => { const profile = { ...get().profile, ...p }; set({ profile }); await db.profile.put(profile) },
+  say: (text) => { const id = Date.now(); set({ toast: { text, id } }); setTimeout(() => { if (get().toast?.id === id) set({ toast: null }) }, 4500) },
+}))
+
+/** 0 means automatic. */
+function applyEngine(s: Settings) {
+  const r = resources()
+  void getEngine('analysis').configure({ hash: s.hash || r.hash, threads: r.multi ? s.threads || r.threads : 1 })
+}
+export function budget(s: Settings, preset = s.preset): Required<Pick<Budget, 'depth' | 'movetime' | 'multipv'>> {
+  if (preset === 'custom') return { depth: s.customDepth, movetime: s.customTime * 1000, multipv: s.customLines }
+  const p = PRESETS[preset as keyof typeof PRESETS] ?? PRESETS.standard
+  return { depth: p.depth, movetime: p.movetime, multipv: p.multipv }
+}
+
+/** Live database query. Returns undefined until the first result. */
+export function useLive<T>(fn: () => Promise<T>, deps: unknown[] = []): T | undefined {
+  const [v, setV] = useState<T>()
+  useEffect(() => { const s = liveQuery(fn).subscribe({ next: setV, error: (e) => console.error(e) }); return () => s.unsubscribe() }, deps) // eslint-disable-line
+  return v
+}
+
+/** Counts visible, active time on a training page. Idle time (2 minutes without input) is not study. */
+export function useStudy(activity: string) {
+  const last = useRef(Date.now())
+  useEffect(() => {
+    let seconds = 0
+    const touch = () => { last.current = Date.now() }
+    const flush = () => { if (seconds >= 5) { const s = seconds; seconds = 0; void db.time.add({ ts: Date.now(), day: dayOf(), activity, seconds: s }) } }
+    const tick = setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - last.current < 120_000) seconds++; if (seconds >= 30) flush() }, 1000)
+    const evs = ['pointerdown', 'pointermove', 'keydown'] as const
+    evs.forEach((e) => window.addEventListener(e, touch, { passive: true }))
+    window.addEventListener('pagehide', flush)
+    return () => { clearInterval(tick); flush(); evs.forEach((e) => window.removeEventListener(e, touch)); window.removeEventListener('pagehide', flush) }
+  }, [activity])
+}
+
+/** Stores a rated puzzle result and moves the puzzle rating. */
+export async function ratePuzzle(difficulty: number, score: number, a: Omit<Attempt, 'id' | 'ts' | 'expected' | 'score' | 'kind' | 'skill'> & Partial<Pick<Attempt, 'kind' | 'skill'>>, rated = true) {
+  const { profile, setProfile } = useApp.getState()
+  const last = await db.ratings.where('kind').equals('puzzle').last()
+  const p = decay(profile.puzzle, last ? (Date.now() - last.ts) / 86_400_000 : 0)
+  await logAttempt({ kind: 'puzzle', skill: 'tactics', ...a, score, expected: expected(p, difficulty) })
+  if (!rated) return profile.puzzle
+  const next = update(p, difficulty, score)
+  await setProfile({ puzzle: next })
+  await db.ratings.add({ ts: Date.now(), kind: 'puzzle', value: Math.round(next.r), rd: Math.round(next.rd) })
+  return next
+}
+/** Adds a position to spaced repetition or records a review of it. */
+export async function schedule(kind: Card['kind'], ref: string, quality: number): Promise<Card> {
+  const c = (await db.cards.get(`${kind}:${ref}`)) ?? newCard(kind, ref)
+  const n = review(c, quality)
+  await db.cards.put(n)
+  return n
+}

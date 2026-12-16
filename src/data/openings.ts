@@ -1,0 +1,295 @@
+export interface OpeningLine { name: string; moves: string; idea: string; critical?: boolean }
+export interface Opening {
+  id: string; name: string; side: 'w' | 'b'; puzzleTag: string
+  family: 'e4' | 'd4' | 'flank' | 'vs-e4' | 'vs-d4'
+  /** 0..10, used to match a repertoire to a player */
+  sharp: number; theory: number
+  summary: string; lines: OpeningLine[]
+  plans: string[]; structures: { name: string; text: string }[]; ideas: string[]; tactics: string[]; transpositions: string[]
+  mistakes: { moves: string; text: string }[] // the last move is the mistake
+}
+
+export const OPENINGS: Opening[] = [
+  {
+    id: 'italian', name: 'Italian Game', side: 'w', family: 'e4', sharp: 5, theory: 4, puzzleTag: 'Italian_Game',
+    summary: 'White develops fast, aims the bishop at f7 and chooses between a slow build-up with c3 and d3 or an open fight with d4.',
+    lines: [
+      { name: 'Giuoco Pianissimo', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 a4 Ba7 h3 h6 Nbd2 Re8', idea: 'Keep the tension, bring the knight b1-d2-f1-g3 and only then play d4.' },
+      { name: 'Centre attack', moves: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3 Nce7 O-O O-O', idea: 'White accepts an isolated d-pawn for open lines and quick development.' },
+      { name: 'Two Knights, Ng5', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Bd3 Nd5 Nf3 Bd6 O-O', idea: 'White wins a pawn; Black gets time and the centre. Know exactly where your bishop belongs.', critical: true },
+      { name: 'Two Knights, d3', moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5 Bb5 a6 Ba4 b5 Bc2 c5 Nbd2', idea: 'A quiet Spanish-like structure in which White keeps the light-squared bishop.' },
+    ],
+    plans: ['Reroute the b1-knight to f1 and g3 or e3.', 'Prepare d3-d4 when it opens the game for your better placed pieces.', 'Use a4 to gain queenside space and give the bishop a retreat on a2.'],
+    structures: [{ name: 'Closed centre, pawns on d3 and e4', text: 'Nobody has committed. The side that gets d4 or ...d5 in at the right moment takes the initiative.' }, { name: 'Isolated d-pawn', text: 'After cxd4 and ...d5 White has activity and open files; Black blockades d5 and trades pieces.' }],
+    ideas: ['The f7 square is defended only by the king.', 'Keep your light-squared bishop: c3 gives it a home on c2.', 'Do not open the centre before castling.'],
+    tactics: ['Bxf7+ followed by Ng5+', 'Qb3 hitting b7 and f7', 'Pins on f6 and f3'],
+    transpositions: ['With d3 and Bb5 the game can enter quiet Ruy Lopez structures.', 'The Bishop’s Opening (2. Bc4) often transposes and avoids the Petroff.'],
+    mistakes: [
+      { moves: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5', text: 'Recapturing allows 6. d4 or the Fried Liver sacrifice 6. Nxf7, and the black king is dragged into the centre. Use ...Na5 instead.' },
+      { moves: 'e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5', text: 'The pawn is bait: 4... Qg5 attacks e5 and g2 together. Simply castle, play c3 or take on d4.' },
+      { moves: 'e4 e5 Nf3 Nc6 Bc4 d6 Nc3 Bg4 h3 Bh5', text: 'Legal’s idea: 6. Nxe5 and if 6... Bxd1 then 7. Bxf7+ Ke7 8. Nd5 is mate. After 6... Nxe5 7. Qxh5 White is simply a pawn up. Take on f3 instead.' },
+    ],
+  },
+  {
+    id: 'ruy', name: 'Ruy Lopez', side: 'w', family: 'e4', sharp: 5, theory: 9, puzzleTag: 'Ruy_Lopez',
+    summary: 'White puts lasting pressure on the defender of e5 and builds a large centre with c3 and d4.',
+    lines: [
+      { name: 'Closed, Chigorin', moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7 Nbd2', idea: 'The classic battle: White keeps the centre fluid, Black gains space on the queenside.' },
+      { name: 'Berlin endgame', moves: 'e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3', idea: 'White has a healthy kingside majority; Black has the bishop pair and no weaknesses.', critical: true },
+      { name: 'Marshall Attack', moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3 d5 exd5 Nxd5 Nxe5 Nxe5 Rxe5 c6 d4 Bd6 Re1 Qh4 g3 Qh3', idea: 'Black gives a pawn for a lasting kingside attack. White can avoid it with 8. a4 or 8. h3.', critical: true },
+      { name: 'Exchange', moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1', idea: 'Most pure pawn endings favour White, so trade pieces. Black relies on the bishops.' },
+      { name: 'Open', moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 c3 Bc5 Nbd2 O-O Bc2', idea: 'Piece activity for Black; pressure on d5 and the e5 spearhead for White.' },
+    ],
+    plans: ['Build c3 and d4, then send the b1-knight through d2 and f1 to g3 or e3.', 'Use a4 to soften the b5 pawn.', 'Close with d5 when Black’s a5-knight is far from play.'],
+    structures: [{ name: 'Spanish centre', text: 'White pawns on e4 and d4 against e5 and d6. Keeping the tension usually favours White.' }, { name: 'Exchange structure', text: 'White has a working four against three on the kingside; Black’s doubled c-pawns cannot make a passed pawn easily.' }],
+    ideas: ['Bxc6 does not win e5 at once because of ...Qd4.', 'h3 stops the annoying ...Bg4 before d4.', 'The Spanish bishop on c2 is quiet but points at h7.'],
+    tactics: ['Noah’s Ark: pawns trap the b3-bishop', 'Pins along the e-file', 'Nd5 after the f6-knight leaves'],
+    transpositions: ['Quiet d3 lines resemble the Italian.', 'The delayed Exchange on move 6 avoids the main closed systems.'],
+    mistakes: [
+      { moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4', text: 'The Noah’s Ark Trap: 8... c5 and 9... c4 win the bishop. Play 8. Bd5 or 8. c3.' },
+      { moves: 'e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 Nxe5', text: '5... Qd4 regains the pawn, and Black keeps the bishop pair for nothing. Castle first.' },
+    ],
+  },
+  {
+    id: 'qg', name: 'Queen’s Gambit', side: 'w', family: 'd4', sharp: 4, theory: 6, puzzleTag: 'Queens_Gambit',
+    summary: 'White offers the c-pawn to pull Black away from the centre. It is a positional offer, not a real sacrifice.',
+    lines: [
+      { name: 'Declined, Exchange', moves: 'd4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O Qc2 Nbd7 Nge2 Re8 O-O Nf8', idea: 'Choose between the minority attack with b4-b5 and a centre push with f3 and e4.' },
+      { name: 'Accepted, main', moves: 'd4 d5 c4 dxc4 Nf3 Nf6 e3 e6 Bxc4 c5 O-O a6 Bb3 Nc6 Nc3 b5', idea: 'White regains the pawn with easy development and may take on an isolated d-pawn.' },
+      { name: 'Against the Slav', moves: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2', idea: 'White prepares e4; Black controls e4 with the bishop and by pinning the knight’s attention.', critical: true },
+      { name: 'Declined, Bf4', moves: 'd4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 a3 Qa5', idea: 'The bishop leaves before e3, and White can even castle long.', critical: true },
+    ],
+    plans: ['Minority attack: Rb1, b4, b5 to create a weak pawn on c6.', 'Centre plan: f3, Nge2 and e4.', 'Use the c-file once the pawns on c4 and d5 are traded.'],
+    structures: [{ name: 'Carlsbad', text: 'White pawns d4 and e3, black pawns c6 and d5. White attacks on the queenside, Black on the kingside through e4.' }, { name: 'Isolated queen pawn', text: 'Active pieces and the d5 break against a lasting endgame weakness.' }],
+    ideas: ['After ...dxc4 do not hurry: e3 or e4 regains the pawn.', 'The c1-bishop should come out before e3 when possible.', 'Trades help the side playing against the isolated pawn.'],
+    tactics: ['Qa4+ picking up loose pieces', 'Bxh7+ when the f6-knight is gone', 'Pins on the c-file'],
+    transpositions: ['1. Nf3 and 1. c4 reach the same positions and avoid some defences.', 'g3 turns many lines into a Catalan.'],
+    mistakes: [
+      { moves: 'd4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5', text: 'Holding the pawn loses material: 6. Qf3 hits the a8-rook.' },
+      { moves: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5', text: 'The Elephant Trap: 6... Nxd5 7. Bxd8 Bb4+ and Black comes out a piece ahead.' },
+      { moves: 'd4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4', text: 'The Lasker Trap in the Albin: 6... exf2+ 7. Ke2 fxg1=N+ wins. Play 6. fxe3.' },
+    ],
+  },
+  {
+    id: 'english', name: 'English Opening', side: 'w', family: 'flank', sharp: 3, theory: 5, puzzleTag: 'English_Opening',
+    summary: 'White fights for d5 from the side and keeps the central pawns flexible.',
+    lines: [
+      { name: 'Four Knights, g3', moves: 'c4 e5 Nc3 Nf6 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 d3 O-O a3 Be6 b4', idea: 'A Sicilian Dragon with an extra move for White: queenside play and pressure on the long diagonal.' },
+      { name: 'Symmetrical', moves: 'c4 c5 Nc3 Nc6 g3 g6 Bg2 Bg7 Nf3 Nf6 O-O O-O d4 cxd4 Nxd4 Nxd4 Qxd4 d6', idea: 'White uses a small space edge and the d5 square.' },
+      { name: 'Reversed Sicilian, Bb4', moves: 'c4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O e4 Bxc3 bxc3 c6 Nf3', idea: 'White accepts doubled pawns for the bishops and the centre.', critical: true },
+      { name: 'Botvinnik set-up', moves: 'c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 Nge7 d3 O-O O-O Be6 Nd5', idea: 'Full control of d5; choose later between f4 and b4.' },
+    ],
+    plans: ['Rb1 and b4-b5 to gain queenside space.', 'Occupy d5 with a knight when Black cannot chase it away.', 'Open the centre with d4 only after development.'],
+    structures: [{ name: 'Reversed Sicilian', text: 'You play a Sicilian with an extra tempo: the half-open c-file is yours.' }, { name: 'Botvinnik triangle', text: 'Pawns on c4, d3 and e4 rule d5 but give up d4.' }],
+    ideas: ['The g2-bishop is the heart of the opening.', 'Move order matters: decide which d4 openings you allow.', 'A knight on d5 invites exchanges that give you the c-file.'],
+    tactics: ['Discovered attacks on the long diagonal', 'Qa4+ and Nxe5 ideas', 'b5 driving away the defender of e5 or d4'],
+    transpositions: ['d4 leads to the Queen’s Gambit, Catalan or King’s Indian.', 'Against ...e6 and ...d5 choose between Réti and Catalan.'],
+    mistakes: [
+      { moves: 'c4 e5 Nc3 Nc6 g3 f5 Bg2 Nf6 d3 Bb4 Bd2 O-O e3 d6 Nge2 a6 Nd5 Bxd2+ Qxd2 Nxd5 cxd5 Ne7 f4 exf4 Nxf4 g5', text: 'Chasing the knight only loosens Black’s own king: White retreats to e2 and opens the kingside with h4. 13... Ng6 keeps everything together.' },
+      { moves: 'c4 c5 Nf3 Nf6 d4 cxd4 Nxd4 e5 Nf5', text: 'The knight looks active, but 5... d5 follows at once and Black has the better development. 5. Nb5 is the main move.' },
+    ],
+  },
+  {
+    id: 'reti', name: 'Réti Opening', side: 'w', family: 'flank', sharp: 3, theory: 4, puzzleTag: 'Reti_Opening',
+    summary: 'White controls the centre with pieces first and attacks d5 with c4.',
+    lines: [
+      { name: 'Classical Réti', moves: 'Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2 Nc6 e3 b6', idea: 'Double fianchetto; the central pawns wait until Black commits.' },
+      { name: 'Against the Slav set-up', moves: 'Nf3 d5 c4 c6 b3 Nf6 g3 Bf5 Bg2 e6 O-O Nbd7 Bb2 Be7 d3 O-O Nbd2 h6', idea: 'White prepares e4 or cxd5 with play on the c-file.' },
+      { name: 'Accepted', moves: 'Nf3 d5 c4 dxc4 e3 Nf6 Bxc4 e6 O-O c5 b3 a6 Bb2 b5 Be2', idea: 'White keeps the d-pawn back and gets harmonious pieces.' },
+      { name: 'Advance', moves: 'Nf3 d5 c4 d4 b4 f6 e3 e5 c5 a5 Bb5+ c6 Bc4', idea: 'Attack the chain from the side; the c4-bishop takes over the g8 diagonal.', critical: true },
+    ],
+    plans: ['Pressure on d5 from c4 and g2.', 'Meet ...d4 with b4 or e3 to undermine it.', 'Use Rc1 and sometimes Qa1 to add weight on the long diagonal.'],
+    structures: [{ name: 'Reversed Hedgehog', text: 'A compact pawn set-up that waits for the break d4 or e4.' }, { name: 'Reversed Benoni', text: 'After ...d4 White plays a Benoni with an extra move.' }],
+    ideas: ['Flexibility is the point: do not give Black a target early.', 'Avoid drifting: pick a pawn break by move 12.', 'Trade on d5 when ...exd5 shuts in the c8-bishop.'],
+    tactics: ['Qa4+ regaining c4', 'Discovered attacks by the b2 and g2 bishops', 'Ne5 exploiting a pinned c6-knight'],
+    transpositions: ['d4 gives a Catalan or Queen’s Gambit.', 'With d3 and e4 you reach the King’s Indian Attack.'],
+    mistakes: [{ moves: 'Nf3 d5 c4 d4 e3 c5 exd4 cxd4 d3 Nc6 Nxd4', text: 'White drops a knight for a pawn: 6... Qxd4. The d4-pawn is protected twice.' }],
+  },
+  {
+    id: 'catalan', name: 'Catalan', side: 'w', family: 'd4', sharp: 4, theory: 7, puzzleTag: 'Catalan_Opening',
+    summary: 'Queen’s Gambit with a kingside fianchetto: long-lasting pressure on the diagonal from g2 to b7.',
+    lines: [
+      { name: 'Open, main', moves: 'd4 Nf6 c4 e6 g3 d5 Nf3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7 Bd2', idea: 'White slows ...c5 and keeps the c-file under pressure.', critical: true },
+      { name: 'Closed', moves: 'd4 Nf6 c4 e6 g3 d5 Nf3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2 b6 e4 Bb7 b3 Rc8', idea: 'White gains space with e4; Black waits for ...c5 or ...dxe4.' },
+      { name: 'Bb4+ line', moves: 'd4 Nf6 c4 e6 g3 d5 Nf3 Bb4+ Bd2 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Rd1', idea: 'The d2-bishop is slightly misplaced, which is what Black wanted.' },
+      { name: 'Gambit, ...dxc4 and ...a6', moves: 'd4 Nf6 c4 e6 g3 d5 Bg2 dxc4 Nf3 a6 O-O Nc6 e3 Bd7 Nc3 Rb8', idea: 'Black holds the pawn; White answers with space, a4 and e4.', critical: true },
+    ],
+    plans: ['Prevent or punish the freeing break ...c5.', 'Regain c4 without hurry and use the open c-file.', 'Gain space with e4 in the closed lines.'],
+    structures: [{ name: 'Open Catalan', text: 'No pawn on c4 or d5: b7 and c7 become targets on the diagonal and the file.' }, { name: 'Closed Catalan', text: 'Black’s wall on c6, d5, e6 is solid but passive. The break e4 decides the game.' }],
+    ideas: ['The g2-bishop is worth more than a pawn in many lines.', 'Trade queens happily: the pressure remains.', 'The backward c7-pawn is the long-term target.'],
+    tactics: ['Ne5 and Ng5 opening the g2-bishop', 'Double attacks by the queen on a4 or c4', 'd5 breakthroughs when Black is undeveloped'],
+    transpositions: ['Reached from 1. Nf3, 1. c4 or the Queen’s Gambit.', 'Against ...Bb4+ it can become a Bogo-Indian.'],
+    mistakes: [
+      { moves: 'd4 Nf6 c4 e6 g3 d5 Bg2 Be7 Nf3 O-O O-O dxc4 Qc2 b5', text: 'Black opens the long diagonal: after 8. a4 c6 9. axb5 cxb5 10. Ng5 White threatens both mate on h7 and the rook on a8.' },
+    ],
+  },
+  {
+    id: 'kia', name: 'King’s Indian Attack', side: 'w', family: 'flank', sharp: 4, theory: 2, puzzleTag: 'Kings_Indian_Attack',
+    summary: 'One set-up against almost everything: Nf3, g3, Bg2, castle, d3, Nbd2 and e4.',
+    lines: [
+      { name: 'Against the French', moves: 'e4 e6 d3 d5 Nd2 Nf6 Ngf3 Be7 g3 O-O Bg2 c5 O-O Nc6 Re1 b5 e5 Nd7 Nf1 a5 h4', idea: 'White locks the centre with e5 and attacks the king with h4-h5 and Nf1-h2-g4.', critical: true },
+      { name: 'Against ...Bg4', moves: 'Nf3 d5 g3 Nf6 Bg2 c6 O-O Bg4 d3 Nbd7 Nbd2 e5 e4 Be7 h3 Bh5 Qe1', idea: 'White steps out of the pin and prepares Nh4-f5.' },
+      { name: 'Against the Sicilian ...e6', moves: 'e4 c5 Nf3 e6 d3 Nc6 g3 g6 Bg2 Bg7 O-O Nge7 Re1 d6 c3 O-O d4', idea: 'With Black’s bishop on g7, the centre break d4 is better than a direct attack.' },
+      { name: 'Against ...Bf5', moves: 'Nf3 d5 g3 Nf6 Bg2 Bf5 O-O e6 d3 h6 Nbd2 Be7 Qe1 O-O e4 Bh7 Qe2', idea: 'e4 gains time on the bishop; Ne5 and f4 can follow.' },
+    ],
+    plans: ['Play e4-e5 and attack the kingside with h4, Nf1-h2-g4 and Bf4.', 'If the centre opens instead, use the e-file and c3 with d4.', 'Keep a4 ready to slow Black’s queenside.'],
+    structures: [{ name: 'e5 wedge', text: 'The pawn on e5 takes f6 from Black and gives you the kingside; Black owns the queenside.' }, { name: 'Ruy Lopez type centre', text: 'With ...e5 from Black the game is slower: c3, Re1 and d4.' }],
+    ideas: ['Learn plans more than moves.', 'Do not play the set-up blindly: e5 works best against ...e6.', 'Every queenside tempo you save is a kingside tempo.'],
+    tactics: ['Nxd5 and Bxd5 sacrifices when e6 is overloaded', 'Bxh6 and Qh5 attacks', 'Ng5 and Qh5 doubling on h7'],
+    transpositions: ['From 1. e4 against the French and Sicilian, or from 1. Nf3.', 'It can turn into a Réti when you choose c4.'],
+    mistakes: [{ moves: 'Nf3 d5 g3 c5 Bg2 Nc6 O-O e5 d3 Nf6 e4 dxe4 dxe4 Qxd1 Rxd1 Nxe4', text: 'Black grabs a pawn while behind in development: 9. Nxe5 regains it at once and opens the g2-bishop.' }],
+  },
+  {
+    id: 'sicilian', name: 'Sicilian Defense', side: 'b', family: 'vs-e4', sharp: 9, theory: 9, puzzleTag: 'Sicilian_Defense',
+    summary: 'Black trades a wing pawn for a centre pawn and plays for a win from move one.',
+    lines: [
+      { name: 'Najdorf, English Attack', moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7 g4 b5', idea: 'Opposite castling: whoever arrives first wins.', critical: true },
+      { name: 'Najdorf, Bg5', moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5', idea: 'The sharpest classical line. Know it well or avoid it.', critical: true },
+      { name: 'Classical Scheveningen', moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e6 O-O Be7 f4 O-O Be3 Qc7 a4 Nc6', idea: 'A small flexible centre that absorbs pressure and strikes back with ...e5 or ...d5.' },
+      { name: 'Against Bb5+', moves: 'e4 c5 Nf3 d6 Bb5+ Bd7 Bxd7+ Qxd7 O-O Nc6 c3 Nf6 Re1 e6 d4 cxd4 cxd4 d5', idea: 'Equalise in the centre with ...d5 at the right moment.' },
+      { name: 'Against the Alapin', moves: 'e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6 Bb5 dxe5 Nxe5 Bd7', idea: 'Hit the centre at once; Black has no weaknesses.' },
+    ],
+    plans: ['Use the half-open c-file with ...Rc8 and ...b5-b4.', 'Aim for the freeing break ...d5.', 'The exchange sacrifice ...Rxc3 ruins White’s structure and centre.'],
+    structures: [{ name: 'Najdorf with ...e5', text: 'The d5 square is weak, but Black gains time and space. Contest d5 with ...Be6 and ...Nbd7-b6.' }, { name: 'Scheveningen', text: 'Pawns on d6 and e6 control the central squares; watch for e5 and f5 breaks.' }],
+    ideas: ['Development counts more than a pawn in open Sicilians.', 'In equal endgames Black’s extra centre pawn is an asset.', 'Do not attack on the wing before the centre is stable.'],
+    tactics: ['Nd5 and Bxb5 sacrifices by White', '...Rxc3 exchange sacrifice', '...Qb6 hitting b2 and d4'],
+    transpositions: ['...e6, ...Nc6 and ...a6 move orders overlap.', 'Dragon set-ups can arise from 2... Nc6 and 2... g6.'],
+    mistakes: [
+      { moves: 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Ng4', text: '7. Bb5+ wins material: 7... Bd7 8. Qxg4, or 7... Nc6 8. Nxc6 bxc6 9. Bxc6+.' },
+      { moves: 'e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 d6 Bc4 Nf6 e5 dxe5', text: 'In the Smith-Morra, 8. Qxd8+ is awkward: 8... Nxd8 9. Nb5 or 8... Kxd8 9. Ng5 gives White a dangerous initiative. Choose ...e6 and ...a6 earlier.' },
+    ],
+  },
+  {
+    id: 'french', name: 'French Defense', side: 'b', family: 'vs-e4', sharp: 5, theory: 6, puzzleTag: 'French_Defense',
+    summary: 'A solid wall on e6 and d5, followed by counterplay against White’s centre with ...c5 and ...f6.',
+    lines: [
+      { name: 'Winawer', moves: 'e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6', idea: 'White grabs the kingside, Black takes the centre.', critical: true },
+      { name: 'Classical', moves: 'e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Bc5 Qd2 O-O', idea: 'Pressure on d4 and an eventual ...f6.' },
+      { name: 'Advance', moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5 Bb2', idea: 'All pieces look at d4. Trade the bad bishop when you can.' },
+      { name: 'Tarrasch', moves: 'e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 a6', idea: 'Open play without weaknesses for Black.' },
+      { name: 'Exchange', moves: 'e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O Bg5 Bg4 Nbd2 Nbd7 c3 c6', idea: 'Symmetrical. To play for a win, castle long or place the knight on e7.' },
+    ],
+    plans: ['Break with ...c5 at d4, then ...f6 at e5.', 'Solve the c8-bishop with ...b6 and ...Ba6 or ...Bd7-b5.', 'Use the c-file after ...cxd4.'],
+    structures: [{ name: 'French chain', text: 'White pawns d4 and e5 against d5 and e6. Attack the base with ...c5 and the head with ...f6.' }, { name: 'Winawer', text: 'White has doubled c-pawns and both bishops; keep the position closed.' }],
+    ideas: ['The c8-bishop is the problem piece.', 'A knight on f5 presses d4 and slows kingside play.', 'Castle only when the h7 attack is under control.'],
+    tactics: ['Bxh7+ Greek gift by White', '...Qb6 winning b2 or d4', '...Nxe5 and ...f6 breakthroughs'],
+    transpositions: ['1. d4 e6 2. e4 also reaches it.', 'An isolated queen pawn can arise from the Tarrasch.'],
+    mistakes: [
+      { moves: 'e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4', text: '8. Nxd4 Qxd4 9. Bb5+ wins the queen. First play ...Bd7.' },
+      { moves: 'e4 e6 d4 d5 Nc3 Nf6 Bg5 Be7 e5 Nfd7 h4 Bxg5 hxg5 Qxg5 Nh3 Qe7 Nf4 O-O', text: 'Castling into the open h-file is suicidal: Qg4 or Qh5 follows with a decisive attack.' },
+    ],
+  },
+  {
+    id: 'carokann', name: 'Caro-Kann', side: 'b', family: 'vs-e4', sharp: 3, theory: 5, puzzleTag: 'Caro-Kann_Defense',
+    summary: 'Black supports ...d5 with the c-pawn and develops the light-squared bishop before closing the chain.',
+    lines: [
+      { name: 'Classical', moves: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6', idea: 'Solid structure. Prepare ...c5 and trade pieces.' },
+      { name: 'Advance, short', moves: 'e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O Nbc6', idea: 'Strike with ...c5 even though it costs a tempo.', critical: true },
+      { name: 'Advance, h4', moves: 'e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 Nd7 Ng3 Bg6', idea: 'Stop g4 and h5 ideas; then pressure d4.', critical: true },
+      { name: 'Exchange, Panov', moves: 'e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Bb4 cxd5 Nxd5 Bd2 Nc6 Bd3 Be7 O-O O-O', idea: 'White gets an isolated pawn. Blockade d5 and trade.' },
+      { name: 'Two Knights', moves: 'e4 c6 Nc3 d5 Nf3 Bg4 h3 Bxf3 Qxf3 e6 d3 Nf6 Bd2 Nbd7 g4 Bb4', idea: 'White has the bishops; Black has a sound structure and easy moves.' },
+    ],
+    plans: ['Develop the c8-bishop before ...e6.', 'Break with ...c5 once development is finished.', 'Head for endgames, where the structure is excellent.'],
+    structures: [{ name: 'Caro structure', text: 'Black pawns on c6 and e6 against d4: no weaknesses, slightly less space.' }, { name: 'Advance chain', text: 'Like a French with a good bishop, but ...c5 costs a move.' }],
+    ideas: ['Know when h4-h5 threatens your bishop.', 'Trade dark-squared bishops when White’s pawns stand on dark squares only if you get time for it.', 'Patience: the position rewards accurate waiting moves.'],
+    tactics: ['Nd6 smothered mate ideas', 'Bxe6 and Nxe6 sacrifices by White', '...Qb6 pressure on b2 and d4'],
+    transpositions: ['The Panov can become a Nimzo-Indian or Queen’s Gambit.', '3. Nc3 and 3. Nd2 usually lead to the same position.'],
+    mistakes: [
+      { moves: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6', text: '6. Nd6 is mate. The e7-pawn is pinned.' },
+      { moves: 'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 Nf6 h5 Bxc2', text: 'A greedy bishop: 8. Qxc2 simply wins a piece. Give the bishop h7 with ...h6 in time.' },
+    ],
+  },
+  {
+    id: 'kid', name: 'King’s Indian Defense', side: 'b', family: 'vs-d4', sharp: 8, theory: 7, puzzleTag: 'Kings_Indian_Defense',
+    summary: 'Black lets White take the centre, then attacks it and usually the white king as well.',
+    lines: [
+      { name: 'Mar del Plata', moves: 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Nd3 f5 Bd2 Nf6 f3 f4 c5 g5', idea: 'A race: c5 and Nb5 for White, ...g5-g4 for Black.', critical: true },
+      { name: 'Sämisch', moves: 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 Nge2 Nc6 d5 Ne5 Ng3 e6', idea: 'Black strikes at the dark squares with ...c5.', critical: true },
+      { name: 'Fianchetto', moves: 'd4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d6 O-O Nbd7 Nc3 e5 e4 c6 h3 Qb6', idea: 'White is solid; play for the dark squares and ...exd4.' },
+      { name: 'Four Pawns', moves: 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 O-O Nf3 c5 d5 e6 Be2 exd5 cxd5 Bg4 O-O Nbd7', idea: 'Break the big centre before it moves.' },
+    ],
+    plans: ['With a closed centre: ...f5, ...f4, ...g5-g4 and ...Rf6-h6.', 'With an open centre: pressure on e4 and the dark squares.', 'Slow White down with ...a5 and a knight on c5.'],
+    structures: [{ name: 'Closed: d5 against d6 and e5', text: 'White attacks on the queenside, Black on the kingside. Count tempi.' }, { name: 'Open after ...exd4', text: 'The g7-bishop is strong but d6 is weak.' }],
+    ideas: ['Never give up the g7-bishop cheaply.', 'The c8-bishop is the key attacker: ...Bxh3 decides many games.', 'Retreat knights so the f-pawn can advance.'],
+    tactics: ['...Nxe4 with a discovered attack', '...Bxh3 breakthrough', '...Nf4 sacrifice opening the long diagonal'],
+    transpositions: ['Works against 1. c4 and 1. Nf3 too.', '...c5 can lead to a Benoni.'],
+    mistakes: [
+      { moves: 'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Be2 O-O Bg5 e5', text: 'Against the Averbakh this loses a pawn: 7. dxe5 dxe5 8. Qxd8 Rxd8 9. Nd5. Play 6... c5 or 6... Na6.' },
+    ],
+  },
+  {
+    id: 'nimzo', name: 'Nimzo-Indian Defense', side: 'b', family: 'vs-d4', sharp: 5, theory: 7, puzzleTag: 'Nimzo-Indian_Defense',
+    summary: 'Black pins the c3-knight to control e4 and is happy to trade bishop for structure.',
+    lines: [
+      { name: 'Rubinstein', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7', idea: 'Two bishops and centre against targets on c3 and c4.', critical: true },
+      { name: 'Classical', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6 Bg5 Ba6', idea: 'White keeps the structure but falls behind in development.', critical: true },
+      { name: 'Sämisch', moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O Ba6', idea: 'Blockade and attack c4 with ...Ba6 and ...Na5.' },
+      { name: 'Against 3. Nf3', moves: 'd4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7', idea: 'The Queen’s Indian completes the repertoire.' },
+    ],
+    plans: ['Fix doubled c-pawns and attack c4 with ...b6, ...Ba6 and ...Na5.', 'Hold e4 with ...b6, ...Bb7 and ...Ne4.', 'Open the game with ...d5 and ...c5 when White is behind.'],
+    structures: [{ name: 'Doubled c-pawns', text: 'Static weakness against the dynamic bishop pair. Keep the position closed.' }, { name: 'Hanging pawns or isolated pawn', text: 'Arises after ...d5 and ...c5. Blockade and trade.' }],
+    ideas: ['Do not take on c3 without a reason; a3 should cost White a move.', 'Dark-square control replaces the missing bishop.', '...d6 and ...e5 is a good set-up after trading on c3.'],
+    tactics: ['...Ne4 with ...Qh4 or ...Qa5 ideas', '...Nxd4 using the pin', 'Bxh7+ by White after an early ...dxc4'],
+    transpositions: ['Can become a Queen’s Gambit Declined after ...d5.', 'With g3 it approaches the Catalan.'],
+    mistakes: [
+      { moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Ba5', text: 'The bishop has no way back: 5. b4 Bb6 6. c5 traps it. Take on c3 or do not go to b4.' },
+    ],
+  },
+  {
+    id: 'qgd', name: 'Queen’s Gambit Declined', side: 'b', family: 'vs-d4', sharp: 2, theory: 5, puzzleTag: 'Queens_Gambit_Declined',
+    summary: 'The most classical answer to 1. d4: hold d5, develop and free the position with ...c5 or ...dxc4.',
+    lines: [
+      { name: 'Tartakower', moves: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5', idea: 'Solve the c8-bishop by the fianchetto or ...Be6.' },
+      { name: 'Lasker', moves: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 Ne4 Bxe7 Qxe7 Rc1 c6 Bd3 Nxc3 Rxc3 dxc4 Bxc4 Nd7', idea: 'Trade two pairs of minor pieces, then free yourself with ...e5 or ...c5.' },
+      { name: 'Bf4 system', moves: 'd4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 Nbd7 c5 Nh5 Bd3 Nxf4 exf4 b6 b4 a5', idea: 'Break White’s queenside chain at once.', critical: true },
+      { name: 'Exchange', moves: 'd4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 O-O Bd3 Nbd7 Qc2 Re8 Nf3 Nf8 O-O c6 h3 Be6', idea: 'Prepare ...Ne4 and kingside play against the minority attack.', critical: true },
+    ],
+    plans: ['Free the position with ...c5 or ...e5.', 'Place a knight on e4 in the Carlsbad structure.', 'Meet b4-b5 with ...a5 or ...c5 in time.'],
+    structures: [{ name: 'Carlsbad', text: 'Your e4 outpost and kingside against White’s queenside minority attack.' }, { name: 'Hanging pawns', text: 'Pawns on c5 and d5: active if they can advance, weak if blockaded.' }],
+    ideas: ['Each trade eases a cramped position.', 'Wait for Bd3 before taking on c4 to win a tempo.', 'The c8-bishop decides whether the opening worked.'],
+    tactics: ['Elephant Trap with ...Nxd5 and ...Bb4+', '...Ne4 unpinning', 'Nxd5 and Bxe7 sequences'],
+    transpositions: ['Meets 1. c4 and 1. Nf3 as well.', 'Semi-Tarrasch and Ragozin are close cousins.'],
+    mistakes: [
+      { moves: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 e3 Be7 Nf3 O-O Rc1 Re8 Qc2 a6 cxd5 exd5 Bd3 c6 O-O Ne4 Bf4 f5', text: 'The Rubinstein Trap: 13. Nxd5 wins a pawn, because 13... cxd5 14. Bc7 traps the queen.' },
+    ],
+  },
+  {
+    id: 'slav', name: 'Slav Defense', side: 'b', family: 'vs-d4', sharp: 4, theory: 6, puzzleTag: 'Slav_Defense',
+    summary: 'Support d5 with the c-pawn and keep the c8-bishop free.',
+    lines: [
+      { name: 'Main line', moves: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2 Bg6 e4 O-O', idea: 'Let White have the centre, then put it under pressure.', critical: true },
+      { name: 'Krause, Ne5', moves: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5 dxe5 Nxe5 Bf4 Nfd7 Bg2', idea: 'Black frees himself with ...e5.', critical: true },
+      { name: 'Quiet e3', moves: 'd4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 Bd3 Nbd7 O-O Bd6', idea: 'White has the bishops; Black has a rock-solid structure and the h-file.' },
+      { name: 'Exchange', moves: 'd4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Bf4 Nc6 e3 Bf5 Nf3 e6 Qb3 Bb4', idea: 'Symmetrical but not dead: fight for the c-file.' },
+    ],
+    plans: ['Develop the bishop to f5 or g4, then ...e6.', 'Break with ...c5 or ...e5.', 'Use b4 after White’s a4 as an outpost.'],
+    structures: [{ name: 'Slav centre', text: 'Pawns on c6 and e6 hold the light squares; White has the centre and some space.' }, { name: 'Symmetrical exchange', text: 'One open file. The first to use it presses for a long time.' }],
+    ideas: ['Take on c4 when Nc3 allows ...b5.', 'The b4 square is yours after a4.', 'Do not move the bishop too early when Qb3 hits b7 and d5.'],
+    tactics: ['Qb3 double attack on b7 and d5', '...Nxe4 sacrifices in the main line', 'Nxc6 tactics against ...b5'],
+    transpositions: ['...e6 gives a Semi-Slav.', '1. c4 c6 and 1. Nf3 d5 2. c4 c6 reach it too.'],
+    mistakes: [
+      { moves: 'd4 d5 c4 c6 Nf3 Nf6 Nc3 Bf5', text: '5. cxd5 cxd5 6. Qb3 hits b7 and d5 together, and 6... Qb6 fails to 7. Nxd5, when 7... Qxb3 8. Nxf6+ comes with check. Take on c4 before developing the bishop.' },
+    ],
+  },
+  {
+    id: 'grunfeld', name: 'Grünfeld Defense', side: 'b', family: 'vs-d4', sharp: 8, theory: 9, puzzleTag: 'Grunfeld_Defense',
+    summary: 'Black invites White to build a broad centre and then attacks it with pieces and ...c5.',
+    lines: [
+      { name: 'Exchange, Bc4', moves: 'd4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Bg4 f3 Na5', idea: 'Attack d4 and c4; White aims for a kingside attack or d5.', critical: true },
+      { name: 'Exchange, Nf3', moves: 'd4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Nf3 c5 Rb1 O-O Be2 cxd4 cxd4 Qa5+ Bd2 Qxa2 O-O', idea: 'Black takes a pawn; White gets the centre and time.', critical: true },
+      { name: 'Russian System', moves: 'd4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Nc6 Be2 e5 d5 Nd4 Nxd4 exd4 Qxd4', idea: 'Strike before White finishes development.' },
+      { name: 'Fianchetto', moves: 'd4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d5 cxd5 Nxd5 O-O Nb6 Nc3 Nc6 e3 Re8', idea: 'Pressure on d4 and the ...e5 break.' },
+    ],
+    plans: ['Attack d4 with ...c5, ...Nc6 and ...Bg4.', 'Trade into endgames with a queenside majority.', 'Blockade a passed d-pawn and then surround it.'],
+    structures: [{ name: 'Big centre c3, d4, e4', text: 'Strong if supported, a target if fixed. Time decides.' }, { name: 'Passed d-pawn', text: 'When White plays d5, blockade on d6 or d7 and use your queenside majority.' }],
+    ideas: ['The g7-bishop justifies every concession.', 'Be exact: passive play loses to the centre.', 'Know when to take on d4 and when to keep the tension.'],
+    tactics: ['Bxf7+ in the Bc4 line', '...Nxc3 and ...Qa5 pins', '...Bxd4 when the c3-knight is pinned'],
+    transpositions: ['White can avoid it with 1. c4 and an early e4.', 'The fianchetto lines overlap with the King’s Indian.'],
+    mistakes: [
+      { moves: 'd4 Nf6 c4 g6 Nc3 d5 e4', text: 'Not yet: 4... dxe4 takes a pawn, and White gets some activity but not full value for it. Trade on d5 first.' },
+      { moves: 'd4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nf6', text: 'Retreating gives White the whole centre for free. The point of the opening is 5... Nxc3 followed by ...Bg7 and ...c5.' },
+    ],
+  },
+]
+
+export const openingById = (id: string) => OPENINGS.find((o) => o.id === id)

@@ -1,0 +1,752 @@
+{
+  "italian": [
+    {
+      "id": "bTv2sOMN",
+      "line": "Giuoco Pianissimo",
+      "white": "Vachier Lagrave, M.",
+      "black": "Ding Liren",
+      "whiteElo": 2778,
+      "blackElo": 2805,
+      "year": 2019,
+      "event": "Saint Louis Rapid 2019",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 a4 Ba7 h3 h6 Nbd2 Be6 Bxe6 fxe6 b4 Nh5 Nf1 Qe8 Ra2 b5 Be3 Bxe3 fxe3 Nf6 axb5 axb5 Rxa8 Qxa8 Qb3 Qe8 Ng3 Kh7 Kh2 d5 Qc2 dxe4 dxe4 Qe7 Qe2 Rb8 Ra1 Ne8 Ra6 Qd7 Qf2 Nd6 Nh5 Qe8 Qg3 Qxh5 Rxc6 Nxe4 Qxe5 Qxe5+ Nxe5 Rb7 Nf3 Kg8 Nd4 Kf7 g4 Nd6 Kg2 Ke7 Kf3 Kd7 Rc5 Rb6 h4 Ra6 Nxb5 Nxb5 Rxb5 Rc6 Rc5 Rxc5 bxc5 Kc6 Ke4 Kxc5 Ke5 Kc4 Kxe6 Kxc3 e4 Kd4 e5 c5 Kd6 c4 e6 c3 e7 c2 e8=Q c1=Q Qe5+ Kd3 Qxg7 Qf4+ Kd7 Qa4+ Ke7 Qb4+ Ke8 Qa4+ Kf8 Qa8+ Kf7 Qd5+ Kg6 Qe6+ Kh5 Ke2 Qxh6 Qe8+ Qg6 Qh8+ Kg5"
+    },
+    {
+      "id": "FbDCVDbw",
+      "line": "Two Knights, Ng5",
+      "white": "Aronian, L.",
+      "black": "Ding Liren",
+      "whiteElo": 2772,
+      "blackElo": 2799,
+      "year": 2022,
+      "event": "Airthings Masters Prelim",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nh3 Bd6 d3 O-O Nd2 c5 O-O Bc7 Kh1 Rb8 Ng1 Nc6 c3 Ne7 Ne4 Ng6 Nxc5 Nd5 Bf3 Nh4 Qa4 Nxf3 Nxf3 Rb6 Qh4 g5 Qe4 f5 Qc4 g4 Ng1 Kh7 b4 Rg6 Bd2 h5 Rae1 h4 f4 exf4 Ne2 f3 Nf4 Nxf4 Bxf4 fxg2+ Kxg2 Bb6 Re5 Bxc5 bxc5 Ba6 Qd4 Bxd3 Rd1 Be4+ Kg1 Qf6 Qd6 Rf7 Re8 Qxc3 Qd8 Rh6 Bxh6 Qxc5+ Rd4 f4 Rh8+ Kg6 Qd6+ Qxd6 Rxd6+ Kf5 Rg8 Ke5 Rd1 g3 Re8+ Kf5 Bxf4 Kxf4 Rd4"
+    },
+    {
+      "id": "7vhQhoNF",
+      "line": "Two Knights, d3",
+      "white": "Leko, Peter",
+      "black": "Carlsen, Magnus",
+      "whiteElo": 2741,
+      "blackElo": 2775,
+      "year": 2008,
+      "event": "Moscow Tal Memorial Blitz",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3 Na5 Bb5 a6 Ba4 b5 Bc2 c5 Nbd2 Nc6 Nf1 Be6 Ng3 Re8 h3 h6 Nh2 d5 Qf3 d4 Nf5 Bxf5 Qxf5 c4 Rd1 b4 Ba4 Qb6 dxc4 bxc3 bxc3 dxc3 Be3 Nd4 Bxd4 exd4 e5 Qa5 Bxe8 Rxe8 Nf3 Ba3 Rxd4 Bb2 Rad1 Qc5 Rd8 Kf8 Rxe8+ Nxe8 Rd7 Qxc4 e6 Qxe6 Qxe6 fxe6 Nd4 e5 Nc2 Nf6 Ra7 Nd5 Rxa6 Ke7 Kf1 e4 g3 Bc1 Ke2"
+    },
+    {
+      "id": "M6pkXHpL",
+      "line": "Centre attack",
+      "white": "Vachier Lagrave, M.",
+      "black": "Le Quang Liem",
+      "whiteElo": 2745,
+      "blackElo": 2703,
+      "year": 2013,
+      "event": "SportAccord Rapid Men 2013",
+      "result": "1-0",
+      "moves": "e4 e5 Bc4 Nc6 Nf3 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3 Na5 Qa4+ Nc6 Qb3 Na5 Qa4+ Nc6 Bb5 Bd7 O-O O-O Qb3 Nb6 Rfe1 Re8 Rxe8+ Bxe8 Re1 a6 Bd3 Qd5 Be4 Qb5 Qe3 Na5 Bd3 Qd7 Qg5 Nc6 Ne4 Qd8 Qf5 f6 Nc5 g6 Qg4 Rb8 h4 Qd5 Bc2 Bf7 Bb3 Qf5 Qxf5 gxf5 Bc2 f4 Re4 Nb4 Bb3 Bxb3 axb3 N6d5 Ne1 Kf7 Ncd3 Nc6 Nf3 Re8 Rxe8 Kxe8 Kf1 b6 Ke2 Ke7 Nc1 Ke6 Kd3 Kf5 Ne2 Na5 Nd2 Nb4+ Kc3 Nd5+ Kd3 Nb7 Nc3 Nb4+ Ke2 Nd6 Nf3 Kg4 Kd2 c6 Ke2 Nd5 Kd3 a5 Ke2 Kf5 Nd2 b5 Kd3 Nb4+ Ke2 Nc2 Nf3 Ne4 Na2 Na1 b4 a4 d5 cxd5 Nd4+ Ke5 Nxb5 Nc2 Nbc3 Nd4+ Kf1 f3 gxf3 Nxf3 b5 Nc5 b6 Kd6 Nb4 d4 Nb5+ Kd7 Ke2 Nxh4 Nxd4 h5 Nd5 Kd6 Nf4 Nd7 b7 Kc7 Nxh5 Kxb7 Nf4 Kb6 Kd3 Kc5 Kc3 Nb6 Nde6+ Kd6 Kb4 Nf3 Kb5 Nd2 Nc5 Ndc4 Nxa4 Nxa4 b3 Nc3+ Kxc4 Ne4 Nd3 Nd2+ Kc3 Nf3 b4 Kd5 b5 Nd4 Kb4 Ke4 Nc5+ Kd5 Nb3 Nxb5 Kxb5 Ke4 Nc1 Kf3 Nd3 f5 Kc4 f4 Kd4 Ke2 Ke4 f3 Kd4 Kd2 Nf4"
+    }
+  ],
+  "ruy": [
+    {
+      "id": "LSVO85Cp",
+      "line": "Berlin endgame",
+      "white": "Caruana, F.",
+      "black": "Carlsen, M.",
+      "whiteElo": 2805,
+      "blackElo": 2876,
+      "year": 2015,
+      "event": "3rd Norway Chess 2015",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 h3 h6 Rd1+ Ke8 Nc3 Ne7 b3 Bf5 Nd4 Bh7 Bb2 Rd8 Nce2 Nd5 c4 Nb4 Nf4 Rg8 g4 Na6 Nf5 Nc5 Rxd8+ Kxd8 Rd1+ Kc8 Ba3 Ne6 Nxe6 Bxa3 Nexg7 Bf8 e6 Bxf5 Nxf5 fxe6 Ng3 Be7 Kg2 Rf8 Rd3 Rf7 Nh5 Bd6 Rf3 Rh7 Re3 Re7 f4 Ba3 Kf3 Bb2 Re2 Bc3 g5 Kd7 Kg4 Re8 Ng3 Rh8 h4 b6 h5 c5 g6 Re8 f5 exf5+ Kf4 Rh8 Nxf5 Bf6 Rg2"
+    },
+    {
+      "id": "Fue6cZsZ",
+      "line": "Marshall Attack",
+      "white": "Carlsen, Magnus",
+      "black": "Aronian, Levon",
+      "whiteElo": 2862,
+      "blackElo": 2813,
+      "year": 2013,
+      "event": "Sinquefield Cup",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O a4 b4 d4 d6 dxe5 dxe5 Qxd8 Rxd8 Nbd2 h6 a5 Bc5 Bc4 Ng4 Re2 Be6 Bxe6 fxe6 h3 Nf6 Re1 Rab8 Nc4 Rb5 b3 Bd4 Bb2 Rc5 Ra2 Bxb2 Rxb2 Ne8 Ra2 Nd6 Nfd2 Nb7 Nf3 Kf7 Kf1 Kf6 Ra4 Nbxa5 Ne3 h5 Rea1 Rd4 Ne1 Ke7 f3 Rd2 Rd1 Rd6 Rda1 Kd7 Nd1 Rd2 Nf2 Kc8 Nfd3 Rb5 h4 Kb7 R1a2 Ka7 Kg1 Kb6 Kf1 g6 Kg1 Kb7 Kf1 Kc8 Nf2 Rd8 Ned3 Kb7 Ke2 Kb6 Ke3 Kb7 Nd1 Kc8 N1b2 Rd6 Ra1 Kd8 Nc4 Nxc4+ bxc4 Rb8 c5 Rd7 Rxa6 b3 Rxc6 bxc2 Ne1 Ke7 Nxc2 Rb3+ Ke2 Rb2 Rc1 Ra2 Ke3 Kf7 f4 Kf6 fxe5+ Kxe5 Ne1 Ra3+ Kf2 Rd2+ Kf1 Rd7 Nf3+ Kf4 Rxe6 g5 hxg5 Kg3 Rf6 Ra2 Ne5"
+    },
+    {
+      "id": "PA0ybU1M",
+      "line": "Open",
+      "white": "Caruana, F.",
+      "black": "Mamedyarov, S.",
+      "whiteElo": 2822,
+      "blackElo": 2801,
+      "year": 2018,
+      "event": "Saint Louis Rapid 2018",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Nxe4 d4 b5 Bb3 d5 dxe5 Be6 Nbd2 Nc5 c3 Be7 Bc2 d4 Nb3 d3 Bb1 Nxb3 axb3 Bf5 b4 O-O h3 Qd7 Bf4 Rfd8 g4 Bg6 Bg3 h5 Nd2 hxg4 hxg4 Nxb4 cxb4 Bxb4 Ba2 c5 e6 fxe6 Nf3 c4 Ne5 Qe8 Kg2 Rd5 f3 Rad8 Rh1 Bd6 Qe1 d2 Qe3 Bc2 Rad1 Bxd1 Rxd1 Bxe5 Bxe5 Rd3 Qe4 R8d5 Bb1 Qf7 Bxd3 Rxd3 Qa8+ Qf8 Qxf8+ Kxf8 Bc3 Ke7 Kf2 g6 Rxd2 Rxd2+ Bxd2 Kd6 Bb4+ Kd5 Ke3 Ke5 Bd2 Kd5 f4 Kc5 Ke4 b4 Ke5 a5 Kxe6 Kd4 f5 gxf5 gxf5 Kd3 Bf4 a4 f6 b3 f7 c3 bxc3"
+    },
+    {
+      "id": "n1M9TAdH",
+      "line": "Closed, Chigorin",
+      "white": "Anand, Viswanathan",
+      "black": "Carlsen, Magnus",
+      "whiteElo": 2804,
+      "blackElo": 2802,
+      "year": 2010,
+      "event": "London Classic 2nd",
+      "result": "1-0",
+      "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Nb8 d4 Nbd7 Nbd2 Bb7 Bc2 Re8 a4 Bf8 Bd3 c6 b4 Rc8 axb5 cxb5 Bb2 d5 exd5 exd4 Rxe8 Qxe8 c4 bxc4 Nxc4 Nxd5 Nxd4 Nxb4 Nf5 Nxd3 Qxd3 Be4 Qd4 Bxf5 Nd6 Qd8 Nxf5 f6 Rd1 Rc2 Nh6+ gxh6 Qg4+ Bg7 Qe6+ Kh8 Rxd7 Qf8 Ba3 Qg8 Qxa6 Qe8 Qa7 Qg8 Be7 Rc8 Qa6 Qe8 Ra7 Kg8 Qe6+ Kh8 Qa6 Kg8 Qe6+ Kh8 Kh2 Rc6 Qb3 Rc8 Bd6 Qg6 Qb7 Rd8 Bg3 Rg8 h4 Qf5 Qc7 Qd5 Ra5 Qe4 Qd7 Qc4 Qf5 Qc8 Qf3 Qd7 Bf4 Qf7 g3 Re8 Be3 Rg8 Ra6 Re8 Ra7 Re7 Qa8+ Qf8 Ra6 Re8 Qc6 Rc8 Qf3 Qf7 Ra7 Qe6 Qb7 Qg8 Bf4 Rd8 Qa6 Re8 Rc7 Ra8 Qc6 Re8 Be3 Rb8 Bd4 Qf8 Qc3 Re8 Rc6 Qf7 Bxf6 Rf8 Bxg7+ Qxg7 Qe3 Qb2 Kg2 Qb7 Qxh6 Qf7 Rc2"
+    }
+  ],
+  "qg": [
+    {
+      "id": "BKglnacd",
+      "line": "Declined, Bf4",
+      "white": "Carlsen, M.",
+      "black": "Nakamura, Hi",
+      "whiteElo": 2875,
+      "blackElo": 2754,
+      "year": 2019,
+      "event": "Croatia GCT 2019",
+      "result": "1-0",
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 a3 Nc6 Qc2 Re8 Bg5 Be7 Rd1 Qa5 Bd3 dxc4 Bxc4 h6 Bf4 Bd7 O-O Rac8 e4 e5 Be3 Nd4 Bxd4 Rxc4 Bxe5 Ba4 b3 Nxe4 Rd3 Rec8 Qb2 Nc5 Re3 Bxb3 Bxg7 Rg4 Bxh6 Bf6 Ne5 Bxe5 Rxe5 Qb6 Qd2 Rg6 Be3 Qc6 Nd5 Bxd5 Qxd5 b6 g3 Nd7 Qxc6 Rgxc6 Rd5 Nf8 Rfd1 Ne6 a4 Rc4 a5 Rb4 Rd7 bxa5 Rxa7 a4 Rdd7 Nd8 Rd5 Ne6 Rda5 Rcc4 Kg2"
+    },
+    {
+      "id": "f01igTAm",
+      "line": "Against the Slav",
+      "white": "Kasparov, Garry",
+      "black": "Kramnik, Vladimir",
+      "whiteElo": 2810,
+      "blackElo": 2725,
+      "year": 1994,
+      "event": "PCA/Intel-GP",
+      "result": "1-0",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Bg6 Ne5 Nbd7 Nxg6 hxg6 Rd1 Qa5 h3 Rad8 Bd2 e5 Be1 exd4 Rxd4 Nb6 Bb3 Rxd4 exd4 Re8 Qd3 Nbd5 Bd2 Qb6 a5 Qc7 Nxd5 Nxd5 Bxb4 Nxb4 Qxg6 Nd5 Qf5 g6 Qf3 Qd6 a6 b6 g3 Kg7 Rc1 Re7 Kg2 Nb4 Qc3 Kg8 Re1 Rxe1 Qxe1 Kf8 Qc3 Nxa6 Qc4 Qd5+ Qxd5 cxd5 Bxd5 Nb4 Bc4 Nc6 d5 Ne5 Bb5 f6 f4 Nf7 Kf3 Ke7 h4 f5 Ke3 Nd6 Be2 Ne4 g4 Nf6 gxf5 Nxd5+ Ke4 Nf6+ Ke5 Nd7+ Kd5 gxf5 h5 Kf6 Kc6 Nc5 Bc4 Ne4 Bd5 Ng3 Bf3 Ne4 Kb7 Nd6+ Kxa7 Nc4 b4 Kg7 Be2 Ne3 Kxb6 Nd5+ Kc5 Nxf4 Bf3 Kf6 b5 Ne6+ Kc4 Nd8 b6 Kg5 Kd5 Nb7 Kc6 Nd8+ Kd7 Nf7 b7 Ne5+ Kd6 Nxf3 b8=Q Kxh5 Qf8 Kg4 Qg7+ Kf4 Kd5 Ke3 Qg3 f4 Qh3 Ke2 Qg4 Ke3 Qg6 Nh4 Qe4+ Kf2 Qxf4+ Ke2 Qxh4 Kd3 Qg3+ Ke2 Ke4 Kd2 Kd4 Ke2 Qg2+ Kd1 Kd3"
+    },
+    {
+      "id": "Np5LAwzT",
+      "line": "Accepted, main",
+      "white": "Kasparov, Garry",
+      "black": "Ivanchuk, Vassily",
+      "whiteElo": 2812,
+      "blackElo": 2714,
+      "year": 1999,
+      "event": "Linares 16th",
+      "result": "1-0",
+      "moves": "d4 d5 c4 dxc4 Nf3 e6 e3 c5 Bxc4 a6 O-O Nf6 Bb3 Nc6 Nc3 cxd4 exd4 Be7 Re1 O-O a3 Na5 Bc2 b5 d5 Nc4 Qd3 Re8 a4 exd5 axb5 a5 b3 Nd6 Nd4 Bb7 f3 Rc8 Na4 Bf8 Bg5 g6 Qd2 Rxe1+ Rxe1 Nde8 Re2 Bb4 Qe3 Rc7 Bd3 Re7 Qc1 Rxe2 Bxe2 Qe7 Qe3 Qxe3+ Bxe3 Nd7 Nc6 Bxc6 bxc6 Nb8 Bb6 Bd6 Nc3 Bc7 Bf2 d4 Nd5"
+    },
+    {
+      "id": "V2ZDCiTG",
+      "line": "Declined, Exchange",
+      "white": "Vidit, S.",
+      "black": "Shankland, S.",
+      "whiteElo": 2727,
+      "blackElo": 2708,
+      "year": 2022,
+      "event": "84th Tata Steel Masters",
+      "result": "1-0",
+      "moves": "d4 Nf6 c4 e6 Nc3 d5 cxd5 exd5 Bg5 c6 e3 Be7 Bd3 O-O h3 Ne8 Bf4 Bd6 Qf3 Qf6 Nge2 Bxf4 Nxf4 Nd6 h4 Re8 O-O-O Bf5 Bxf5 Qxf5 g4 Qf6 g5 Qf5 Qh3 Qxh3 Rxh3 Nd7 b3 Ne4 Nxe4 Rxe4 Kd2 Rae8 Ne2 R4e6 Ng3 g6 h5 c5 Rdh1 R8e7 Rc1 cxd4 exd4 Nf8 Rc5 Rd6 Rc8 Red7 Ne2 Rd8 Rxd8 Rxd8 Nf4 f6 gxf6 Kf7 hxg6+ hxg6 Nd3 Kxf6 Rf3+ Ke7 Ne5 Ke6 a4 a5 Kd3 Rb8 Rf7 g5 Rg7 Kf5 Ke3 b6 Kf3 g4+ Nxg4 Ne6 Ne3+ Kf6 Rg4 b5 Nxd5+ Kf7 Ke4 bxa4 bxa4 Rb2 f3 Rb3 f4 Ra3 Nb6 Rb3 Nd5 Ra3 Ke5 Rxa4 f5 Nf8 Kd6 Nh7 f6 Kf8 Ke5 Ra1 Nf4 Re1+ Kf5 Ke8 Rg8+ Nf8 d5 Rf1 d6 Rd1 Ng6 Rf1+ Ke5 Re1+ Kd5 Rd1+ Kc6 Rc1+ Kb5 Kd7 Rxf8 Kxd6 f7 Rc5+ Ka4 Ke6 Nh8"
+    }
+  ],
+  "english": [
+    {
+      "id": "0xx8DT1n",
+      "line": "Four Knights, g3",
+      "white": "Carlsen, M.",
+      "black": "Topalov, V.",
+      "whiteElo": 2861,
+      "blackElo": 2740,
+      "year": 2019,
+      "event": "Cote d'Ivoire Blitz 2019",
+      "result": "1-0",
+      "moves": "c4 Nf6 Nc3 e5 Nf3 Nc6 g3 d5 cxd5 Nxd5 Bg2 Nb6 O-O Be7 a3 Be6 b4 O-O Rb1 f6 b5 Nd4 e3 Nxf3+ Bxf3 Rb8 d4 Bd6 a4 exd4 exd4 Bf7 Qc2 Kh8 a5 Nc4 a6 bxa6 bxa6 Qd7 Rb7 Rxb7 axb7 c6 Ne4 Be7 Be2 Na5 Nc5 Bxc5 Qxc5 Qe8 b8=Q"
+    },
+    {
+      "id": "New1X2n0",
+      "line": "Reversed Sicilian, Bb4",
+      "white": "Giri, A.",
+      "black": "Anand, V.",
+      "whiteElo": 2798,
+      "blackElo": 2803,
+      "year": 2015,
+      "event": "8th Grand Slam Masters",
+      "result": "1-0",
+      "moves": "c4 e5 Nc3 Nf6 g3 Bb4 Bg2 O-O e4 Bxc3 bxc3 c6 Nf3 Nxe4 O-O d6 Nxe5 dxe5 Bxe4 Be6 Ba3 Re8 Qb1 Qxd2 Qxb7 Nd7 Bxc6 Reb8 Qa6 Rb6 Qa4 Rc8 Rad1 Qxd1 Rxd1 Rbxc6 Qxa7 R6c7 Qe3 Rxc4 Bb4 h6 a4 Nf6 Qxe5 Re4 Qa5 Kh7 f3 Re2 Qb5 Ra2 g4 Re8 Bc5 Kg8 Re1 Ra8 Bd4 R2xa4 h4 Ra2 Qb1 Bd5 Qf5 Be6 Qf4 Nd7 Rf1 Nf8 Rf2 R2a5 Qg3 Bc4"
+    },
+    {
+      "id": "AbXN1zfv",
+      "line": "Botvinnik set-up",
+      "white": "Svidler, Peter",
+      "black": "Duda, Jan Krzysztof",
+      "whiteElo": 2723,
+      "blackElo": 2753,
+      "year": 2020,
+      "event": "Pepe Cuenca Invitational",
+      "result": "1-0",
+      "moves": "c4 e5 g3 g6 Bg2 Bg7 Nc3 Ne7 d3 O-O e4 Nbc6 Nge2 d6 h3 f5 Be3 Be6 Nd5 Qd7 Qd2 a6 Rc1 Rf7 Bh6 fxe4 dxe4 Raf8 Bxg7 Kxg7 f4 Kg8 b3 b5 c5 exf4 Nexf4 Ne5 cxd6 Qxd6 Nxc7 Qxd2+ Kxd2 Bd7 Rhf1 g5 Nd3 Nxd3 Kxd3 Nc6 Rxf7 Rxf7 Ke3 Kg7 Nxa6 h5 Nc5 Ne5 Kd4 Nc6+ Kd5 Nb4+ Kd6 Bc8 a3 Rf6+ Kc7 Rc6+ Kd8 Na2 Rc2 Kf8 e5"
+    },
+    {
+      "id": "fEm02QwF",
+      "line": "Symmetrical",
+      "white": "Wang, Yue",
+      "black": "Bu, Xiangzhi",
+      "whiteElo": 2706,
+      "blackElo": 2662,
+      "year": 2013,
+      "event": "CHN-ch",
+      "result": "1-0",
+      "moves": "c4 c5 Nf3 Nc6 Nc3 Nf6 g3 g6 Bg2 Bg7 O-O O-O d4 cxd4 Nxd4 Nxd4 Qxd4 d6 Qd3 a6 Bd2 Bd7 a4 a5 b3 Bc6 e4 Nd7 Rab1 Nc5 Qe2 e6 Rfd1 Qe7 h4 h6 Nb5 Rfd8 Bf4 e5 Be3 h5 Nc3 b6 f3 Kh7 Bh3 Bh6 Bf2 Rab8 Kg2 Qc7 Qc2 Qe7 Rf1 Qb7 Rbd1 Qe7 Nd5 Bxd5 Rxd5 Qc7 Qd1 Qe7 Rh1 Kg8 Kf1 Kg7 Rg1 Kh7 Ke2 Kg7 Rh1 Kg8 Kf1 Qf6 Kg2 Qe7 Re1 Kh7 Re2 Kg8 Re1 Kh7 Rg1 Kg7 Kf1 Qf6 Ke2 Qe7 Qc2 Kg8 Qc3 Kh7 Rh1 Kg8 Qc2 Kh7 Be1 Kg8 Bc3 Ra8 Bb2 Kh7 Qc3 Rab8 Kd1 Kg8 Kc2 Kh7 Kb1 Na6 Ba3 Nc5 Ka2 Bg7 Rhd1 Qf6 Bb2 Na6 Kb1 Nc5 Re1 Qe7 f4 Kg8 f5 g5 hxg5 Qxg5 Qf3 Qf6 Qxh5 Bh6 g4 Qg5 f6 Qxf6 g5 Qxg5 Qd1 Kf8 Rxd6 Ke7 Rd5 Bg7 Bf5 Rxd5 cxd5 Qf6 Qc2 Qd6 Rh1 Rh8 Rxh8 Bxh8 Ba3 Bf6 b4 Na6 b5 Nb4 Qc3 Kf8 Bc1"
+    }
+  ],
+  "reti": [
+    {
+      "id": "RPziS9cX",
+      "line": "Classical Réti",
+      "white": "Kramnik, Vladimir",
+      "black": "Anand, V.",
+      "whiteElo": 2812,
+      "blackElo": 2770,
+      "year": 2016,
+      "event": "GCT Rapid YourNextMove",
+      "result": "1-0",
+      "moves": "Nf3 d5 g3 Nf6 Bg2 e6 O-O Be7 c4 O-O b3 c5 Bb2 Nc6 cxd5 Nxd5 Nc3 Nxc3 Bxc3 Bd7 Qb1 Rc8 Rd1 Bf6 d4 Qe7 Qb2 cxd4 Nxd4 b6 Nxc6 Bxc6 Bxf6 Qxf6 Qxf6 gxf6 Rac1 Bxg2 Kxg2 Rxc1 Rxc1 Rd8 Rc7 Rd2 Rxa7 Rxe2 Kf3 Rb2 g4 Kg7 h4 e5 Ra6 Kg6 Rxb6 Rxa2 g5 Kh5 Rxf6 Kxh4 Rxf7 Kxg5 Rxh7 Rb2 Rb7 Kf5 Ke3 Rc2 Kd3 Ra2 Rc7 Rb2 Kc3 Ra2 Rd7 Kf4 Rd2 Ra8 b4 Rc8+ Kb3 Rb8 Rd6 Ke4 Rd2 Kf3 Rb2 e4 Ra2 Rh8 b5 Rh2 b6 Rh6 Ra6 Rh1 Kc2 Rh6 Ra3+ Kxf2 b7"
+    },
+    {
+      "id": "uah38uOO",
+      "line": "Against the Slav set-up",
+      "white": "Grachev, Boris",
+      "black": "Deviatkin, Andrei",
+      "whiteElo": 2602,
+      "blackElo": 2555,
+      "year": 2007,
+      "event": "RUS Cup",
+      "result": "1-0",
+      "moves": "Nf3 d5 c4 c6 b3 Bf5 Bb2 e6 g3 Nf6 Bg2 Nbd7 O-O Be7 d3 O-O Nbd2 h6 Qc2 Bh7 Rac1 a5 a3 Re8 cxd5 exd5 Rfe1 Bf8 Qb1 c5 e4 dxe4 dxe4 a4 bxa4 Rxa4 Bxf6 Nxf6 Qb3 Qa8 Nc4 Bxe4 Nfe5 Rxc4 Nxc4 Bxg2 Rxe8 Nxe8 Nb6 c4 Rxc4 Qxa3 Qxa3 Bxa3 Kxg2 Nd6 Rc7 h5 Kf3 g6 Kf4 Kg7 Ke5 Nf5"
+    },
+    {
+      "id": "Un4jKgDn",
+      "line": "Accepted",
+      "white": "Hamitevici, V.",
+      "black": "Demuth, A.",
+      "whiteElo": 2476,
+      "blackElo": 2517,
+      "year": 2019,
+      "event": "TCh-FRA Top 12 2019",
+      "result": "1-0",
+      "moves": "c4 e6 Nf3 d5 e3 dxc4 Bxc4 Nf6 O-O a6 b3 c5 Bb2 b5 Be2 Bb7 a4 b4 d3 Be7 Nbd2 O-O Qc2 Nc6 Rac1 Rc8 Rfe1 Nd7 Bf1 a5 Nc4 Nb6 Nfd2 Nxc4 Nxc4 Qc7 f4 f6 g3 e5 Bg2 Rfe8 Bd5+ Kh8 Be4 exf4 gxf4 Nd8 Bf5 Ra8 Qe2 Nf7 Qh5 Nh6 Be4 Bf8 Bxb7 Qxb7 e4 Qf7 Qf3 f5 Kh1 Ng4 Re2 Nf6 Rg1 Rad8 Rg5 fxe4 dxe4 h6 Rg1 Nh5 Ne5 Rxe5 Bxe5 Re8 Qg4 Kg8 Rd2 c4 bxc4 b3 Qf5 Qxf5 exf5 Bc5 Rgd1"
+    },
+    {
+      "id": "kUOBMBV1",
+      "line": "Advance",
+      "white": "Hacker, Christian",
+      "black": "Oreopoulos, Kostas",
+      "whiteElo": 2509,
+      "blackElo": 2451,
+      "year": 2013,
+      "event": "WC37/sf08",
+      "result": "1-0",
+      "moves": "Nf3 d5 c4 d4 b4 f6 e3 e5 c5 a5 Bb5+ c6 Bc4 axb4 exd4 e4 Qe2 Qe7 Ng1 Nd7 d3 exd3 Bxd3 b6 Be3 bxc5 Nf3 Nh6 O-O Ng4 Re1 Nxe3 Qb2 cxd4 Nxd4 Ne5 Rxe3 Bb7 Nd2 O-O-O Be4 Kb8 a3 bxa3 Rexa3 Qxa3 Rxa3 Bxa3 Qc3 Rhe8 h3 Bd6 f4 Bc7 Qb2 Ka7 Kh1 Bb6 Nf5 Ba6 fxe5 Rxe5 g4 c5 Ng3 c4 Kg2 Rb5 Qa2 c3 Nb3 Re5 Qc2 Rc8 Bf3 g6 Ne4 Rc4 Nd6 Ra4 Nc5 Rxc5 Qxa4 c2 Nb5+ Rxb5 Qxc2 f5 Qd2 Rc5 gxf5 gxf5 Qd7+ Rc7 Qa4 Rc5 Qa3 Rc2+ Kg3 Bc5 Qa1 Bf2+ Kf4 Rc4+ Kg5 Bd4 Qa2 Be3+ Kh5 f4 Be2 Rc5+ Kh4 Rc6 Bxa6 Rxa6 Qf7+ Kb6 Qxh7 Ra1 Kg4 Rg1+ Kf3 Rf1+ Ke4 Rc1 Qg8 Kc5 Qd5+ Kb4 h4"
+    }
+  ],
+  "catalan": [
+    {
+      "id": "5gix7EyS",
+      "line": "Open, main",
+      "white": "So, W.",
+      "black": "Kramnik, V.",
+      "whiteElo": 2822,
+      "blackElo": 2811,
+      "year": 2017,
+      "event": "Vugar Gashimov Mem 2017",
+      "result": "1-0",
+      "moves": "c4 e6 g3 d5 Bg2 Nf6 Nf3 Be7 O-O O-O d4 dxc4 Qc2 a6 a4 Bd7 Qxc4 Bc6 Bf4 a5 Nc3 Nbd7 Qd3 Bb4 Rfe1 Re8 Qc2 Bxf3 Bxf3 c6 Red1 Qe7 Na2 Bd6 Bxd6 Qxd6 Nc1 Nd5 e4 Nb4 Qc3 e5 Nb3 Qe7 Bg2 exd4 Rxd4 Nf8 Rad1 Red8 R1d2 Ne6 Rxd8+ Rxd8 Nxa5 Ra8 Nc4 Rxa4 Nd6 Ra1+ Bf1 Na6 Kg2 Nac7 Nf5 Qe8 Bc4 Ra8 Rd6 Qf8 Rd7 Re8 Qe5 b5 Ba2 g6 Ne3 Re7 Rxe7 Qxe7 Ng4 Qg5 Nf6+ Kh8 Nd7+ Qxe5 Nxe5 Nd4 Bxf7 c5 f4 c4 Kf2 Kg7 Ke3 Nb3 g4 Nc5 h4 Na4 b3 cxb3 Bxb3 Nc5 Bd1 h6 Nc6 N7a6 Kd4 Ne6+ Ke5 Nec5 Bc2 b4 Nd4 g5 hxg5 hxg5 f5 Nd7+ Kd6 Nf6 e5 Nxg4 Ne6+ Kh6 f6 Nb8 Ba4"
+    },
+    {
+      "id": "k9CPdGpw",
+      "line": "Bb4+ line",
+      "white": "Carlsen, M.",
+      "black": "Eljanov, P.",
+      "whiteElo": 2851,
+      "blackElo": 2765,
+      "year": 2016,
+      "event": "4th Norway Chess 2016",
+      "result": "1-0",
+      "moves": "d4 d5 c4 e6 Nf3 Nf6 g3 Bb4+ Bd2 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 a4 a5 Rc1 Ne4 Be1 f5 Nbd2 Bd6 e3 Ra7 Qd1 b6 cxd5 cxd5 Nb1 Ba6 Na3 Qa8 Nb5 Bxb5 axb5 Rc8 Bf1 Rxc1 Rxc1 Rc7 Rxc7 Bxc7 Qa4 Qb8 b4 axb4 Bxb4 h6 Qc2 Bd6 Qc6 Ndf6 Bxd6 Qxd6 Qc8+ Kh7 Ne5 Qe7 Qc6 Ng4 Nxg4 fxg4 Bd3 g6 Bxe4 dxe4 Qxb6"
+    },
+    {
+      "id": "xmkRCauo",
+      "line": "Closed",
+      "white": "So, Wesley",
+      "black": "Firouzja, Alireza",
+      "whiteElo": 2765,
+      "blackElo": 2726,
+      "year": 2020,
+      "event": "PRO League Stage",
+      "result": "1-0",
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 g3 Be7 Bg2 O-O O-O c6 Qc2 Nbd7 Nbd2 b6 e4 dxc4 Nxc4 Bb7 Rd1 c5 Nfe5 cxd4 Rxd4 Qc8 Nxd7 Nxd7 Qd1 Nf6 Bg5 Bc5 Nd6 Bxd6 Bxf6 gxf6 Rxd6 Qc5 Rd7 Rab8 Rc1 Qe5 Qg4+ Qg5 Qxg5+ fxg5 Rcc7 Ba6 Rxa7 Bb5 Rdc7 g4 h3 h5 hxg4 hxg4 Bf1 Bxf1 Kxf1 Rbd8 Ke2 Kg7 Rab7 Rd6 Rd7 Rxd7 Rxd7 Rc8 Kd3 Kf6 a4 Rc1 Rb7 Rd1+ Ke3 Re1+ Kd4 Rd1+ Kc4 Ke5 Rxb6 Kxe4 a5 Ra1 b4 Kf3 a6 Kxf2 b5 Kxg3 Rb7 f5 a7 Kf2 b6 g3 Rg7 g2 Rg8 Ra4+ Kb5 Rg4 Rxg4 fxg4 a8=Q g1=Q Qa2+ Kf3 Qb3+ Kf4 b7 Qa7 Qa4+"
+    },
+    {
+      "id": "Rn20ZuoC",
+      "line": "Gambit, ...dxc4 and ...a6",
+      "white": "Wojtaszek, R.",
+      "black": "Duda, J.",
+      "whiteElo": 2741,
+      "blackElo": 2645,
+      "year": 2015,
+      "event": "Bundesliga 2015-16",
+      "result": "1-0",
+      "moves": "d4 Nf6 c4 e6 g3 d5 Nf3 dxc4 Bg2 a6 O-O Nc6 e3 Bd7 Qe2 Bd6 Qxc4 O-O Rd1 Rb8 Nbd2 Qe7 b3 e5 Bb2 Rfe8 dxe5 Nxe5 Nxe5 Bxe5 Bxe5 Qxe5 Nf3 Qa5 b4 Qb6 Nd4 c6 a4 Rbd8 a5 Qa7 Rd3 Qb8 Rad1 h5 Qc1 Rc8 Nb3 Bf5 Rd4 Rc7 Nc5 Rce7 Qc4 Qc8 e4 Bh3 Qd3 Bxg2 Kxg2 h4 f3 Qc7 Rd8 b6 Nxa6 Qb7 axb6 Qxb6 Rd4 Ra7 Nc5 Qb8 Rd2 Ra1 Rd1 Ra8 Qc4 Qe5 Nd3 Qg5 Nf4 Reb8 R1d2 hxg3 hxg3 Nh5 Ne2 Ra3 Qc5 Qxc5 bxc5 Rbb3 Rd8+ Kh7 Nd4 Rc3 Rd7 f6 Rb2 Rc1 g4 Nf4+ Kg3 Ng6 Rbb7 Kh6 Rxg7"
+    }
+  ],
+  "kia": [
+    {
+      "id": "qg6c2vZ7",
+      "line": "Against the French",
+      "white": "Nakamura, Hi",
+      "black": "Giri, A..",
+      "whiteElo": 2736,
+      "blackElo": 2764,
+      "year": 2020,
+      "event": "Airthings Masters Prelim",
+      "result": "1-0",
+      "moves": "e4 c5 Nf3 e6 g3 Nc6 Bg2 Nf6 d3 d5 Nbd2 Be7 O-O O-O Re1 h6 c3 b5 exd5 Nxd5 a4 b4 c4 Nc7 Nb3 Bb7 Be3 Na6 d4 cxd4 Nfxd4 Qc8 Qe2 Nxd4 Bxd4 Bxg2 Kxg2 Rd8 Qf3 Qxc4 Rac1 Qd5 Qxd5 Rxd5 Rc6 Nb8 Rc8+ Rd8 Rec1 Nd7 Rxa8 Rxa8 Rc7 Rd8 Rxa7 Bf6 a5 Bxd4 Nxd4 Ne5 a6 Rxd4 Ra8+ Kh7 a7 Nc6 Rh8+ Kxh8 a8=Q+ Nd8 Qa7 Rd5 Qb6 Kg8 Qxb4 Nc6 Qb7 Nd4 Qb8+ Kh7 Qf8 Kg6 g4 h5 h3 hxg4 hxg4 e5 Qa8 Ne6 b4 Rd4 b5 Rxg4+ Kf1 Rb4 Qc6 Kg5 b6 Nf4 Kg1 Rb1+ Kh2 Ne6 Qe4 Rb5 b7 Nd8 b8=R"
+    },
+    {
+      "id": "mCyU0kBW",
+      "line": "Against the Sicilian ...e6",
+      "white": "Amin, Bassem",
+      "black": "Polgar, Judit",
+      "whiteElo": 2560,
+      "blackElo": 2711,
+      "year": 2008,
+      "event": "Wch Blitz 4th",
+      "result": "1-0",
+      "moves": "e4 c5 Nf3 e6 d3 Nc6 g3 g6 Bg2 Bg7 O-O Nge7 Re1 d6 c3 Bd7 d4 O-O h4 cxd4 cxd4 Qb6 d5 Nd4 Nc3 exd5 Bg5 Nxf3+ Bxf3 Rfe8 Bxe7 Bxc3 bxc3 Rxe7 Qxd5 Be6 Qg5 Rc7 h5 Rxc3 Qf6 Rc2 Bd1 Rd2 h6 Kf8 Bb3 Re8 Rac1 Qd8 Qg7+ Ke7 e5 Qb6 exd6+ Kxd6 Qf6 Qd4 Qf3 Bg4 Qg2 Rxe1+ Rxe1 Be6 Bxe6 fxe6 Qf3 Qd5 Qf4+ e5 Qf8+ Ke6 Qg8+ Kf5 Qxh7 Qd4 Qf7+ Kg5 h7 e4 Qf4+ Kh5 Qh4#"
+    },
+    {
+      "id": "aUOcwYyi",
+      "line": "Against ...Bg4",
+      "white": "Vaganian, Rafael A",
+      "black": "Kaidanov, Gregory S",
+      "whiteElo": 2625,
+      "blackElo": 2645,
+      "year": 1994,
+      "event": "USA-ARM",
+      "result": "1-0",
+      "moves": "Nf3 d5 g3 c6 Bg2 Bg4 O-O Nd7 d3 Ngf6 Nbd2 e5 e4 Be7 h3 Bh5 Qe1 Qc7 Nh4 O-O Nf5 Bc5 Nb3 Bb6 a4 a5 Be3 Rfe8 Kh1 dxe4 dxe4 Bg6 Bxb6 Nxb6 Nh4 Nc4 Qc3 b5 Rfe1 Qb6 Kg1 Red8 Nxg6 hxg6 Bf1 Qa6 Kg2 Nd7 Red1 Ndb6 Nc5 Qc8 b3 b4 Qe1 Na3 Rac1 Rxd1 Qxd1 Qf8 Nd3 Rd8 c3 c5 cxb4 cxb4 Rc6 Rd6 Qc1 f6 Qc5 Rxc6 Qxc6 Qd8 Nc5 Nb1 Ne6 Qb8 Ba6 Qa8 Qc7"
+    },
+    {
+      "id": "jiRUVIoA",
+      "line": "Against ...Bf5",
+      "white": "Appel, Ralf",
+      "black": "Meier, Georg",
+      "whiteElo": 2547,
+      "blackElo": 2659,
+      "year": 2010,
+      "event": "Bundesliga 1011",
+      "result": "1-0",
+      "moves": "Nf3 Nf6 g3 d5 Bg2 Bf5 O-O e6 d3 Be7 Nbd2 O-O Qe1 h6 e4 Bh7 Qe2 a5 Re1 Nc6 e5 Nd7 Nf1 b5 h4 b4 Bf4 a4 a3 bxa3 bxa3 Rb8 Qd2 Rb6 h5 Qa8 Ne3 Qa5 Qc1 Rfb8 Ng4 Rb2 Bxh6 gxh6 Nxh6+ Kg7 Qf4 Rf8 Ng5 Bxg5 Qxg5+ Kh8 Ng4 Rg8 Qf4 Rg7 Nf6 Nxf6 exf6 Rg8 Rxe6 Qc5 Rae1 Rbb8 R6e3 Rbc8 Bh3 d4 R3e2 Rcf8 Bd7 Nd8 Re5 Qxc2 Bf5 Bxf5 Rxf5 Kh7 Qe4 Qd2 Re2 Qc1+ Kh2 Kh6 Re1 Qxa3 Re5 Qd6 Qf4+ Kh7 Qf5+ Kh6 g4 Rxg4 Qxg4 Qxf6 Rf5 Qd6+ f4"
+    }
+  ],
+  "sicilian": [
+    {
+      "id": "mpLNtEJj",
+      "line": "Against the Alapin",
+      "white": "Karjakin, Sergey",
+      "black": "Carlsen, M.",
+      "whiteElo": 2752,
+      "blackElo": 2861,
+      "year": 2019,
+      "event": "Cote d'Ivoire Blitz 2019",
+      "result": "0-1",
+      "moves": "e4 c5 Nf3 Nc6 c3 Nf6 e5 Nd5 d4 cxd4 cxd4 d6 Bc4 Nb6 Bb5 Bd7 exd6 e6 Bg5 f6 Bh4 Bxd6 Nc3 Nb4 O-O O-O Qb3 Re8 Bg3 Bxb5 Nxb5 Bxg3 Qxb4 Nd5 Qb3 Bc7 Nc3 Bb6 Rfe1 Rc8 g3 Nxc3 Rxe6 Rxe6 Qxe6+ Kf8 bxc3 Rxc3 Kg2 Qe8 Qf5 Qg6 Qd5 Qf7 Qf5 g6 Qf4 Kg7 Re1 Rc7 a4 Qd5 Re4 Rf7 h4 Bc7 Qe3 Bd6 Re8 a6 Kg1 b5 axb5 axb5 Rd8 Qc6 h5 Bf8 h6+ Kg8 Nd2 b4 Nb3 Qc7 Ra8 Re7 Qf3 Qb7 Rxf8+ Kxf8 Qxf6+ Kg8 Kh2 Rf7 Qe6 Qd7 Qc4 Qf5 f4 g5 Qxb4 gxf4 Qb8+ Rf8 Qc7 Qh5+ Kg1 Qxh6 gxf4 Qxf4 Qxf4 Rxf4 Kg2 h5 Kg3 Rg4+ Kf3 Kf7 d5 Kf6 Nc5 Rd4 d6 Rd5 d7 Ke7 Ne4 Rxd7 Ng3 Rd5 Kf4 Kf6"
+    },
+    {
+      "id": "wff7C0M1",
+      "line": "Najdorf, English Attack",
+      "white": "Topalov, Veselin",
+      "black": "Leko, Peter",
+      "whiteElo": 2801,
+      "blackElo": 2740,
+      "year": 2006,
+      "event": "Amber-blindfold 15th",
+      "result": "0-1",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 Qd2 Nbd7 O-O-O b5 f4 Rc8 Kb1 Qc7 h3 h5 Bd3 h4 Nd5 Bxd5 exd5 e4 Rhe1 Be7 Be2 Nb6 Bg4 Nc4 Qf2 Nxg4 hxg4 h3 Bd4 h2 c3 Qb7 Qe2 Kf8 g5 a5 Qxe4 a4 Nc1 Bxg5 g3 Bf6 Bxf6 gxf6 Nd3 Qd7 Qg2 Qh3 Qxh3 Rxh3 Rh1 Re8 Nf2 Rxg3 Rxh2 Re2 Ng4 Rxh2 Nxh2 Rg2 Nf3 Rxb2+ Ka1 a3 Nd4 Ne3 Rb1 Rf2 Rxb5 Rxf4 Rb1 Rf2 Rc1 f5 Nb5 Nc4 Nd4 f4 Nf5 Ne3"
+    },
+    {
+      "id": "5ENtHmpr",
+      "line": "Najdorf, Bg5",
+      "white": "Grischuk, A.",
+      "black": "Aronian, L.",
+      "whiteElo": 2732,
+      "blackElo": 2742,
+      "year": 2023,
+      "event": "Levitov Chess Week Rapid",
+      "result": "0-1",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Be7 Qf3 Qc7 O-O-O Nbd7 g4 b5 Bxf6 Nxf6 g5 Nd7 f5 O-O Rg1 b4 Nce2 e5 f6 exd4 fxe7 Re8 Nxd4 Ne5 Qg3 Bb7 Bg2 Rxe7 h4 Qc5 h5 a5 h6 g6 Nb3 Qc8 Qf4 a4 Qf6 Qf8 Nd4 Ra6 Bf1 Rb6 Bd3 b3 a3 bxc2 Bxc2 Rc7 Kb1 Nc4 Ka1 d5 Qf4 Rxb2 Rg3 Re7 Bd3 Rb6 Bxc4 dxc4 e5 Rd7 Rf1 Rb3 Nc2 Bd5 Nb4 Be6 Rxb3 axb3 Kb2 Qd8 Rf2 Rd1 Qf6 Qd4#"
+    },
+    {
+      "id": "5DMb7iJh",
+      "line": "Classical Scheveningen",
+      "white": "Hou Yifan",
+      "black": "Giri, A.",
+      "whiteElo": 2666,
+      "blackElo": 2775,
+      "year": 2017,
+      "event": "Geneva Grand Prix 2017",
+      "result": "0-1",
+      "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e6 O-O Be7 f4 O-O Kh1 Qc7 Qe1 Nc6 Be3 Nxd4 Bxd4 b5 Qg3 Bb7 a3 Rad8 Rae1 Bc6 Bd3 Qd7 Rf3 e5 fxe5 Nh5 Qh3 Qxh3 Rxh3 Nf4 Rf3 Nxd3 cxd3 dxe5 Bxe5 b4 axb4 Bxb4 Rc1 Rc8 h3 f6 Bg3 Rfd8 Bf2 Bb7 Kh2 f5 Ra1 fxe4 dxe4 Rd2 Nd5 Bf8 b4 h6 Bc5 Bxc5 bxc5 Rxc5 Rb3 Bxd5 exd5 a5 d6 Rxd6 Rb8+ Kf7 Ra8 Rdd5 Ra7+ Kg6 Ra3 Rh5 Ra4 Rb5 h4 Rb4 R4xa5 Rhxh4+ Kg3 Kh7 Ra3 h5 Rf7 Rh1 Re3 h4+ Kf2 Rbb1 Ree7 Rhf1+ Ke2 Rbe1+ Kd3 Rxf7 Rxf7 Kh6 Kd2 Re6 Rf4 Kh5 Rf7 Rg6 Rf2 Kg4 Ke1 Re6+ Kf1 Rf6 Rxf6 gxf6 Kf2 Kf4 Kg1 Kg3 Kf1 h3 Kg1 Kg4 gxh3+ Kxh3 Kf2 Kg4 Kg2 Kf4"
+    }
+  ],
+  "french": [
+    {
+      "id": "uuUGfEHZ",
+      "line": "Advance",
+      "white": "Grischuk, A.",
+      "black": "Caruana, F.",
+      "whiteElo": 2792,
+      "blackElo": 2791,
+      "year": 2014,
+      "event": "FIDE World Blitz 2014",
+      "result": "0-1",
+      "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 Bxh6 gxh6 cxd4 Bd7 Ra2 Rg8 g3 Rg4 Rd2 Nxb4 axb4 Bxb4 Be2 Bxd2+ Nbxd2 Rxd4 Nxd4 Qxd4 O-O a5 Qc2 Rc8 Qa2 Qxe5 Nf3 Qe4 Bd1 a4 Re1 Qb4 Be2 Rc3 Qd2 Rb3 Qc1 a3 Ne5 a2 Kg2 Qc3 Qf4 f5 Bh5+ Kd8 Nf7+ Kc8 Nd6+ Kb8 Nb5+ e5 Rxe5"
+    },
+    {
+      "id": "bUfUiECF",
+      "line": "Classical",
+      "white": "Firouzja, Alireza",
+      "black": "Caruana, F.",
+      "whiteElo": 2785,
+      "blackElo": 2764,
+      "year": 2023,
+      "event": "11th Norway Chess 2023",
+      "result": "0-1",
+      "moves": "e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3 cxd4 Nxd4 Qb6 Qd2 Qxb2 Rb1 Qa3 Ncb5 Qxa2 Rd1 Rb8 Nc7+ Kd8 Ncb5 Nc5 Bd3 Nxd3+ Qxd3 Bd7 Nd6 Bxd6 exd6 Qc4 Qd2 f6 Nxc6+ bxc6 Qa5+ Ke8 Qxa7 Rb2 Qa8+ Kf7 Qxh8 Qxc2 Bd2 Qe4+ Kf1 Qd3+ Ke1 c5 h4 Bb5 Kf2 Rxd2+ Rxd2 Qxd2+ Kg3 Qe3+ Kh2 Qxf4+ Kg1 Qd4+ Kh2 Qxh4+ Kg1 Qd4+ Kh2 Qe5+ Kg1 Qxd6 Rxh7 Qf8"
+    },
+    {
+      "id": "TtLDn17I",
+      "line": "Winawer",
+      "white": "Aronian, L.",
+      "black": "Duda, J.",
+      "whiteElo": 2782,
+      "blackElo": 2756,
+      "year": 2021,
+      "event": "Meltwater Tour Final 2021",
+      "result": "0-1",
+      "moves": "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7 Qg4 Qc7 Qxg7 Rg8 Qxh7 cxd4 Ne2 Nbc6 f4 dxc3 Qd3 d4 Nxd4 Nxd4 Qxd4 Bd7 Qd6 Qa5 Qb4 Qd5 a4 Nf5 Ba3 Qd2#"
+    },
+    {
+      "id": "oaMqZMCJ",
+      "line": "Tarrasch",
+      "white": "Harikrishna, P.",
+      "black": "Salem, AR.",
+      "whiteElo": 2716,
+      "blackElo": 2690,
+      "year": 2022,
+      "event": "Chess.com Rapid Wk7 Swiss",
+      "result": "0-1",
+      "moves": "e4 e6 d4 d5 Nd2 c5 exd5 Qxd5 Ngf3 cxd4 Bc4 Qd6 O-O Nf6 Nb3 Nc6 Nbxd4 Nxd4 Nxd4 Be7 c3 O-O Qf3 Qc7 Bd3 Bd7 Re1 Rfd8 Bg5 Be8 Rad1 h6 Bf4 Qb6 Rd2 Rac8 Rde2 Bc5 Be5 Be7 Qg3 Kf8 Bc2 a5 Bb3 Bd7 a4 Rc5 Ba2 Rdc8 h3 Ne8 Rd2 Bxa4 Nxe6+ fxe6 Qf4+ Bf6 Bxf6 Nxf6 Rxe6 R5c6 Rdd6 Rxd6 Rxd6 Qc7 Rxf6+ gxf6 Qxf6+ Ke8 Qh8+ Kd7 Qd4+ Qd6 Qxa4+ Kc7 Qxa5+ Kb8 Qa4 Rf8 Qd4 Qxd4 cxd4 Rf4 Be6 Rxd4 g4 Kc7 Kg2 Kd6 Bg8 Ke5 Kg3 b5 b3 Rd8 Bf7 Kf6 Bh5 Rd3+ Kf4 Rxb3 h4 Rb4+ Ke3 Ke5 Be8 Re4+ Kd3 b4 f3 Rd4+ Kc2 Rf4 g5 hxg5 hxg5 Rxf3 g6 Kf6 Bf7 Rg3 Kb2 Ke5 Kc2 Kd4 Kb2 Kc5 Kc2 Kb6 Kb2 Ka5 Ka2 Kb5 Kb2 Ka4 Be8+ Ka5 Bf7 Kb6 Be8 Kc5 Bf7 Rg5 Kc2 Rg4 Kb2 Rg2+ Kb3 Rg3+ Kb2 b3 Bxb3 Rxg6 Kc3 Rg3+ Kb2 Kb4 Bc2 Rg2 Kb1 Kc3 Be4 Re2"
+    }
+  ],
+  "carokann": [
+    {
+      "id": "6qd4mb4X",
+      "line": "Advance, short",
+      "white": "Vachier Lagrave, Maxime",
+      "black": "Vidit, S.",
+      "whiteElo": 2804,
+      "blackElo": 2689,
+      "year": 2016,
+      "event": "World Rapid 2016",
+      "result": "0-1",
+      "moves": "e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7 O-O Nbc6 Bb5 a6 Bxc6+ bxc6 c4 Qd7 cxd5 Nxd5 Nxf5 exf5 Bd4 Rb8 Nd2 Be7 e6 Qxe6 Re1 Qg6 Bc5 Rb7 Bxe7 Nxe7 Qa4 O-O Qxa6 Rfb8 Nf3 h6 b3 Qf6 Rac1 Rb5 Qa7 R8b7 Qe3 Kh7 h3 Nd5 Qd4 Ra5 Ne5 Nb4 Rc4 Rd5 Qf4 c5 a3 Nc6 Nxc6 Qxc6 b4 Qb5 a4 Qxa4 Qf3 Rbd7 Rxc5 Qxb4 Rcc1 Qb5 Rb1 Qc5 Rbc1 Qb6 Rc8 Rd8 h4 Qb4 Rec1 Qxh4 g3 Qe4 Kg2 Rxc8 Rxc8 Rd3 Qxe4 fxe4 Re8 f5 g4 fxg4 Rxe4 h5 Re6 Rf3 Ra6 Rf6 Ra5 Kg6 Kg3 Rf3+ Kg2 Rf5 Ra7 Kh6 Kg3 Rf3+ Kg2 g6 Ra5 Rf5 Ra4 Kg5 Ra2 Rf3 Ra5+ Kh6 Ra4 Kg5 Ra5+ Rf5 Ra2 h4 Rb2 h3+ Kg1 Kh4 Rb6 Kg5 Rb8 Rf3 Rb5+ Kh4 Rb6 g3 Rb4+ Kh5 fxg3 Rxg3+ Kh2 Rf3 Ra4 g5 Rb4 g4 Rb8 Rf2+ Kg1 Rd2 Rb1 Kh4 Kh1 Rf2 Kg1 Kg3 Kh1 Re2 Rb3+ Kf4 Rb1 g3 Rb4+ Kf3 Rb1 Ke3 Kg1 Rg2+ Kh1 Rd2 Rb3+ Rd3 Rb1 Ke2"
+    },
+    {
+      "id": "a1ibK7Ma",
+      "line": "Classical",
+      "white": "Duda, Jan Krzysztof",
+      "black": "Firouzja, Alireza",
+      "whiteElo": 2757,
+      "blackElo": 2728,
+      "year": 2020,
+      "event": "Norway Chess 8th",
+      "result": "0-1",
+      "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7 Kb1 O-O Ne4 c5 Be3 Nxe4 Qxe4 Nf6 Qxb7 Nd5 Qa6 Rb8 Bd2 cxd4 Nxd4 Bf6 Nb3 Qc7 Rhe1 Rfc8 Rc1 Nb6 Re4 Nc4 Bf4 Qb6 Qxb6 Rxb6 Be3 Rb4 f3 a5 Rxc4 Rcxc4 Bd2 Rb5 Bxa5 Rxh5 Rg1 Rb5 Bd2 h5 c3 g5 Kc2 g4 Nc1 g3 b3 Rc8 a4 Rf5 Ne2 h4 c4 e5 Be3 Bg5 Bxg5 Rxg5 Rh1 Rh5 Kc3 f5 b4 f4 a5 h3 gxh3 e4 fxe4 g2 Rg1 Rxh3+ Kd4 f3 c5 Kf7 Nf4 f2"
+    },
+    {
+      "id": "1ZsLJKV8",
+      "line": "Advance, h4",
+      "white": "Vachier Lagrave, Maxime",
+      "black": "Vitiugov, Nikita",
+      "whiteElo": 2722,
+      "blackElo": 2712,
+      "year": 2013,
+      "event": "Alekhine Memorial",
+      "result": "0-1",
+      "moves": "e4 c6 d4 d5 e5 Bf5 h4 h5 c4 e6 Nc3 Ne7 Nge2 Nd7 Ng3 Bg6 cxd5 Nxd5 Be2 Qa5 Bd2 O-O-O O-O Be7 Nce4 Qc7 Ng5 Bxg5 Bxg5 f6 exf6 gxf6 Bd2 Nf4 Re1 Nb6 Qb3 e5 Bxf4 exf4 Ne4 Rxd4 Bf3 Bxe4 Bxe4 Kb8 Bf3 Nc4 Qc3 Rhd8 Rad1 Rxd1 Rxd1 Ne5 Rxd8+ Qxd8 Bxh5 Qh8 Qd2 Kc8 Bd1 Qxh4 Qd6 Qg5 Qe6+ Kc7 Qe7+ Nd7 Qh7 Kd6 b4 Qe5 Qd3+ Qd5 Qe2 Ne5 a4 a6 Qe1 Qd3 Be2 Qc2 Bf1 f3 Qa1 Qd2 b5 c5 Qa3 fxg2 Bxg2 Nd3 Bxb7 Qxf2+ Kh1 Qg3"
+    },
+    {
+      "id": "rICdBHpV",
+      "line": "Exchange, Panov",
+      "white": "Gelfand, B.",
+      "black": "Dominguez Perez, L.",
+      "whiteElo": 2676,
+      "blackElo": 2750,
+      "year": 2019,
+      "event": "IMSA World Masters Rapid",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 c5 e3 cxd4 exd4 Bb4 cxd5 Nxd5 Qc2 Nc6 a3 Ba5 Bd3 h6 O-O O-O Rd1 Bd7 Ne4 Bb6 Bc4 Rc8 Nd6 Rc7 Nb5 Ncb4 Qb3 Bxb5 Bxb5 Nc2 Rb1 Qf6 Qd3 Rfc8 Be3 Nf4 Qe4 Nd5 Bd3 Ncxe3 fxe3 g6 Kh1 Kg7 g4 Qe7 Rg1 Qd6 g5 h5 Rbf1 Ne7 Ne5 Nf5 Qf3 Qe7 Be4 a5 Qf4 Ba7 Nd3 Bb8 Qf3 Rc2 Rf2 Rxf2 Qxf2 b6 d5 Nd6 Bf3 e5 e4 b5 Qd2 Ba7 Rc1 Rc4 Rxc4 Nxc4 Qg2 a4 h4 Bd4 Qh2 Qc7 Qe2 Nd6 Qd2 Qc8 Kh2 Qc4 Kg2 Qb3 Qd1 Qa2 Qc1 Nc4 Kh1 Qb3 Qd1 Qxd1+ Bxd1 Bxb2 d6 Kf8"
+    }
+  ],
+  "kid": [
+    {
+      "id": "Ibovajr9",
+      "line": "Fianchetto",
+      "white": "Firouzja, Alireza",
+      "black": "Carlsen, M.",
+      "whiteElo": 2767,
+      "blackElo": 2832,
+      "year": 2024,
+      "event": "SpeedChess Final 2024",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 d6 Nf3 Nbd7 g3 g6 Bg2 Bg7 Nc3 O-O O-O e5 e4 b6 d5 a5 Ne1 Nc5 Nd3 Nxd3 Qxd3 Nd7 Be3 f5 a3 f4 Bd2 Nc5 Qc2 f3 Bh1 a4 Be3 Bd7 Qd1 Qf6 Bxc5 bxc5 Re1 g5 Nb5 Bxb5 cxb5 g4 h4 Rfb8 Qd3 Qf7 b3 Qd7 bxa4 Rxa4 Reb1 Bh6 Qc2 Rba8 b6 cxb6 Rxb6 Rxa3 Rxa3 Rxa3 Qb2 Ra7 Kh2 Kg7 Rc6 Rb7 Qa2 Ra7 Qb2 Qb7 Qc3 Ra2 Rxd6 Rxf2+ Kg1 Qb2 Qxb2 Rxb2 Rc6 Be3+"
+    },
+    {
+      "id": "o0njTZQg",
+      "line": "Mar del Plata",
+      "white": "Anand, Viswanathan",
+      "black": "Nakamura, Hikaru",
+      "whiteElo": 2811,
+      "blackElo": 2758,
+      "year": 2011,
+      "event": "London Classic 3rd",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 b4 Ne8 c5 f5 Nd2 Nf6 a4 g5 Nc4 h6 f3 f4 Ba3 Ng6 b5 dxc5 Bxc5 Rf7 a5 h5 b6 g4 Nb5 cxb6 axb6 g3 Kh1 Bf8 d6 a6 Nc7 Rb8 Na5 Kh8 Bc4 Rg7 Ne6 Bxe6 Bxe6 gxh2 Nc4 Qe8 Bd5 h4 Rf2 h3 gxh3 Rc8 Ra5 Nh4 Kxh2 Nd7 Bb4 Rg3 Qf1 Qh5 Ra3 a5 Be1 Rxc4 Bxc4 Bxd6 Rxa5 Bc5 Be2 Bxb6 Rb5 Bd4 Bd1 Bxf2 Bxf2 Nxf3+ Bxf3 Qxf3 Rb1 Rg6 Rxb7 Nf6 Rb8+ Kh7 Rb7+ Kh6"
+    },
+    {
+      "id": "aMh1EAo4",
+      "line": "Sämisch",
+      "white": "Dreev, A.",
+      "black": "Mamedov, Rau",
+      "whiteElo": 2644,
+      "blackElo": 2657,
+      "year": 2015,
+      "event": "World Blitz 2015",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 d6 Nc3 g6 e4 Bg7 f3 O-O Nge2 c5 Be3 Nc6 d5 Ne5 Ng3 h5 Be2 h4 Nf1 e6 Nd2 exd5 cxd5 h3 g3 b5 Nxb5 Rb8 Qc2 Nxd5 exd5 Bf5 Ne4 Nxf3+ Bxf3 Rxb5 O-O Rxb2 Qd3 Re8 Rae1 Rb4 Bg5 Qxg5 Nf6+ Bxf6 Rxe8+ Kg7 Qd1 Be5 Kh1 Rb2 Rxe5 dxe5 Qe1 Qd2 Qxe5+ Kh7 g4 Bxg4 Qg3 Bxf3+"
+    },
+    {
+      "id": "u44fUttR",
+      "line": "Four Pawns",
+      "white": "Parker, Jonathan",
+      "black": "Radjabov, Teimour",
+      "whiteElo": 2538,
+      "blackElo": 2751,
+      "year": 2008,
+      "event": "EU-Cup 24th",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4 c5 d5 O-O Nf3 e6 Be2 exd5 cxd5 Bg4 O-O Bxf3 Bxf3 Nbd7 g4 Ne8 g5 Nc7 Bg4 Bd4+ Kh1 Qe7 Ne2 Bg7 Ng3 f6 h4 b5 Kg2 Rab8 e5 f5 Bf3 Nb6 Re1 b4 Be3 Qd7 e6 Qb5 h5 Bxb2 hxg6 hxg6 Rh1 Bg7 Qg1 Nbxd5 Bxd5 Nxd5 Qh2 Nxe3+ Kf3 Qb7+ Kxe3 Bxa1"
+    }
+  ],
+  "nimzo": [
+    {
+      "id": "lfr3M0an",
+      "line": "Classical",
+      "white": "Kasparov, G.",
+      "black": "Aronian, L.",
+      "whiteElo": 2812,
+      "blackElo": 2799,
+      "year": 2017,
+      "event": "Saint Louis Blitz 2017",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6 h4 Bb7 Bg5 Qd5 Rc1 Nbd7 Qxd5 Bxd5 Ne5 c5 Bxf6 Nxf6 dxc5 bxc5 f3 Rab8 e4 Ba2 Rc2 Bb1 Rd2 Rfd8 Rxd8+ Rxd8 Bb5 Nh5 g4 Nf4 Kf2 f6 Nc6 Rd2+ Ke3 Rxb2 Kxf4 Rxb5 Rd1 h6 h5 Rb3 e5 Bd3 a4 c4 Nxa7 Ra3 Nb5 Rxa4 Ke3 fxe5 Nd6 Ra3 Kf2 Kf8 Nb5 Rb3"
+    },
+    {
+      "id": "lo1wGh6G",
+      "line": "Sämisch",
+      "white": "Carlsen, Magnus",
+      "black": "Nakamura, Hikaru",
+      "whiteElo": 2863,
+      "blackElo": 2736,
+      "year": 2020,
+      "event": "Carlsen Tour Final",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O Ba6 f4 f5 exf5 exf5 dxc5 bxc5 Be3 d6 Ng3 g6 Re1 Nf6 Bf2 Qd7 Nf1 Na5 Bh4 Rae8 Rxe8 Qxe8 Bxf6 Rxf6 Qf3 Re6 Rb1 Bxc4 Bxc4 Nxc4 a4 Kg7 Qb7+ Qf7 Qa6 Re7 Rb8 Kh6 h3 Qe6 Ra8 Nd2 Rd8 Nxf1 Qxf1 Qe3+ Kh2 Re4 Rxd6 Qxf4+ Qxf4+ Rxf4 a5 Rc4 Ra6 Rxc3 Rxa7 Ra3 Kg1 c4 Kf2 Ra2+ Ke3 Rxg2 Kd4 Rh2 a6 Rxh3 Kxc4 Rh1 Rd7 Ra1 Kb5 Kg5 Rd4 f4 Ra4 Rxa4 Kxa4 f3 a7 f2 a8=Q f1=Q Qd5+ Qf5 Qd2+ Qf4+"
+    },
+    {
+      "id": "IK8Jc1yr",
+      "line": "Against 3. Nf3",
+      "white": "Aronian, Levon",
+      "black": "Leko, Peter",
+      "whiteElo": 2815,
+      "blackElo": 2732,
+      "year": 2012,
+      "event": "Beijing Sportaccord blitz",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 O-O d5 Qc2 Nbd7 a4 O-O a5 c5 Na3 Rc8 Rfc1 Ne4 Be1 Bf6 Qd1 Qe7 axb6 axb6 cxd5 exd5 Nc2 Nb8 Ne3 Rfd8 Ra2 Bb7 Bh3 Rc7 Nf5 Qe8 dxc5 Rxc5 Rxc5 bxc5 Ra7 Qb5 Ra5 Qb6 Ra4 Nc6 Qc2 Nb4 Qc1 Bc6 Ra3 d4 Qf4 Nc3 Bf1 Nc2 Bxc3 dxc3 Ra2 Nb4 Ra1 c2 Rc1 Rd1 Ne1 c4 Nxc2 Rxc1 Qxc1 Nxc2 Qxc2 cxb3 Qb1 b2 e4 g6 Ne3 Bxe4 Qxe4 b1=Q Qe8+ Kg7"
+    },
+    {
+      "id": "sPN6BQFE",
+      "line": "Rubinstein",
+      "white": "Agdestein, S.",
+      "black": "Karjakin, Sergey",
+      "whiteElo": 2628,
+      "blackElo": 2771,
+      "year": 2014,
+      "event": "2nd Norway Blitz 2014",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 Qc7 Bb2 dxc4 Bxc4 e5 h3 Bf5 Ba2 Rad8 Rc1 Bg6 Qe2 Bh5 g4 Nxg4 hxg4 Bxg4 e4 Rd6 Qe3 exd4 Nxd4 cxd4 cxd4 Rg6 f4 Bh3+ Kh2 Bxf1 Rxf1 Qb6 Rf2 Rg4 Qf3 Ne5 Qh3 Nd3 Qxg4 Nxf2 Qe2 Nxe4 Bb1 Nf6"
+    }
+  ],
+  "qgd": [
+    {
+      "id": "6YlcvH78",
+      "line": "Lasker",
+      "white": "Topalov, Veselin",
+      "black": "Anand, Viswanathan",
+      "whiteElo": 2803,
+      "blackElo": 2800,
+      "year": 2010,
+      "event": "Nanjing Pearl Spring 3rd",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 Ne4 Bxe7 Qxe7 cxd5 Nxc3 bxc3 exd5 Qb3 Rd8 c4 Be6 c5 b6 Rc1 bxc5 Qa3 Nd7 Bb5 Bg4 Bxd7 Rxd7 Qxc5 Qe4 Rg1 Re8 Qb5 Rdd8 Qe2 Rb8 h3 Bxf3 gxf3 Qf5 f4 Rb1 Rxb1 Qxb1+ Qd1 Rb8 Ke2 Qf5 Rh1 Rb2+ Kf3 h5 a4 Qe4+ Kg3 h4+ Kxh4 Rxf2 Qg4 Rg2"
+    },
+    {
+      "id": "kCOB52U0",
+      "line": "Bf4 system",
+      "white": "Anand, V.",
+      "black": "Nakamura, Hi",
+      "whiteElo": 2797,
+      "blackElo": 2776,
+      "year": 2015,
+      "event": "4th Zurich CC TB",
+      "result": "0-1",
+      "moves": "d4 d5 c4 e6 Nc3 Be7 Nf3 Nf6 Bf4 O-O e3 Nbd7 c5 Nh5 Be5 c6 g4 Nhf6 Rg1 Nxe5 Nxe5 Nd7 Nxd7 Bxd7 f4 b6 b4 a5 a3 axb4 axb4 Qb8 g5 bxc5 bxc5 Qb4 Rc1 Ra3 Qd2 Bd8 Nd1 Qxd2+ Kxd2 Ba5+ Ke2 Rb8 Kf3 e5 fxe5 Bf5 Rg2 Be4+ Kf4 Bxg2 Bxg2 Ra2 Bf3 Bd2"
+    },
+    {
+      "id": "n2RNpC3A",
+      "line": "Tartakower",
+      "white": "Bok, B.",
+      "black": "Grischuk, A.",
+      "whiteElo": 2640,
+      "blackElo": 2759,
+      "year": 2019,
+      "event": "FIDE World Cup 2019",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 e6 Nf3 d5 Nc3 Be7 Bg5 h6 Bh4 O-O e3 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Be2 Be6 Rc1 c5 dxc5 bxc5 O-O Nd7 Qa4 Rfb8 Bb5 a5 Bxd7 Bxd7 Qa3 Rb4 Qc3 Rc8 b3 a4 Rfd1 Be6 Nd2 axb3 Nxb3 Ra4 Qb2 Qa7 Rd2 c4 Nd4 Rb8 Qa1 Qa5 Rcc2 Rab4 Rd1 Bd7 Rdc1 Ra4 Rd1 Ra3 Rdd2 c3 Rd3 Rb2 Rdxc3 Rbxa2 Rxa2 Rxa2 Qe1 Ra1"
+    },
+    {
+      "id": "UiRT85Ai",
+      "line": "Exchange",
+      "white": "Salgado Lopez, Ivan",
+      "black": "Granda Zuniga, Julio E",
+      "whiteElo": 2624,
+      "blackElo": 2665,
+      "year": 2013,
+      "event": "Camarinas Entrefaros",
+      "result": "0-1",
+      "moves": "d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 Nbd7 Bd3 O-O Nf3 Re8 h3 a6 O-O b6 a3 c5 dxc5 bxc5 e4 d4 Na4 Bb7 Re1 Bd6 b3 h6 Bxf6 Qxf6 Nb2 Re6 Nc4 Bc7 Ra2 Rae8 Rae2 Nf8 e5 Qd8 Be4 Bxe4 Rxe4 Qd5 Nh4 Bxe5 Nxe5 Rxe5 Rxe5 Rxe5 Rxe5 Qxe5 Nf3 Qe4 b4 cxb4 axb4 d3 Qa4 Qc4"
+    }
+  ],
+  "slav": [
+    {
+      "id": "wDDEy97W",
+      "line": "Main line",
+      "white": "So, Wesley",
+      "black": "Caruana, Fabiano",
+      "whiteElo": 2770,
+      "blackElo": 2835,
+      "year": 2020,
+      "event": "Clutch-ch June",
+      "result": "0-1",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O Qe2 Bg6 Ne5 Nbd7 Nxg6 hxg6 Rd1 Qc7 Bd2 a5 Rac1 Rad8 Ba2 Nb6 Be1 e5 dxe5 Qxe5 g3 Nbd7 Qc2 Qh5 Bc4 Ne5 Be2 Qh3 f3 g5 Ne4 Qf5 Bxb4 axb4 Nxf6+ Qxf6 Kg2 Ng6 Qb3 Qe7 a5 Rfe8 Rxd8 Rxd8 Rd1 Rxd1 Bxd1 Qc5 Qd3 Qxa5 Bb3 Nf8 Qc4 Ne6 Qe4 Qa1 Bxe6 Qxb2+ Kh3 fxe6 Qxe6+ Kf8 Qc8+ Ke7 Qxb7+ Kd6 e4 Qc3 Qb8+ Kc5 e5 Qxf3 Qd6+ Kc4 e6 Qf5+ Kg2 Qe4+ Kh3 b3 e7 b2 Qd1 Kc3 e8=Q Qxe8 Qf3+ Kb4 Qg4+ Ka3 Qf3+ Ka2"
+    },
+    {
+      "id": "8y03Kwcv",
+      "line": "Quiet e3",
+      "white": "Grischuk, A.",
+      "black": "Artemiev, V.",
+      "whiteElo": 2759,
+      "blackElo": 2746,
+      "year": 2019,
+      "event": "chess.com Speed 2019",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 c6 Nf3 d5 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6 g3 Nbd7 cxd5 exd5 Bg2 Be7 O-O O-O f3 c5 Kh1 Re8 g4 cxd4 exd4 Bd6 g5 Nh5 f4 Nb6 a4 a5 Qg4 Bb4 f5 Bxc3 bxc3 Rc8 Qf3 Kh7 Bh3 Re4 Ra2 Rh4 Rg2 Qc7 Bd2 Nc4 Be1 Rf4 Qd3 Rxf1+ Qxf1 Ne3 fxg6+ fxg6 Qf3 Nxg2 Bxg2 Re8 Bd2 Qd7 Kg1 Qxa4 Bf1 Qa1 Qxd5 Qd1 Qg2 Rf8 Be3 Qe1 Bf2 Qxc3 Qe4 Qd2 Qh4 Rf4"
+    },
+    {
+      "id": "GqmYCwYf",
+      "line": "Exchange",
+      "white": "Wang Hao",
+      "black": "Erigaisi, Arjun",
+      "whiteElo": 2735,
+      "blackElo": 2689,
+      "year": 2022,
+      "event": "28th Abu Dhabi Masters",
+      "result": "0-1",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 cxd5 cxd5 Nc3 Nc6 Bf4 Bf5 e3 e6 Rc1 Rc8 Be2 h6 O-O Bd6 Bxd6 Qxd6 Qb3 Qe7 Ne5 O-O f3 Rb8 Na4 Nxe5 dxe5 Nd7 Rc7 Qd8 Rxb7 Qa5 Rxb8 Rxb8 Qd1 Nxe5 a3 Qc7 b4 a5 Nc5 axb4 axb4 Qa7 Qd2 Qa3 Na6 Rc8 Nc5 Rb8 Na6 Ra8 b5 Rc8 e4 dxe4 fxe4 Bxe4 Qd4 f5 Nc7 Qe7 b6 Nd7 Bc4 Nf8 Rd1 Kh7 Qd6 Qg5 Qg3 Qf6 Qd6 Ng6 Bf1 Qg5 Qg3 Qf6 Qd6 Qc3 Qd4 Qb3 Rd2 e5 Qf2 Nf4 Rb2 Qd1 Qd2 Qg4 Rb3 Qg5 Qb2 Rd8 Rg3 Qe7 Qa3 Qf6 Qc5 Bb7 h3 e4 Ra3 Rd1 Ne8 Qg6"
+    },
+    {
+      "id": "VuA2mfcM",
+      "line": "Krause, Ne5",
+      "white": "Yu Yangyi",
+      "black": "Andriasian, Z.",
+      "whiteElo": 2760,
+      "blackElo": 2585,
+      "year": 2018,
+      "event": "PRO League Group Stage",
+      "result": "0-1",
+      "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 Ne5 Nbd7 Nxc4 Qc7 g3 e5 dxe5 Nxe5 Bf4 Nfd7 Bg2 g5 Nxe5 gxf4 Nxd7 O-O-O Qd4 Qxd7 Qxf4 Bd6 Qc1 a5 O-O Kb8 Qg5 Bc7 Qf6 Bc2 Rfc1 Bb3 Ne4 Qd4 Qxd4 Rxd4 Nc5 Rb4 Nxb3 Rxb3 Rc2 Be5 Rd1 Rb4 Rc5 Bc7 Rf5 Rf8 Bf3 Rxa4 b3 Rb4 Rd3 f6 e3 Rd8 Rc3 Ka7 Rh5 Be5 Rc1 Rxb3 Rxh7 Kb6 Rc4 Rd2 Rg4 Rb1+ Kg2 Rbb2 Rgg7 Rxf2+ Kg1 Rxf3 Rxb7+ Kc5 Ra7 Ra2"
+    }
+  ],
+  "grunfeld": [
+    {
+      "id": "TiCjmN38",
+      "line": "Russian System",
+      "white": "Aronian, L..",
+      "black": "Giri, A..",
+      "whiteElo": 2781,
+      "blackElo": 2776,
+      "year": 2021,
+      "event": "Magnus Carlsen Inv Prelim",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 Qb3 dxc4 Qxc4 O-O e4 Nc6 h3 e5 dxe5 Nd7 e6 fxe6 Be3 Nde5 Nxe5 Nxe5 Qa4 Bd7 Qc2 Qe7 Rd1 c5 f4 Qh4+ Qf2 Qxf2+ Kxf2 g5 g3 gxf4 gxf4 Bc6 Kg3 Bh6 Rd6 Ng6 Rxe6 Bxf4+ Bxf4 Nxf4 Re5 b6 Bc4+ Kh8 h4 Ng6 Rg5 Rae8 Rd1 Ne5 Be2 Re6 h5 Nf7 Rg4 Nd6 Bd3 b5 Bc2 Rfe8 e5 Nf7 Bf5 Rxe5 Bd7 Re3+ Kh2 Bxd7 Rxd7 Ne5"
+    },
+    {
+      "id": "m17jGKn9",
+      "line": "Exchange, Bc4",
+      "white": "Topalov, Veselin",
+      "black": "Svidler, Peter",
+      "whiteElo": 2804,
+      "blackElo": 2743,
+      "year": 2006,
+      "event": "Sofia MTel Masters 2nd",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bg7 Bc4 c5 Ne2 Nc6 Be3 O-O O-O Qc7 Rc1 Rd8 Bf4 Qd7 d5 Na5 Bd3 b5 Rb1 a6 c4 e6 Bg5 Re8 Qd2 Nxc4 Bxc4 bxc4 d6 Bb7 Qe3 f6 Bh4 g5 Bg3 f5 Qxg5 Bxe4 Rb6 Qd8 Qxd8 Raxd8 Rd1 Rd7 f3 Bc2 Re1 Bd3 Rxa6 c3 Ra3 Bxe2 Rxe2 Rb8 Rb3 Rxb3 axb3 Kf7 Kf1 Rb7 Ra2 Bf6 Ke2 c4 b4 Rxb4 Ra7+ Kg6 Rc7 c2 Kd2 f4 Be1 Rb1 Rxc4 Rd1+ Kxc2 Rxe1 Rxf4 Re2+ Kd3 Re5 Rg4+ Kf7 Ra4 Rd5+ Ke3 Rxd6 Ra7+ Kg6 Kf4 Rd4+ Kg3 Bh4+ Kh3 Bf2 g3 Rh4+ Kxh4 Bxa7 Kh3 Kf5 Kg2 Be3 Kh3 Ke5 Kg4 Bg1 h4 Bf2 h5 h6"
+    },
+    {
+      "id": "uHuLfy5q",
+      "line": "Fianchetto",
+      "white": "Martirosyan, Haik M.",
+      "black": "Firouzja, Alireza",
+      "whiteElo": 2621,
+      "blackElo": 2804,
+      "year": 2021,
+      "event": "World Rapid 2021",
+      "result": "0-1",
+      "moves": "d4 Nf6 c4 g6 Nf3 Bg7 g3 O-O Bg2 d5 cxd5 Nxd5 O-O Nb6 Nc3 Nc6 d5 Na5 Qc2 Nxd5 Rd1 c6 e4 Nb4 Qa4 b5 Qxb4 Bxc3 Qxc3 Qxd1+ Ne1 b4 Qxb4 Nb7 Bf3 c5 Qc3 Qd4 Qc2 Be6 Be3 Qc4 Qxc4 Bxc4 e5 Rab8 b3 Ba6 Bg5 Rfe8 Bc6 Rec8 Bd7 Rc7 e6 fxe6 Bxe6+ Kg7 Bf4 Nd6 Be5+ Kf8 Nf3 h6 Nh4 Bd3 Rd1 c4 Kg2 g5 Nf3 Be4 Rxd6 exd6 Bxd6+ Re7 Bxc4 Rd8 Bxe7+ Kxe7 g4 h5 h3 h4 Be2 Rf8 b4 Rf4 b5 Kd6 a4 Kc5 a5 Bxf3+"
+    },
+    {
+      "id": "ld3qMxPo",
+      "line": "Exchange, Nf3",
+      "white": "Carlsen, M.",
+      "black": "Vachier Lagrave, M.",
+      "whiteElo": 2875,
+      "blackElo": 2779,
+      "year": 2019,
+      "event": "Croatia GCT 2019",
+      "result": "1-0",
+      "moves": "d4 Nf6 c4 g6 Nc3 d5 Nf3 Bg7 cxd5 Nxd5 e4 Nxc3 bxc3 c5 Be3 Qa5 Qd2 Nc6 Rb1 cxd4 cxd4 O-O Qxa5 Nxa5 Bd3 Bg4 O-O Bxf3 gxf3 e6 Rfd1 Rfd8 Bf1 b6 Ba6 Rd6 Rbc1 Rad8 Bg5 f6 Be3 h6 Bb5 f5 d5 g5 Bd2 fxe4 fxe4 a6 Ba4 exd5 Bb4 Re6 Rxd5 Rxd5 exd5 Re4 Rc8+ Kf7 a3 Be5 Be8+ Kg7 d6 Rd4 d7 Nb7 Be7 Re4 Rc6 Bd4 Rc7"
+    }
+  ]
+}
