@@ -9,11 +9,21 @@ try {
   shot = (name) => writeFileSync(name, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 }))
   const pid = await until('the app process', () => adb('shell', 'pidof', ID))
   adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid}`)
-  const page = await until('the web page', async () => (await (await fetch('http://127.0.0.1:9333/json')).json()).find((p) => p.type === 'page' && p.url.startsWith('https://localhost')))
-  const ws = new WebSocket(page.webSocketDebuggerUrl), waiting = new Map(); let id = 0
-  await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = () => bad(new Error('No connection to the page')) })
-  ws.onmessage = (m) => { const d = JSON.parse(m.data); waiting.get(d.id)?.(d); waiting.delete(d.id) }
-  const run = async (expression) => { const r = await new Promise((ok) => { waiting.set(++id, ok); ws.send(JSON.stringify({ id, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } })) }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? 'page error'); return r.result?.result?.value }
+  // A new connection for every question, so a reload of the page or a lost connection cannot block the test.
+  const run = async (expression) => {
+    const page = (await (await fetch('http://127.0.0.1:9333/json')).json()).find((p) => p.type === 'page' && p.url.startsWith('https://localhost'))
+    if (!page) throw new Error('No page yet')
+    const ws = new WebSocket(page.webSocketDebuggerUrl)
+    try {
+      const r = await new Promise((ok, bad) => {
+        setTimeout(() => bad(new Error('No answer from the page')), 15000); ws.onerror = () => bad(new Error('No connection to the page')); ws.onclose = () => bad(new Error('The page closed the connection'))
+        ws.onopen = () => ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true } }))
+        ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id === 1) ok(d) }
+      })
+      if (r.error || r.result?.exceptionDetails) throw new Error(r.error?.message ?? r.result.exceptionDetails.exception?.description ?? 'page error')
+      return r.result?.result?.value
+    } finally { ws.close() }
+  }
   await until('the first page', () => run(`!!document.querySelector('h1')`))
   await sleep(1500); shot('android-start.png')
   await run(`location.href = '/analysis'`)
@@ -24,4 +34,8 @@ try {
   if (!uri) throw new Error('The backup file could not be written')
   if (!await run(`!!Capacitor.Plugins.Share || Capacitor.isPluginAvailable('Share')`)) throw new Error('The share menu is missing')
   console.log('SMOKE OK', await run(`navigator.userAgent + ' | ' + document.querySelector('.lines li').textContent.slice(0, 40)`)); process.exit(0)
-} catch (e) { console.error('SMOKE FAILED', e.message); try { shot('android-failed.png'); console.error(adb('logcat', '-d', '-t', '150')) } catch { /* no phone */ } process.exit(1) }
+} catch (e) {
+  let log = ''
+  try { shot('android-failed.png'); log = adb('logcat', '-d', '-t', '3000').split('\n').filter((l) => /AndroidRuntime|FATAL|chromium|Capacitor|lowmemory|WebView|has died|ANR in/i.test(l)).slice(-25).join('%0A') } catch { /* no phone */ }
+  console.log(`::error::SMOKE FAILED ${e.message}%0A${log}`); process.exit(1)
+}
