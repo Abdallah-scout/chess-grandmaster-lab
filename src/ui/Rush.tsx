@@ -22,6 +22,7 @@ export function Rush({ all, onMistakes }: { all: Puzzle[]; onMistakes: () => voi
   const [phase, setPhase] = useState<Phase>('start'), [variant, setVariant] = useState<Variant>('3')
   const [count, setCount] = useState(3), [run, setRun] = useState<Run | null>(null), [puzzle, setPuzzle] = useState<Puzzle | null>(null)
   const [now, setNow] = useState(0), [best, setBest] = useState<{ prev: number; isNew: boolean } | null>(null), [bests, setBests] = useState(0)
+  const [shown, setShown] = useState(0) // a new board only for a new puzzle: after a miss the same board shows the right move
   useHold(phase === 'count' || phase === 'run') // no achievement card or level-up over the board
   const runRef = useRef<Run | null>(null), puzzleRef = useRef<Puzzle | null>(null), ended = useRef(false), seen = useRef(new Set<string>()), starting = useRef(false), beat = useRef(-1)
   const byId = useMemo(() => new Map(all.map((p) => [p.id, p])), [all])
@@ -31,14 +32,13 @@ export function Rush({ all, onMistakes }: { all: Puzzle[]; onMistakes: () => voi
   const loadNext = (r: Run) => {
     if (ended.current || runRef.current !== r) return
     const p = nextPuzzle(all, r, seen.current)
-    puzzleRef.current = p; setPuzzle(p)
+    puzzleRef.current = p; setPuzzle(p); setShown((n) => n + 1)
   }
   /** The history is read before the clock starts, so no puzzle waits for the database. */
   const go = async () => {
     if (starting.current) return
     starting.current = true
-    seen.current = new Set((await db.attempts.orderBy('ts').reverse().filter((a) => a.kind === 'puzzle').limit(1500).toArray()).map((a) => a.ref))
-    starting.current = false
+    try { seen.current = new Set((await db.attempts.orderBy('ts').reverse().filter((a) => a.kind === 'puzzle').limit(1500).toArray()).map((a) => a.ref)) } catch (e) { console.error(e) } finally { starting.current = false }
     ended.current = false; beat.current = -1; resetCombo()
     const t = Date.now(), r = newRun(variant, t)
     runRef.current = r; setRun(r); setNow(t); setPhase('run'); loadNext(r)
@@ -91,7 +91,7 @@ export function Rush({ all, onMistakes }: { all: Puzzle[]; onMistakes: () => voi
     runRef.current = r1; setRun(r1); setNow(t)
     if (r1.over && r1.solved === r0.solved && r1.missed === r0.missed) return endRun(r1) // the time was up before this answer
     log(r1, p, res)
-    if (r1.over) return setTimeout(() => endRun(r1), res.ok ? 0 : 700)
+    if (r1.over) return setTimeout(() => { if (runRef.current === r1) endRun(r1) }, res.ok ? 0 : 700)
     // after a solve the next puzzle comes at once; after a miss the right move is shown for a moment first
     if (res.ok) loadNext(r1); else setTimeout(() => loadNext(r1), 700)
   }
@@ -150,7 +150,7 @@ export function Rush({ all, onMistakes }: { all: Puzzle[]; onMistakes: () => voi
         <span className="strikes num">{[0, 1, 2].map((i) => <span key={i} className={i < run.missed ? "strike on" : "strike"} aria-hidden="true">{i < run.missed ? "✕" : "○"}</span>)}<span className="note">{" "}{tr`${run.missed} of 3 misses`}</span></span>
       </div>
       <div className="combo"><span className="note num">{tr`Combo ${run.combo}`}</span><div className="combo-track" aria-hidden="true"><span style={{ transform: `scaleX(${Math.min(run.combo, 10) / 10})` }} /></div></div>
-      {puzzle ? <PuzzleBoard key={`${puzzle.id}-${run.solved}-${run.missed}`} puzzle={puzzle} onResult={onResult} strict /> : <p className="panel">{tr`Choosing a puzzle.`}</p>}
+      {puzzle ? <PuzzleBoard key={shown} puzzle={puzzle} onResult={onResult} strict /> : <p className="panel">{tr`Choosing a puzzle.`}</p>}
     </div>
   )
 }

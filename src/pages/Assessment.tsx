@@ -18,7 +18,7 @@ const Welcome = lazy(() => import('../ui/Welcome').catch(() => ({ default: (_: {
 export default function Assessment() {
   const { profile } = useApp(), [stage, setStage] = useState<'form' | 'ask' | 'test'>(profile.onboarded ? 'ask' : 'form')
   // the first-visit welcome, once: a new visitor sees it before the questions; returning visitors never do
-  const [welcomed, setWelcomed] = useState(() => profile.onboarded || localStorage.getItem('gml-welcome') !== null)
+  const [welcomed, setWelcomed] = useState(() => { try { return profile.onboarded || localStorage.getItem('gml-welcome') !== null } catch { return false } })
   const finishWelcome = () => { try { localStorage.setItem('gml-welcome', '1') } catch { /* storage blocked: shown again next visit */ } setWelcomed(true) }
   const page = stage === 'form' ? <Form next={() => setStage('ask')} /> : stage === 'test' ? <Test done={() => setStage('ask')} /> : <Intro edit={() => setStage('form')} start={() => setStage('test')} />
   return <>{page}{!welcomed && <Suspense fallback={<div className="welcome" />}><Welcome onDone={finishWelcome} /></Suspense>}</>

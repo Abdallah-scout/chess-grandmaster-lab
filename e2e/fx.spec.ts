@@ -109,3 +109,11 @@ test('a review shows the badge of the move on the board, with its name', async (
   await expect(page.locator('.badge-blunder')).toHaveAttribute('title', 'Blunder')
   await expect(page.getByText('Nf6: Blunder')).toBeVisible()
 })
+
+test('blindfold: a hidden board shows no piece, no particle and no badge, also at Full', async ({ page }) => {
+  await page.goto('/settings'); await page.getByRole('radio', { name: 'Full', exact: true }).click()
+  await page.goto('/visualization'); await expect(page.locator('.piece').first()).toBeVisible()
+  await page.getByRole('checkbox', { name: /Hide the pieces/ }).check()
+  await expect(page.locator('.piece')).toHaveCount(0)
+  await expect(page.locator('.boardrow canvas, .boardrow .badge')).toHaveCount(0)
+})

@@ -164,9 +164,10 @@ export function download(name: string, data: string | Blob, type = 'text/plain')
     return
   }
   const file = new File([blob], name, { type: blob.type || type })
-  if (data instanceof Blob && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { void navigator.share({ files: [file], title: name }).catch(() => undefined); return }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  if (data instanceof Blob && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { void navigator.share({ files: [file], title: name }).catch((e: Error) => { if (e.name !== 'AbortError') save(name, blob) }); return } // closed by the user: nothing more; refused: an ordinary download
+  save(name, blob)
 }
+const save = (name: string, blob: Blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
 const blobBase64 = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(r.error); r.readAsDataURL(b) })
 export async function copy(text: string) { try { await navigator.clipboard.writeText(text); useApp.getState().say(tr`Copied.`) } catch { useApp.getState().say(tr`The browser blocked copying. Select the text and copy it by hand.`) } }
 export const fmtTime = (s: number) => (s >= 3600 ? tr`${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? tr`${Math.floor(s / 60)} min` : `${Math.round(s)} s`)

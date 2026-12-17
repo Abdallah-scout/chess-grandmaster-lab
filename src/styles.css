@@ -282,7 +282,7 @@ html:not([data-fx=off]) .unlock .medal { animation: badge-pop 420ms 120ms var(--
 .medal-item.got { background: linear-gradient(160deg, #2b2110, #15110b 70%); box-shadow: inset 0 1px 0 #dcb55755 }
 .medal-text { display: grid; gap: .1rem; min-width: 0 } .medal-text b { font: 700 1.05rem var(--serif) } .medal-text span { color: var(--muted) } .medal-text small { color: var(--brass) }
 .medal-item:not(.got) .medal-text b { color: #8d8270 } .medal-item:not(.got) .medal-text small { color: var(--muted) }
-.meter { display: inline-block; width: 5rem; height: .3rem; border-radius: 2px; background: var(--raised); overflow: hidden; vertical-align: middle; margin-inline-start: .4rem } .meter span { display: block; height: 100%; background: var(--brass-dim); transform-origin: left }
+.ach-meter { display: inline-block; width: 5rem; height: .3rem; border-radius: 2px; background: var(--raised); overflow: hidden; vertical-align: middle; margin-inline-start: .4rem } .ach-meter span { display: block; height: 100%; background: var(--brass-dim); transform-origin: left }
 [dir=rtl] .meter span { transform-origin: right }
 .flame { width: 1.3rem; height: 1.3rem; flex: none; margin-inline-end: .35rem; overflow: visible } .flame path { stroke: none }
 .flame-in { transform-box: fill-box; transform-origin: 50% 100% }

@@ -34,11 +34,14 @@ test('missing files and a broken engine show a message, not an empty page', asyn
   await page.goto('/tactics'); await expect(page.getByRole('alert')).toBeVisible(); await page.goto('/analysis'); await typeMove(page, 'e4'); await expect(page.getByRole('alert')).toBeVisible({ timeout: 40_000 }); await expect.poll(() => fenOf(page)).toContain('4P3'); await c.close()
 })
 test('works offline after the first visit', async ({ page, context }) => {
-  test.setTimeout(120_000)
+  test.setTimeout(180_000)
   await page.evaluate(async () => { await navigator.serviceWorker.ready }); await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).reduce((a, b) => a + b, 0)), { timeout: 60_000 }).toBeGreaterThan(100)
   await page.reload(); await context.setOffline(true)
-  for (const p of PAGES.slice(0, 8)) { await page.goto(p); await expect(page.locator('main h1').first()).toBeVisible() }
+  for (const p of PAGES) { await page.goto(p); await expect(page.locator('main h1').first()).toBeVisible() }
   await page.goto('/analysis'); await expect(page.locator('.lines li').first()).toBeVisible({ timeout: 30_000 }); expect(await page.evaluate(() => crossOriginIsolated)).toBe(true)
+  // the new parts too: a Rush run starts, and the engine answers in a game
+  await page.goto('/tactics?mode=rush'); await page.getByRole('button', { name: 'Start', exact: true }).click(); await expect(page.locator('.rush-run .piece').first()).toBeVisible()
+  await page.goto('/play'); await page.getByRole('button', { name: 'Start game' }).click(); await typeMove(page, 'e4'); await expect.poll(async () => ((await fenOf(page)) ?? '').split(' ')[1], { timeout: 30_000 }).toBe('w')
 })
 test('opening explorer handles rate limits and shows sample sizes', async ({ page, context }) => {
   let n = 0

@@ -26,7 +26,7 @@ export default function Achievements() {
                     <b>{a.name}</b>
                     <span>{a.about}</span>
                     <small>{ts !== undefined ? tr`Earned ${new Date(ts).toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' })}` : tr`Not earned yet`}</small>
-                    {ts === undefined && n && <span className="num note">{tr`${n.n} of ${n.of}`} <span className="meter" aria-hidden="true"><span style={{ transform: `scaleX(${n.n / n.of})` }} /></span></span>}
+                    {ts === undefined && n && <span className="num note">{tr`${n.n} of ${n.of}`} <span className="ach-meter" aria-hidden="true"><span style={{ transform: `scaleX(${n.n / n.of})` }} /></span></span>}
                   </div>
                 </li>
               )

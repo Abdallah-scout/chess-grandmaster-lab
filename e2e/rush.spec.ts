@@ -49,6 +49,7 @@ test('a three-strikes run: solve two, miss three, the end screen, the picture, a
     await expect(page.getByLabel('Type a move in algebraic notation')).toBeEnabled()
     await typeMove(page, wrongSan((await fenOf(page)) ?? ''))
     await expect(page.getByText(`${i} of 3 misses`)).toBeVisible()
+    await expect(page.getByText('Solution', { exact: true })).toBeVisible({ timeout: 600 }) // the same board shows the right move
     if (i < 3) await page.waitForTimeout(1000) // the rewards check has run by now, and its card must wait
     if (i < 3) await expect(page.locator('.unlock, .levelup')).toHaveCount(0)
   }
@@ -83,4 +84,35 @@ test('an old timed link lands on Puzzle Rush, and a timed run ends when the cloc
   await expect(page.locator('.rush-end')).toBeVisible()
   await expect(page.getByText('Time is up.')).toBeVisible()
   expect(errs).toEqual([])
+})
+
+test('End run right after the last miss does not end the next run', async ({ page }) => {
+  await onboard(page)
+  await page.goto('/tactics?mode=rush')
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  for (let i = 1; i <= 3; i++) {
+    await expect(page.getByLabel('Type a move in algebraic notation')).toBeEnabled()
+    await typeMove(page, wrongSan((await fenOf(page)) ?? ''))
+    await expect(page.getByText(`${i} of 3 misses`)).toBeVisible()
+    if (i < 3) await page.waitForTimeout(900)
+  }
+  await page.evaluate(async () => { // faster than the 700 ms that the last board stays
+    const hit = async (t: string) => { for (let i = 0; i < 20; i++) { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent === t) as HTMLButtonElement | undefined; if (b) return b.click(); await new Promise((r) => setTimeout(r, 10)) } }
+    await hit('End run'); await hit('Start'); await hit('Skip')
+  })
+  await page.waitForTimeout(1200)
+  await expect(page.locator('.rush-run')).toBeVisible()
+  await expect(page.getByText('0 of 3 misses')).toBeVisible()
+})
+
+test.describe('on a phone', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+  test('a refused share falls back to a download', async ({ page }) => {
+    await page.addInitScript(() => { Object.defineProperty(navigator, 'canShare', { value: () => true }); Object.defineProperty(navigator, 'share', { value: () => Promise.reject(new DOMException('no gesture', 'NotAllowedError')) }) })
+    await onboard(page)
+    await page.goto('/tactics?mode=rush')
+    await page.getByRole('button', { name: 'Start', exact: true }).click()
+    for (let i = 1; i <= 3; i++) { await expect(page.getByLabel('Type a move in algebraic notation')).toBeEnabled(); await typeMove(page, wrongSan((await fenOf(page)) ?? '')); await page.waitForTimeout(900) }
+    await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Save as picture' }).click()])
+  })
 })
