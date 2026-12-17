@@ -28,8 +28,10 @@ export function checkLine(p: Puzzle, line: string[]): { ok: boolean; at: number 
 
 /** Puzzles solved in a row in this session: each one sounds a step higher. */
 let combo = 0
+/** A new run starts its streak from the beginning. */
+export const resetCombo = () => { combo = 0 }
 /** One puzzle. `onResult` fires once, after the first wrong move or the full solution. */
-export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { puzzle: Puzzle; onResult: (r: PuzzleResult) => void; fullLine?: boolean; quiet?: boolean; children?: React.ReactNode }) {
+export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, strict, children }: { puzzle: Puzzle; onResult: (r: PuzzleResult) => void; fullLine?: boolean; quiet?: boolean; strict?: boolean; children?: React.ReactNode }) {
   const start = useMemo(() => { const c = new Chess(puzzle.fen); c.move(parseUci(puzzle.moves[0])); return c.fen() }, [puzzle])
   const me: Color = other(turnOf(puzzle.fen))
   const [line, setLine] = useState<string[]>([]), [intro, setIntro] = useState(true)
@@ -51,7 +53,8 @@ export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { p
     if (u === puzzle.moves[i] || m.san.endsWith('#')) {
       if (i >= puzzle.moves.length - 1 || m.san.endsWith('#')) { setLine(next); if (state === 'fail') setState('shown'); else finish(true) }
       else { setLine(next); setTimeout(() => setLine([...next, puzzle.moves[i + 1]]), 260) }
-    } else { report(false, u); setState('fail'); setLine(next); setTimeout(() => setLine(line), 550) }
+    } else if (strict) { report(false, u); setLine(next); setView(0); setState('shown') } // Puzzle Rush: the right move is shown at once, no second try
+    else { report(false, u); setState('fail'); setLine(next); setTimeout(() => setLine(line), 550) }
   }
   const submit = () => { const r = checkLine(puzzle, line); if (r.ok) finish(true); else { report(false, line[r.at - 1]); setState('shown'); setView(puzzle.moves.length - 1) } }
   const myTurn = turnOf(pos.fen) === me
@@ -73,7 +76,7 @@ export function PuzzleBoard({ puzzle, onResult, fullLine, quiet, children }: { p
           {state === 'fail' && !fullLine && <div className="feedback bad" role="status"><b>{tr`Not the move`}</b><p>{tr`Look again and try once more, or see the solution.`}</p></div>}
           {state === 'shown' && <div className="feedback mid" role="status"><b>{tr`Solution`}</b><p>{lineToText(start, puzzle.moves.slice(1))}</p><p>{describeMove(key).slice(0, 2).join(' ')}</p></div>}
           {state === 'fail' && <button className="btn" onClick={() => { setState('shown'); setView(0) }}>{tr`Show the solution`}</button>}
-          {(state === 'shown' || state === 'ok') && <div className="row"><button className="btn icon" aria-label={tr`Step back`} disabled={(view ?? puzzle.moves.length - 1) <= 0} onClick={() => setView((view ?? puzzle.moves.length - 1) - 1)}>◀</button><button className="btn icon" aria-label={tr`Step forward`} disabled={(view ?? puzzle.moves.length - 1) >= puzzle.moves.length - 1} onClick={() => setView((view ?? puzzle.moves.length - 1) + 1)}>▶</button><Link className="btn" to={`/analysis?fen=${encodeURIComponent(start)}`}>{tr`Analyse`}</Link></div>}
+          {(state === 'shown' || state === 'ok') && !strict && <div className="row"><button className="btn icon" aria-label={tr`Step back`} disabled={(view ?? puzzle.moves.length - 1) <= 0} onClick={() => setView((view ?? puzzle.moves.length - 1) - 1)}>◀</button><button className="btn icon" aria-label={tr`Step forward`} disabled={(view ?? puzzle.moves.length - 1) >= puzzle.moves.length - 1} onClick={() => setView((view ?? puzzle.moves.length - 1) + 1)}>▶</button><Link className="btn" to={`/analysis?fen=${encodeURIComponent(start)}`}>{tr`Analyse`}</Link></div>}
           {state !== 'play' && <p className="note num">{tr`Puzzle rating ${puzzle.rating}.`}{' '}{puzzle.themes.map(themeLabel).join(', ')}.</p>}
         </div>
         {children}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { onboard, typeMove, watch } from './helpers'
+import { onboard, skipWelcome, typeMove, watch } from './helpers'
 
 /** Counts audio contexts and the sources they start, before the app loads. */
 const spy = (page: Page) => page.addInitScript(() => {
@@ -13,7 +13,7 @@ const heard = (page: Page) => page.evaluate(() => (window as unknown as { heard:
 
 test('sound waits for the first click, then moves are heard', async ({ page }) => {
   const errs = watch(page); await spy(page)
-  await page.goto('/'); await expect(page.locator('h1').first()).toBeVisible()
+  await skipWelcome(page); await page.goto('/'); await expect(page.locator('h1').first()).toBeVisible()
   expect(await heard(page)).toEqual({ made: 0, started: 0 })
   await onboard(page); await page.goto('/analysis')
   await typeMove(page, 'e4')

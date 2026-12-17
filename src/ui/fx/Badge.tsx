@@ -14,15 +14,16 @@ const SHAPES: Record<BadgeKind, string> = {
 }
 const STROKE: Partial<Record<BadgeKind, true>> = { excellent: true, good: true, book: true, inaccuracy: true, mistake: true, blunder: true }
 
+/** The drawing alone, for lists. */
+export const BadgeGlyph = ({ kind }: { kind: BadgeKind }) => <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill={STROKE[kind] ? 'none' : undefined}><path d={SHAPES[kind]} /></svg>
+
 /** Round gold-and-ivory badge at the top-right corner of a square. Keeps inside the board. */
 export function BadgeMark({ square, kind, x, y }: { square: string; kind: BadgeKind; x: number; y: number }) {
   const label = GRADE_INFO[kind].label
   const style = { left: `min(calc(${(x + 1) * 12.5}% - .85rem), calc(100% - 1.7rem))`, top: `max(0px, calc(${y * 12.5}% - .85rem))` }
   return (
     <span className={`badge badge-${kind}`} style={style} title={label} data-square={square}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill={STROKE[kind] ? 'none' : undefined}>
-        <path d={SHAPES[kind]} />
-      </svg>
+      <BadgeGlyph kind={kind} />
       <span className="sr">{label}</span>
     </span>
   )

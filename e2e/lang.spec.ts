@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { PAGES, watch } from './helpers'
+import { PAGES, skipWelcome, watch } from './helpers'
 
 /** Visible text that still looks English. Names, openings from PGN files and notation are left out. */
 const english = (page: Page) => page.evaluate(() => {
@@ -14,7 +14,7 @@ for (const [locale, lang, dir] of [['fr-FR', 'fr', 'ltr'], ['ar-EG', 'ar', 'rtl'
   test(`every page in ${lang}`, async ({ page }, info) => {
     test.setTimeout(150_000)
     const errs = watch(page), left: string[] = []
-    await page.goto('/')
+    await skipWelcome(page); await page.goto('/')
     await expect(page.locator('html')).toHaveAttribute('lang', lang === 'aeb' ? 'ar-TN' : lang); await expect(page.locator('html')).toHaveAttribute('dir', dir)
     await page.locator('input[type=number]').first().fill('1200'); await page.locator('main button.main').first().click()
     await page.locator('main a[href="/"]').first().click()
@@ -36,6 +36,6 @@ for (const [locale, lang, dir] of [['fr-FR', 'fr', 'ltr'], ['ar-EG', 'ar', 'rtl'
   })
 })
 test('the language can be changed and is remembered', async ({ page }) => {
-  await page.goto('/'); await page.locator('.lang select:visible').first().selectOption('fr')
+  await skipWelcome(page); await page.goto('/'); await page.locator('.lang select:visible').first().selectOption('fr')
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr'); await page.reload(); await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
 })

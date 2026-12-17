@@ -17,7 +17,8 @@ export interface MoveReview {
   category?: Category; timeTrouble?: boolean; themes: string[]; clock?: number; spent?: number
 }
 export interface SideSummary { counts: Record<Grade, number>; avgDrop: number; avgCpLoss: number; moves: number; categories: Partial<Record<Category, number>>; timeErrors: number }
-export interface GameReview { ts: number; depth: number; engine: string; thresholds: Thresholds; start: Score; moves: MoveReview[]; w: SideSummary; b: SideSummary }
+/** `auto`: made quietly after the game. The review page still asks for your own opinion first. */
+export interface GameReview { auto?: boolean; ts: number; depth: number; engine: string; thresholds: Thresholds; start: Score; moves: MoveReview[]; w: SideSummary; b: SideSummary }
 
 /** Analyses every position once; a move is judged by comparing the position before with the position after it. */
 export async function reviewGame(engine: Engine, game: Game, o: { depth?: number; movetime?: number; thresholds?: Thresholds; onProgress?: (done: number, total: number) => void; signal?: AbortSignal } = {}): Promise<GameReview> {

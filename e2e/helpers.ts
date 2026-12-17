@@ -1,7 +1,12 @@
 import { expect, type Page } from '@playwright/test'
 
+/** The first-visit welcome is shown once per browser; tests start with it already seen. Only the welcome spec sees it. */
+export async function skipWelcome(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('gml-welcome', '1'))
+}
 /** Fills the first-run form with the given rating and skips the assessment. */
 export async function onboard(page: Page, rating = '1500') {
+  await skipWelcome(page)
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Welcome to your training book' })).toBeVisible()
   await page.getByLabel('Current rating (optional)').fill(rating)

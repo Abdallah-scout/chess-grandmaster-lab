@@ -30,7 +30,7 @@ const rating = (min: number) => (s: Snap) => s.ratings.some((r) => r.value >= mi
 
 export const ACHIEVEMENTS: Achievement[] = [
   { id: 'first-step', name: tr`First step`, about: tr`Solve or log your first exercise.`, group: 'start', icon: 'pawn', check: (s) => s.as.length >= 1 },
-  { id: 'first-review', name: tr`First review`, about: tr`Review one of your games with the engine.`, group: 'start', icon: 'book', check: (s) => s.games.some((g) => !!g.review) },
+  { id: 'first-review', name: tr`First review`, about: tr`Review one of your games with the engine.`, group: 'start', icon: 'book', check: (s) => s.games.some((g) => !!g.review && !g.review.auto) },
   { id: 'self-review', name: tr`Own judgement`, about: tr`Mark your own game before the engine shows its review.`, group: 'start', icon: 'eye', check: (s) => s.games.some((g) => !!g.selfReview) },
   { id: 'areas-all', name: tr`Every area`, about: tr`Try all nine skill areas at least once.`, group: 'start', icon: 'shield', check: (s) => prog(Object.keys(SKILLS).filter((k) => s.as.some((a) => a.skill === k)).length, Object.keys(SKILLS).length) },
   { id: 'first-win', name: tr`First win`, about: tr`Win an arena game.`, group: 'games', icon: 'flag', check: (s) => s.games.some(won) },
@@ -68,9 +68,12 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'first-line', name: tr`First line from memory`, about: tr`Recall an opening line without a mistake.`, group: 'study', icon: 'book', check: (s) => s.as.some((a) => a.kind === 'opening' && a.score >= 1) },
   { id: 'lines-10', name: tr`Ten lines`, about: tr`Recall ten opening lines without a mistake.`, group: 'study', icon: 'scroll', check: (s) => prog(s.as.filter((a) => a.kind === 'opening' && a.score >= 1).length, 10) },
   { id: 'endgame-topic', name: tr`One endgame, fully solved`, about: tr`Solve every position of one endgame topic.`, group: 'study', icon: 'knight', check: (s) => s.topics >= 1 },
+  // Granted by Puzzle Rush at the end of a run, with grant() in rewards.ts; the check never grants them.
+  { id: 'rush-10', name: tr`Ten in a rush`, about: tr`Solve ten puzzles in one Puzzle Rush run.`, group: 'puzzles', icon: 'puzzle', check: () => false },
+  { id: 'rush-20', name: tr`Twenty in a rush`, about: tr`Solve twenty puzzles in one Puzzle Rush run.`, group: 'puzzles', icon: 'gem', check: () => false },
+  { id: 'rush-30', name: tr`Thirty in a rush`, about: tr`Solve thirty puzzles in one Puzzle Rush run.`, group: 'puzzles', icon: 'crown', check: () => false },
+  { id: 'rush-combo-10', name: tr`Rush combo of ten`, about: tr`Solve ten puzzles in a row during Puzzle Rush.`, group: 'puzzles', icon: 'flame', check: () => false },
 ]
-/** Event-based ids that other pages grant with `grant()` in rewards.ts. */
-export const RESERVED = ['rush-10', 'rush-20', 'rush-30', 'rush-combo-10'] as const
 
 /** Solved endgame topics: every position of the topic has a solved attempt. Loads the endgame data only when there are endgame attempts. */
 async function topicsDone(as: Attempt[]): Promise<number> {

@@ -30,6 +30,8 @@ export interface BoardProps {
   badge?: { square: string; grade: BadgeKind } | null
   /** the result, once the game is over and its last position is shown; plays one finale */
   finale?: 'win' | 'loss' | 'draw' | null
+  /** a small board: no sound, no particles, no vibration */
+  quiet?: boolean
 }
 interface Sprite { id: number; square: Square; type: PieceSymbol; color: Color }
 
@@ -54,9 +56,9 @@ const takenSquare = (m: Move) => (m.isEnPassant() ? m.to[0] + m.from[1] : m.to) 
 const CAPTURE_SHARDS: Record<PieceSymbol, number> = { p: 8, n: 10, b: 10, r: 11, q: 14, k: 10 }
 const chebyshev = (a: string, b: string) => Math.max(Math.abs(a.charCodeAt(0) - b.charCodeAt(0)), Math.abs(+a[1] - +b[1]))
 
-export const Board = memo(function Board({ fen, orientation = 'w', movable = null, onMove, lastMove, arrows = [], marks = {}, onSquare, hidden, label = tr`Chessboard`, badge, finale }: BoardProps) {
+export const Board = memo(function Board({ fen, orientation = 'w', movable = null, onMove, lastMove, arrows = [], marks = {}, onSquare, hidden, label = tr`Chessboard`, badge, finale, quiet }: BoardProps) {
   const { pieceSet, boardTheme, coordinates, animation, showLegal } = useApp((s) => s.settings)
-  const level = useFx(), fxOn = level !== 'off' && !hidden
+  const level = useFx(), fxOn = level !== 'off' && !hidden && !quiet
   const box = useRef<HTMLDivElement>(null), sheen = useRef<HTMLDivElement>(null)
   const [sprites, setSprites] = useState<Sprite[]>(() => reconcile([], fen))
   const [spriteFen, setSpriteFen] = useState(fen)
@@ -95,7 +97,7 @@ export const Board = memo(function Board({ fen, orientation = 'w', movable = nul
     heard.current = fen; landed.current = null
     tip.current?.cancel(); tip.current = null; clearTimeout(landing.current) // a quick next move: the last one no longer lands
     if (prev === fen || !lastMove) return
-    moveSound(prev, fen, lastMove, orientation === 'b')
+    if (!quiet) moveSound(prev, fen, lastMove, orientation === 'b')
     setTimeout(() => setGhosts([]), 700) // a ghost whose animation never ends (effects switched off) goes anyway
     const m = fxOn ? moveBetween(prev, fen, lastMove) : null
     if (!m) return

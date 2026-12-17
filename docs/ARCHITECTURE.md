@@ -42,6 +42,14 @@ Local server ── server/ ................... static files, security headers, 
 - **Reviews:** SM-2. A forgotten position returns after ten minutes, then 1 day, 4 days, and growing intervals.
 - **Move grades:** loss of win probability (Lichess formula). Limits 2, 5, 10, 20 points, adjustable. A player's move that is known theory is never called an error because of a shallow search, unless the loss is large.
 
+## Feel: effects, sound, rewards, Puzzle Rush
+
+- `src/ui/fx/`: one Effects setting (`fxLevel()`, `useFx()`), the device's reduced-motion request always means off. `springTo()` runs Web Animations on transform and opacity only and returns null when effects are off, so callers keep a static, complete version. Particles and haptics live here too; vibration is for Android only.
+- `src/ui/audio/`: every sound goes through `sfx(event, opts)`; it does nothing while sound is off, and nothing starts before a user gesture. `Board` takes `quiet` for small boards (no sound, particles or vibration).
+- `src/training/rewards.ts` and `achievements.ts`: XP, level, the streak and the achievement cards. Event-based achievements are granted with `grant(id)`; `useHold(on)` keeps level-up moments and cards off the board while a game or a Puzzle Rush run is on screen.
+- `src/training/rush.ts`: pure Puzzle Rush rules (clock by deadline, three strikes, difficulty from 600 upward, bests per variant). `src/ui/Rush.tsx` is the screen; `src/ui/rushCard.ts` draws the 1080 by 1080 picture.
+- `src/training/afterGame.ts` and `src/ui/AfterGame.tsx`: the panel after an engine game. The quick review runs in the background, is saved like a review, and can be aborted.
+
 ## Build note
 
 `package.json` overrides `glob` inside `workbox-build` with version 15. The older version has moderate security advisories. It only runs during the build, and the offline file list is unchanged (151 files). Remove the override once workbox-build ships a newer glob.

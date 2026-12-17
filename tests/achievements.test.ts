@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { GameReview } from '../src/training/review'
 import type { Attempt, DayPlan, SavedGame, StudyTime } from '../src/db/db'
-import { ACHIEVEMENTS, RESERVED, longestRun, type Achievement, type Snap, isDone } from '../src/training/achievements'
+import { ACHIEVEMENTS, longestRun, type Achievement, type Snap, isDone } from '../src/training/achievements'
 
 const att = (p: Partial<Attempt> = {}): Attempt => ({ id: 0, ts: Date.now(), kind: 'puzzle', skill: 'tactics', themes: [], score: 1, ms: 0, ref: 'x', ...p })
 const game = (p: Partial<SavedGame> = {}): SavedGame => ({ id: 1, ts: Date.now(), pgn: '', white: '', black: '', result: '1-0', date: '', source: 'arena', userColor: 'w', plies: 40, ...p })
@@ -11,10 +11,10 @@ const check = (id: string, s: Snap) => get(id).check(s)
 const moves = (color: 'w' | 'b', n: number, grade = 'good', badge?: string) => ({ moves: Array.from({ length: n * 2 }, (_, i) => ({ color: i % 2 ? 'b' : 'w', grade, badge })) }) as unknown as GameReview
 
 describe('achievements', () => {
-  it('has unique ids, no reserved ids, and every entry has a name, text and group', () => {
+  it('has unique ids, Puzzle Rush ids, and every entry has a name, text and group', () => {
     const ids = ACHIEVEMENTS.map((a) => a.id)
     expect(new Set(ids).size).toBe(ids.length)
-    for (const r of RESERVED) expect(ids).not.toContain(r)
+    for (const r of ['rush-10', 'rush-20', 'rush-30', 'rush-combo-10']) expect(ids).toContain(r)
     for (const a of ACHIEVEMENTS) { expect(a.name).toBeTruthy(); expect(a.about).toBeTruthy() }
     expect(ids.length).toBeGreaterThanOrEqual(30)
   })
@@ -69,6 +69,7 @@ describe('achievements', () => {
     expect(check('daily-7', snap({ as: six }))).toEqual({ n: 6, of: 7 })
     expect(check('daily-7', snap({ as: [...six, ...day(7, 2)] }))).toEqual({ n: 6, of: 7 })
     expect(check('daily-7', snap({ as: seven }))).toEqual({ n: 7, of: 7 })
+    expect(check('daily-7', snap({ as: [...six, ...day(7, 2), att({ ref: 'p2', score: 0, meta: { daily: '2026-01-07' } })] }))).toEqual({ n: 6, of: 7 }) // a missed one does not count
   })
   it('streaks and hours use the snapshot', () => {
     expect(check('streak-3', snap({ streak: 2 }))).toEqual({ n: 2, of: 3 })

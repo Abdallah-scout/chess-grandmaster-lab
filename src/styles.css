@@ -250,7 +250,7 @@ html:not([data-fx=off]) .evalbar-glow { animation: eval-glow 700ms ease-out both
 .xp-track span { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(0); transition: transform 500ms var(--ease-out) }
 [dir=rtl] .xp-track span { transform-origin: right }
 .xp-float { position: absolute; pointer-events: none; font: 700 .95rem var(--serif); color: var(--brass); white-space: nowrap; z-index: 6 }
-.xp-float.side { inset-inline-end: 0; top: -.4rem }
+.xp-float { direction: ltr; unicode-bidi: isolate } .xp-float.side { inset-inline-end: 0; top: -1.3rem }
 .xp-float.bottom { inset-inline: 0; top: -1.9rem; margin-inline: auto; width: max-content }
 @media (max-width: 800px) { .xp-float.side { display: none } } @media (min-width: 801px) { .xp-float.bottom { display: none } }
 html:not([data-fx=off]) .xp-float { animation: xp-rise 1.2s var(--ease-out) both }
@@ -301,3 +301,42 @@ html:not([data-fx=off]) .tickrow .tick { animation: tick-pop 300ms var(--ease-sp
 @keyframes tick-pop { from { opacity: 0; transform: scale(.3) } }
 html:not([data-fx=off]) .enter { animation: rise 200ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms) }
 @keyframes rise { from { opacity: 0; transform: translateY(.5rem) } }
+
+/* Phase 4b: Puzzle Rush, the after-game panel and the welcome. Transform and opacity only. */
+.rush-score { font: 700 clamp(3rem, 12vw, 6rem)/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; background: var(--leaf); -webkit-background-clip: text; background-clip: text; color: transparent }
+.rush-end .rush-score { font-size: clamp(7rem, 24vw, 10rem); margin: 0 }
+.rush-count { text-align: center }
+.rush-big { font: 700 clamp(4rem, 20vw, 9rem)/1 var(--serif); margin: .6rem 0; font-variant-numeric: tabular-nums }
+.strikes { display: inline-flex; gap: .3rem; align-items: center; font: 700 1.2rem/1 var(--serif) }
+.strike { color: var(--muted) } .strike.on { color: var(--brass) }
+.combo { display: grid; gap: .3rem }
+.combo-track { position: relative; height: .4rem; border-radius: 3px; background: var(--raised); overflow: hidden }
+.combo-track span { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transition: transform 300ms var(--ease-out) }
+[dir=rtl] .combo-track span { transform-origin: right }
+.plain-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem }
+.after-top { align-items: center; gap: 1.2rem; flex-wrap: nowrap } .after-top .stack { gap: .3rem } .after-top p { margin: 0 }
+.acc-ring { position: relative; width: 7.5rem; height: 7.5rem; border-radius: 50%; overflow: hidden; background: var(--raised); flex: none }
+.acc-half { position: absolute; inset: 0 0 0 50%; overflow: hidden } .acc-half.left { inset: 0 50% 0 0 }
+.acc-half > span { position: absolute; inset: 0; background: linear-gradient(#f6e2a3, #c2932f); transform-origin: 0 50% } .acc-half.left > span { transform-origin: 100% 50% }
+.acc-hole { position: absolute; inset: 12%; border-radius: 50%; background: var(--panel); display: grid; place-items: center; font: 700 1.5rem var(--serif) }
+.badges { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem }
+.badge-pop { display: flex; align-items: center; gap: .4rem; padding: .25rem .7rem .25rem .3rem; border: 1px solid var(--line); border-radius: 999px; background: var(--raised) }
+.key-moment { margin: 0; display: grid; gap: .5rem; justify-items: start }
+.key-board { width: min(16rem, 100%) }
+.welcome { position: fixed; inset: 0; z-index: 70; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; margin: 0; color: inherit; background: var(--ground); overflow-y: auto; padding: 1rem; display: grid; align-content: start; gap: 1rem }
+.welcome-top { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; align-items: center }
+.welcome-body { justify-items: center; text-align: center; max-width: 34rem; margin: 0 auto; width: 100% }
+.welcome-logo { width: 4.5rem; height: 4.5rem; animation: welcome-in 700ms var(--ease-out) both }
+.welcome-board { width: min(22rem, 90vw) } .welcome-board .board { overflow: hidden }
+.welcome-lines { min-height: 8rem; align-content: start }
+@keyframes welcome-in { from { opacity: 0; transform: translateY(6px) scale(.96) } to { opacity: 1; transform: none } }
+html[data-fx=off] .welcome-logo { animation: none }
+.badge-pop .badge { position: static; width: 1.5rem; height: 1.5rem; box-shadow: 0 0 0 1px #6d4d18; animation: none }
+/* each rank slides in from its own side, file after file */
+html:not([data-fx=off]) .welcome-board .piece { transition: transform 420ms var(--ease-out), opacity 200ms; transition-delay: calc(var(--f, 0) * 70ms) }
+.welcome-board [data-at^=b] { --f: 1 } .welcome-board [data-at^=c] { --f: 2 } .welcome-board [data-at^=d] { --f: 3 } .welcome-board [data-at^=e] { --f: 4 } .welcome-board [data-at^=f] { --f: 5 } .welcome-board [data-at^=g] { --f: 6 } .welcome-board [data-at^=h] { --f: 7 }
+.welcome[data-stage='0'] .piece, .welcome[data-stage='1'] .piece:is([data-at$='2'], [data-at$='7']) { opacity: 0; transform: translateY(260%) }
+.welcome[data-stage='0'] .piece:is([data-at$='7'], [data-at$='8']), .welcome[data-stage='1'] .piece[data-at$='7'] { transform: translateY(-260%) }
+/* a run fills the screen: no mode buttons to hit by accident */
+:is(.head, .modes):has(~ .rush-run, ~ .rush-count) { display: none }
+.strikes .note { font: 400 .95rem var(--sans) }

@@ -11,6 +11,8 @@ import { LEVELS, STYLES, adaptLevel, opponentMove, styleById, type StyleId } fro
 import { openingOf } from '../training/openingName'
 import { useApp, useStudy } from '../state'
 import { sfx } from '../ui/audio'
+import { AfterGame } from '../ui/AfterGame'
+import { useHold } from '../training/rewards'
 import { Board, type Arrow } from '../ui/Board'
 import { Choice, MoveInput, MoveList, NavButtons, copy, useData, useGame, useKeys } from '../ui/parts'
 
@@ -96,6 +98,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
   const atLive = game.current === tip0
   const outcome = game.outcome(tip0), liveFen = tip0.fen
   const over = outcome.over
+  useHold(!over) // no achievement card or level-up over a live game
   const turn = turnOf(liveFen)
   const started = game.mainline().length > 0
 
@@ -211,7 +214,7 @@ function Table({ live, onNew, onRematch }: { live: Live; onNew: () => void; onRe
         {row(bottom)}
       </div>
       <div className="right">
-        {over && <div className="panel stack" role="status"><h2>{result}</h2><div className="row">{savedId && <Link className="btn main" to={`/games/${savedId}`}>{tr`Review this game`}</Link>}<button className="btn" onClick={onRematch}>{tr`Play again`}</button><button className="btn" onClick={onNew}>{tr`New opponent`}</button></div></div>}
+        {over && <AfterGame savedId={savedId} plies={game.mainline().length} engine={cfg.mode === 'engine'} me={me} result={result} onRematch={onRematch} onNew={onNew} />}
         <div className="panel stack"><MoveList game={game} v={v} onGo={(id) => { game.goTo(id); bump() }} /><NavButtons game={game} bump={bump} onFlip={() => setFlip(!flip)} />{!atLive && !over && <p className="note">{tr`You are looking at an earlier position. Go to the last move to continue.`}</p>}</div>
         {!over && <div className="panel stack">
           <MoveInput onSan={mine} disabled={!movable || (cfg.mode === 'engine' && turn !== me)} />

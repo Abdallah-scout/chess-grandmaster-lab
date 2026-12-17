@@ -29,19 +29,19 @@ function Review({ g, reload }: { g: SavedGame; reload: () => Promise<void> }) {
   useStudy('analyse')
   const { settings, say } = useApp()
   const { game, v, bump } = useGame(() => Game.fromPgn(g.pgn))
-  const [flip, setFlip] = useState(g.userColor === 'b'), [marks, setMarks] = useState<number[]>(g.selfReview?.marks ?? []), [stage, setStage] = useState<'choose' | 'self' | 'done'>(g.review ? 'done' : 'choose')
-  const [speed, setSpeed] = useState<keyof typeof BUDGETS>('normal'), [prog, setProg] = useState<[number, number] | null>(null), [err, setErr] = useState(''), [open, setOpen] = useState<number | null>(null)
+  const [flip, setFlip] = useState(g.userColor === 'b'), [marks, setMarks] = useState<number[]>(g.selfReview?.marks ?? []), [stage, setStage] = useState<'choose' | 'self' | 'done'>(g.review && (!g.review.auto || g.selfReview) ? 'done' : 'choose')
+  const [speed, setSpeed] = useState<keyof typeof BUDGETS>(g.review?.auto ? 'fast' : 'normal'), [prog, setProg] = useState<[number, number] | null>(null), [err, setErr] = useState(''), [open, setOpen] = useState<number | null>(null)
   const ctl = useRef<AbortController | null>(null)
   useEffect(() => () => ctl.current?.abort(), [])
   useKeys({ ArrowLeft: () => { game.undo(); bump() }, ArrowRight: () => { game.redo(); bump() }, ArrowUp: () => { game.toStart(); bump() }, ArrowDown: () => { game.toEnd(); bump() }, f: () => setFlip((x) => !x), m: () => stage === 'self' && toggle() })
   const ply = game.current.ply, me = g.userColor
   const toggle = () => { if (ply) setMarks((x) => (x.includes(ply) ? x.filter((p) => p !== ply) : [...x, ply].sort((a, b) => a - b))) }
-  const r = g.review
+  const r = stage === 'done' ? g.review : undefined, ready = g.review?.auto && speed === 'fast' ? g.review : undefined // the quick review from the end of the game opens at once
 
   const run = async (withSelf: boolean) => {
     ctl.current = new AbortController(); setErr(''); setProg([0, g.plies + 1])
     try {
-      const b = BUDGETS[speed], review = await reviewGame(getEngine('batch'), Game.fromPgn(g.pgn), { depth: b.depth, movetime: b.movetime, thresholds: settings.thresholds, signal: ctl.current.signal, onProgress: (a, t) => setProg([a, t]) })
+      const b = BUDGETS[speed], review = ready ? { ...ready, auto: false } : await reviewGame(getEngine('batch'), Game.fromPgn(g.pgn), { depth: b.depth, movetime: b.movetime, thresholds: settings.thresholds, signal: ctl.current.signal, onProgress: (a, t) => setProg([a, t]) })
       if (ctl.current.signal.aborted) return
       const n = await saveReview(g, review)
       if (withSelf && !g.selfReview) {

@@ -153,11 +153,21 @@ export const Choice = <T extends string | number>({ options, value, onChange, la
 )
 export const FeedbackBox = ({ ok, partial, text }: { ok: boolean; partial?: boolean; text: string[] }) => <div className={`feedback ${ok ? 'good' : partial ? 'mid' : 'bad'}`} role="status"><b>{ok ? tr`Correct` : partial ? tr`Partly right` : tr`Not quite`}</b>{text.map((t, i) => <p key={i}>{t}</p>)}</div>
 interface Native { isNativePlatform?: () => boolean; nativePromise: (plugin: string, method: string, o: object) => Promise<{ uri: string }> }
-export function download(name: string, text: string, type = 'text/plain') {
+/** Text, or a picture (Blob). A picture goes to the share sheet where a finger is used and the phone can share files; otherwise it downloads. */
+export function download(name: string, data: string | Blob, type = 'text/plain') {
   const n = (window as { Capacitor?: Native }).Capacitor
+  const blob = data instanceof Blob ? data : new Blob([data], { type })
   // The Android app has no download folder of its own: it hands the file to the share menu (Files, Drive, e-mail).
-  if (n?.isNativePlatform?.()) { void n.nativePromise('Filesystem', 'writeFile', { path: name, data: text, directory: 'CACHE', encoding: 'utf8' }).then((f) => n.nativePromise('Share', 'share', { title: name, files: [f.uri] })).catch(() => undefined); return }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000) }
+  if (n?.isNativePlatform?.()) {
+    const body = typeof data === 'string' ? Promise.resolve({ data, encoding: 'utf8' }) : blobBase64(blob).then((d) => ({ data: d, encoding: undefined }))
+    void body.then((b) => n.nativePromise('Filesystem', 'writeFile', { path: name, directory: 'CACHE', ...b })).then((f) => n.nativePromise('Share', 'share', { title: name, files: [f.uri] })).catch(() => undefined)
+    return
+  }
+  const file = new File([blob], name, { type: blob.type || type })
+  if (data instanceof Blob && matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { void navigator.share({ files: [file], title: name }).catch(() => undefined); return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+const blobBase64 = (b: Blob) => new Promise<string>((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => no(r.error); r.readAsDataURL(b) })
 export async function copy(text: string) { try { await navigator.clipboard.writeText(text); useApp.getState().say(tr`Copied.`) } catch { useApp.getState().say(tr`The browser blocked copying. Select the text and copy it by hand.`) } }
 export const fmtTime = (s: number) => (s >= 3600 ? tr`${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : s >= 60 ? tr`${Math.floor(s / 60)} min` : `${Math.round(s)} s`)
 export const lineText = lineToText
