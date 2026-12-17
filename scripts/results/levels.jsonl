@@ -1,0 +1,791 @@
+{"key":"L1:L2:0","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":108,"seconds":3}
+{"key":"L2:L3:0","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":96,"seconds":3}
+{"key":"L4:L5:0","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":102,"seconds":5}
+{"key":"L5:L6:0","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":58,"seconds":4}
+{"key":"L3:L4:0","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":268,"seconds":7}
+{"key":"L6:L7:0","white":"L6","black":"L7","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":45}
+{"key":"L1:L3:0","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":74,"seconds":1}
+{"key":"L2:L4:0","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":66,"seconds":1}
+{"key":"L3:L5:0","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":56,"seconds":1}
+{"key":"L4:L6:0","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":102,"seconds":2}
+{"key":"L5:L7:0","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":94,"seconds":12}
+{"key":"L7:L8:0","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":172,"seconds":76}
+{"key":"L6:L8:0","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":108,"seconds":27}
+{"key":"L8:L9:0","white":"L8","black":"L9","result":"1/2-1/2","reason":"fifty-move rule","plies":204,"seconds":149}
+{"key":"L5:L5-attacker:0","white":"L5","black":"L5-attacker","result":"1/2-1/2","reason":"threefold repetition","plies":118,"seconds":4}
+{"key":"L5:L5-defender:0","white":"L5","black":"L5-defender","result":"1-0","reason":"checkmate","plies":55,"seconds":1}
+{"key":"L5:L5-positional:0","white":"L5","black":"L5-positional","result":"0-1","reason":"checkmate","plies":76,"seconds":2}
+{"key":"L5:L5-tactical:0","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":186,"seconds":4}
+{"key":"L5:L5-endgame:0","white":"L5","black":"L5-endgame","result":"1-0","reason":"checkmate","plies":285,"seconds":8}
+{"key":"L5:L5-opening:0","white":"L5","black":"L5-opening","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":4}
+{"key":"L2:SF1320:0","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":60,"seconds":7}
+{"key":"L3:SF1320:0","white":"L3","black":"SF1320","result":"0-1","reason":"checkmate","plies":108,"seconds":12}
+{"key":"L7:L9:0","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":124,"seconds":123}
+{"key":"L4:SF1320:0","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":49,"seconds":6}
+{"key":"L3:SF1600:0","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":106,"seconds":11}
+{"key":"L4:SF1600:0","white":"L4","black":"SF1600","result":"0-1","reason":"checkmate","plies":118,"seconds":13}
+{"key":"L5:SF1600:0","white":"L5","black":"SF1600","result":"1/2-1/2","reason":"threefold repetition","plies":90,"seconds":10}
+{"key":"L4:SF1900:0","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":106,"seconds":11}
+{"key":"L6:SF1900:0","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":101,"seconds":12}
+{"key":"L5:SF1900:0","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":143,"seconds":15}
+{"key":"L5:SF2200:0","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":110,"seconds":11}
+{"key":"L6:SF2200:0","white":"L6","black":"SF2200","result":"1/2-1/2","reason":"threefold repetition","plies":131,"seconds":16}
+{"key":"L1:L2:1","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":181,"seconds":1}
+{"key":"L2:L3:1","white":"L3","black":"L2","result":"0-1","reason":"checkmate","plies":172,"seconds":1}
+{"key":"L3:L4:1","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":105,"seconds":1}
+{"key":"L4:L5:1","white":"L5","black":"L4","result":"0-1","reason":"checkmate","plies":108,"seconds":2}
+{"key":"L9:L10:0","white":"L9","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":96,"seconds":256}
+{"key":"L7:SF2200:0","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":101,"seconds":13}
+{"key":"L5:L6:1","white":"L6","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":106,"seconds":4}
+{"key":"L6:L7:1","white":"L7","black":"L6","result":"1/2-1/2","reason":"threefold repetition","plies":62,"seconds":6}
+{"key":"L7:L8:1","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":119,"seconds":24}
+{"key":"L1:L3:1","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":127,"seconds":1}
+{"key":"L2:L4:1","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":49,"seconds":1}
+{"key":"L3:L5:1","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":89,"seconds":2}
+{"key":"L4:L6:1","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":121,"seconds":2}
+{"key":"L5:L7:1","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":143,"seconds":5}
+{"key":"L6:L8:1","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":115,"seconds":20}
+{"key":"L8:L9:1","white":"L9","black":"L8","result":"1-0","reason":"checkmate","plies":121,"seconds":114}
+{"key":"L8:L10:0","white":"L8","black":"L10","result":"0-1","reason":"checkmate","plies":144,"seconds":337}
+{"key":"L5:L5-attacker:1","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":90,"seconds":1}
+{"key":"L5:L5-defender:1","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":81,"seconds":2}
+{"key":"L5:L5-positional:1","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":219,"seconds":3}
+{"key":"L5:L5-tactical:1","white":"L5-tactical","black":"L5","result":"0-1","reason":"checkmate","plies":172,"seconds":3}
+{"key":"L5:L5-endgame:1","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"insufficient material","plies":194,"seconds":10}
+{"key":"L5:L5-opening:1","white":"L5-opening","black":"L5","result":"0-1","reason":"checkmate","plies":238,"seconds":3}
+{"key":"L7:L9:1","white":"L9","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":177,"seconds":146}
+{"key":"L2:SF1320:1","white":"SF1320","black":"L2","result":"0-1","reason":"checkmate","plies":136,"seconds":14}
+{"key":"L3:SF1320:1","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":144,"seconds":16}
+{"key":"L4:SF1320:1","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":120,"seconds":13}
+{"key":"L4:SF1600:1","white":"SF1600","black":"L4","result":"1-0","reason":"checkmate","plies":65,"seconds":7}
+{"key":"L3:SF1600:1","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":87,"seconds":10}
+{"key":"L5:SF1600:1","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":118,"seconds":13}
+{"key":"L4:SF1900:1","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":175,"seconds":19}
+{"key":"L6:SF1900:1","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":66,"seconds":8}
+{"key":"L5:SF1900:1","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":142,"seconds":16}
+{"key":"L5:SF2200:1","white":"SF2200","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":117,"seconds":13}
+{"key":"L6:SF2200:1","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":198,"seconds":22}
+{"key":"L7:SF2200:1","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":62,"seconds":9}
+{"key":"L1:L2:2","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":74,"seconds":1}
+{"key":"L2:L3:2","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":88,"seconds":1}
+{"key":"L3:L4:2","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":72,"seconds":1}
+{"key":"L4:L5:2","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":58,"seconds":1}
+{"key":"L5:L6:2","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":102,"seconds":3}
+{"key":"L6:L7:2","white":"L6","black":"L7","result":"1/2-1/2","reason":"fifty-move rule","plies":273,"seconds":18}
+{"key":"L7:L8:2","white":"L7","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":78,"seconds":26}
+{"key":"L9:L10:1","white":"L10","black":"L9","result":"1-0","reason":"checkmate","plies":145,"seconds":437}
+{"key":"L1:L3:2","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":76,"seconds":1}
+{"key":"L2:L4:2","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":94,"seconds":1}
+{"key":"L3:L5:2","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":82,"seconds":1}
+{"key":"L4:L6:2","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":72,"seconds":2}
+{"key":"L5:L7:2","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":56,"seconds":3}
+{"key":"L8:L10:1","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":159,"seconds":340}
+{"key":"L6:L8:2","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":64,"seconds":14}
+{"key":"L8:L9:2","white":"L8","black":"L9","result":"0-1","reason":"checkmate","plies":174,"seconds":224}
+{"key":"L5:L5-attacker:2","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":89,"seconds":2}
+{"key":"L5:L5-defender:2","white":"L5","black":"L5-defender","result":"0-1","reason":"checkmate","plies":110,"seconds":2}
+{"key":"L5:L5-positional:2","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":117,"seconds":3}
+{"key":"L7:L9:2","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":80,"seconds":71}
+{"key":"L5:L5-tactical:2","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":90,"seconds":3}
+{"key":"L5:L5-endgame:2","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":106,"seconds":3}
+{"key":"L5:L5-opening:2","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":170,"seconds":4}
+{"key":"L2:SF1320:2","white":"L2","black":"SF1320","result":"1-0","reason":"checkmate","plies":103,"seconds":11}
+{"key":"L3:SF1320:2","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":79,"seconds":9}
+{"key":"L4:SF1320:2","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":107,"seconds":12}
+{"key":"L3:SF1600:2","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":172,"seconds":18}
+{"key":"L5:SF1600:2","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":93,"seconds":10}
+{"key":"L4:SF1600:2","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":175,"seconds":18}
+{"key":"L4:SF1900:2","white":"L4","black":"SF1900","result":"1-0","reason":"checkmate","plies":107,"seconds":11}
+{"key":"L9:L10:2","white":"L9","black":"L10","result":"1/2-1/2","reason":"fifty-move rule","plies":234,"seconds":280}
+{"key":"L5:SF2200:2","white":"L5","black":"SF2200","result":"1-0","reason":"checkmate","plies":87,"seconds":10}
+{"key":"L5:SF1900:2","white":"L5","black":"SF1900","result":"0-1","reason":"checkmate","plies":262,"seconds":29}
+{"key":"L6:SF1900:2","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":141,"seconds":18}
+{"key":"L1:L2:3","white":"L2","black":"L1","result":"0-1","reason":"checkmate","plies":66,"seconds":1}
+{"key":"L2:L3:3","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":81,"seconds":1}
+{"key":"L3:L4:3","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":69,"seconds":1}
+{"key":"L4:L5:3","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":109,"seconds":2}
+{"key":"L6:SF2200:2","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":99,"seconds":12}
+{"key":"L5:L6:3","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":89,"seconds":4}
+{"key":"L7:SF2200:2","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":57,"seconds":12}
+{"key":"L6:L7:3","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":141,"seconds":12}
+{"key":"L7:L8:3","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":107,"seconds":34}
+{"key":"L1:L3:3","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":103,"seconds":1}
+{"key":"L2:L4:3","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":87,"seconds":2}
+{"key":"L3:L5:3","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":119,"seconds":3}
+{"key":"L4:L6:3","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":79,"seconds":2}
+{"key":"L5:L7:3","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":127,"seconds":6}
+{"key":"L6:L8:3","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":99,"seconds":28}
+{"key":"L8:L9:3","white":"L9","black":"L8","result":"1/2-1/2","reason":"fifty-move rule","plies":196,"seconds":77}
+{"key":"L8:L10:2","white":"L8","black":"L10","result":"0-1","reason":"checkmate","plies":106,"seconds":250}
+{"key":"L5:L5-attacker:3","white":"L5-attacker","black":"L5","result":"1-0","reason":"checkmate","plies":109,"seconds":2}
+{"key":"L5:L5-defender:3","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":91,"seconds":3}
+{"key":"L5:L5-positional:3","white":"L5-positional","black":"L5","result":"0-1","reason":"checkmate","plies":222,"seconds":4}
+{"key":"L5:L5-tactical:3","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":89,"seconds":3}
+{"key":"L5:L5-endgame:3","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":134,"seconds":3}
+{"key":"L5:L5-opening:3","white":"L5-opening","black":"L5","result":"1-0","reason":"checkmate","plies":95,"seconds":3}
+{"key":"L2:SF1320:3","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":85,"seconds":10}
+{"key":"L3:SF1320:3","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":106,"seconds":12}
+{"key":"L4:SF1320:3","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":84,"seconds":9}
+{"key":"L3:SF1600:3","white":"SF1600","black":"L3","result":"1/2-1/2","reason":"threefold repetition","plies":136,"seconds":15}
+{"key":"L4:SF1600:3","white":"SF1600","black":"L4","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L9:L10:3","white":"L10","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":69,"seconds":169}
+{"key":"L5:SF1600:3","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":58,"seconds":7}
+{"key":"L7:L9:3","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":117,"seconds":112}
+{"key":"L4:SF1900:3","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":91,"seconds":10}
+{"key":"L5:SF1900:3","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":108,"seconds":12}
+{"key":"L6:SF1900:3","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":106,"seconds":13}
+{"key":"L5:SF2200:3","white":"SF2200","black":"L5","result":"1-0","reason":"checkmate","plies":171,"seconds":21}
+{"key":"L1:L2:4","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":262,"seconds":6}
+{"key":"L6:SF2200:3","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":112,"seconds":21}
+{"key":"L2:L3:4","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":88,"seconds":3}
+{"key":"L3:L4:4","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":82,"seconds":6}
+{"key":"L4:L5:4","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":174,"seconds":13}
+{"key":"L7:SF2200:3","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":106,"seconds":40}
+{"key":"L5:L6:4","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":98,"seconds":19}
+{"key":"L6:L7:4","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":146,"seconds":32}
+{"key":"L7:L8:4","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":104,"seconds":63}
+{"key":"L1:L3:4","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":70,"seconds":3}
+{"key":"L2:L4:4","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":90,"seconds":3}
+{"key":"L3:L5:4","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":94,"seconds":3}
+{"key":"L4:L6:4","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":96,"seconds":11}
+{"key":"L5:L7:4","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":174,"seconds":18}
+{"key":"L6:L8:4","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":92,"seconds":34}
+{"key":"L7:L9:4","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":120,"seconds":105}
+{"key":"L8:L10:3","white":"L10","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":180,"seconds":468}
+{"key":"L5:L5-attacker:4","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":175,"seconds":4}
+{"key":"L5:L5-defender:4","white":"L5","black":"L5-defender","result":"0-1","reason":"checkmate","plies":210,"seconds":5}
+{"key":"L5:L5-positional:4","white":"L5","black":"L5-positional","result":"0-1","reason":"checkmate","plies":222,"seconds":5}
+{"key":"L5:L5-tactical:4","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":90,"seconds":4}
+{"key":"L5:L5-endgame:4","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":120,"seconds":3}
+{"key":"L5:L5-opening:4","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":136,"seconds":4}
+{"key":"L8:L9:4","white":"L8","black":"L9","result":"0-1","reason":"checkmate","plies":236,"seconds":346}
+{"key":"L3:SF1320:4","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":91,"seconds":9}
+{"key":"L2:SF1320:4","white":"L2","black":"SF1320","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":32}
+{"key":"L4:SF1320:4","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":107,"seconds":11}
+{"key":"L3:SF1600:4","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":62,"seconds":7}
+{"key":"L4:SF1600:4","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":61,"seconds":7}
+{"key":"L4:SF1900:4","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":134,"seconds":14}
+{"key":"L5:SF1600:4","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":201,"seconds":21}
+{"key":"L5:SF1900:4","white":"L5","black":"SF1900","result":"0-1","reason":"checkmate","plies":48,"seconds":6}
+{"key":"L6:SF1900:4","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":85,"seconds":10}
+{"key":"L5:SF2200:4","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":76,"seconds":9}
+{"key":"L7:SF2200:4","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":109,"seconds":14}
+{"key":"L1:L2:5","white":"L2","black":"L1","result":"0-1","reason":"checkmate","plies":116,"seconds":1}
+{"key":"L2:L3:5","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":47,"seconds":1}
+{"key":"L3:L4:5","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":97,"seconds":1}
+{"key":"L6:SF2200:4","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":193,"seconds":22}
+{"key":"L4:L5:5","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":141,"seconds":3}
+{"key":"L5:L6:5","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":151,"seconds":5}
+{"key":"L6:L7:5","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":91,"seconds":7}
+{"key":"L7:L8:5","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":117,"seconds":31}
+{"key":"L9:L10:4","white":"L9","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":138,"seconds":465}
+{"key":"L1:L3:5","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":79,"seconds":1}
+{"key":"L2:L4:5","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":161,"seconds":1}
+{"key":"L3:L5:5","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":101,"seconds":1}
+{"key":"L4:L6:5","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":101,"seconds":2}
+{"key":"L5:L7:5","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":87,"seconds":5}
+{"key":"L6:L8:5","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":111,"seconds":16}
+{"key":"L8:L10:4","white":"L8","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":106,"seconds":276}
+{"key":"L8:L9:5","white":"L9","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":103,"seconds":117}
+{"key":"L5:L5-attacker:5","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":174,"seconds":2}
+{"key":"L5:L5-defender:5","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":137,"seconds":2}
+{"key":"L5:L5-positional:5","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":179,"seconds":3}
+{"key":"L5:L5-tactical:5","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":163,"seconds":2}
+{"key":"L5:L5-endgame:5","white":"L5-endgame","black":"L5","result":"0-1","reason":"checkmate","plies":180,"seconds":5}
+{"key":"L5:L5-opening:5","white":"L5-opening","black":"L5","result":"0-1","reason":"checkmate","plies":102,"seconds":2}
+{"key":"L2:SF1320:5","white":"SF1320","black":"L2","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":31}
+{"key":"L3:SF1320:5","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":56,"seconds":6}
+{"key":"L7:L9:5","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":103,"seconds":91}
+{"key":"L4:SF1320:5","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":102,"seconds":11}
+{"key":"L3:SF1600:5","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L4:SF1600:5","white":"SF1600","black":"L4","result":"1/2-1/2","reason":"threefold repetition","plies":88,"seconds":10}
+{"key":"L5:SF1600:5","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":100,"seconds":11}
+{"key":"L4:SF1900:5","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":65,"seconds":7}
+{"key":"L5:SF1900:5","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":112,"seconds":13}
+{"key":"L6:SF1900:5","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":140,"seconds":17}
+{"key":"L5:SF2200:5","white":"SF2200","black":"L5","result":"1-0","reason":"checkmate","plies":149,"seconds":17}
+{"key":"L6:SF2200:5","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":142,"seconds":16}
+{"key":"L1:L2:6","white":"L1","black":"L2","result":"1-0","reason":"checkmate","plies":113,"seconds":1}
+{"key":"L2:L3:6","white":"L2","black":"L3","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":2}
+{"key":"L3:L4:6","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":82,"seconds":1}
+{"key":"L4:L5:6","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":84,"seconds":1}
+{"key":"L5:L6:6","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":68,"seconds":2}
+{"key":"L7:SF2200:5","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":90,"seconds":14}
+{"key":"L6:L7:6","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":124,"seconds":8}
+{"key":"L7:L8:6","white":"L7","black":"L8","result":"1/2-1/2","reason":"insufficient material","plies":175,"seconds":47}
+{"key":"L8:L10:5","white":"L10","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":108,"seconds":265}
+{"key":"L1:L3:6","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":126,"seconds":1}
+{"key":"L2:L4:6","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":54,"seconds":1}
+{"key":"L3:L5:6","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":80,"seconds":1}
+{"key":"L4:L6:6","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":192,"seconds":3}
+{"key":"L5:L7:6","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":82,"seconds":4}
+{"key":"L8:L9:6","white":"L8","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":117,"seconds":127}
+{"key":"L6:L8:6","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":108,"seconds":20}
+{"key":"L9:L10:5","white":"L10","black":"L9","result":"1/2-1/2","reason":"fifty-move rule","plies":266,"seconds":421}
+{"key":"L5:L5-attacker:6","white":"L5","black":"L5-attacker","result":"0-1","reason":"checkmate","plies":62,"seconds":4}
+{"key":"L5:L5-defender:6","white":"L5","black":"L5-defender","result":"0-1","reason":"checkmate","plies":130,"seconds":8}
+{"key":"L5:L5-positional:6","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":151,"seconds":7}
+{"key":"L5:L5-tactical:6","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":82,"seconds":5}
+{"key":"L5:L5-endgame:6","white":"L5","black":"L5-endgame","result":"1/2-1/2","reason":"threefold repetition","plies":217,"seconds":11}
+{"key":"L5:L5-opening:6","white":"L5","black":"L5-opening","result":"1/2-1/2","reason":"fifty-move rule","plies":283,"seconds":13}
+{"key":"L7:L9:6","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":112,"seconds":133}
+{"key":"L3:SF1320:6","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L2:SF1320:6","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":188,"seconds":21}
+{"key":"L4:SF1320:6","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":53,"seconds":6}
+{"key":"L3:SF1600:6","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":82,"seconds":10}
+{"key":"L5:SF1600:6","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":85,"seconds":12}
+{"key":"L4:SF1600:6","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":147,"seconds":18}
+{"key":"L4:SF1900:6","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":102,"seconds":13}
+{"key":"L6:SF1900:6","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":103,"seconds":17}
+{"key":"L5:SF1900:6","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":247,"seconds":32}
+{"key":"L6:SF2200:6","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":149,"seconds":20}
+{"key":"L5:SF2200:6","white":"L5","black":"SF2200","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":36}
+{"key":"L1:L2:7","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":61,"seconds":2}
+{"key":"L2:L3:7","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":101,"seconds":2}
+{"key":"L7:SF2200:6","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":111,"seconds":21}
+{"key":"L3:L4:7","white":"L4","black":"L3","result":"0-1","reason":"checkmate","plies":188,"seconds":6}
+{"key":"L4:L5:7","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":61,"seconds":3}
+{"key":"L5:L6:7","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":207,"seconds":7}
+{"key":"L6:L7:7","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":129,"seconds":22}
+{"key":"L7:L8:7","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":79,"seconds":27}
+{"key":"L8:L9:7","white":"L9","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":48,"seconds":67}
+{"key":"L1:L3:7","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":63,"seconds":2}
+{"key":"L2:L4:7","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":69,"seconds":2}
+{"key":"L3:L5:7","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":113,"seconds":2}
+{"key":"L4:L6:7","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":43,"seconds":2}
+{"key":"L5:L7:7","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":83,"seconds":4}
+{"key":"L9:L10:6","white":"L9","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":223,"seconds":455}
+{"key":"L6:L8:7","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":87,"seconds":32}
+{"key":"L8:L10:6","white":"L8","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":177,"seconds":449}
+{"key":"L5:L5-attacker:7","white":"L5-attacker","black":"L5","result":"1-0","reason":"checkmate","plies":133,"seconds":4}
+{"key":"L5:L5-defender:7","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":97,"seconds":3}
+{"key":"L5:L5-positional:7","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":239,"seconds":4}
+{"key":"L5:L5-tactical:7","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":137,"seconds":4}
+{"key":"L5:L5-endgame:7","white":"L5-endgame","black":"L5","result":"0-1","reason":"checkmate","plies":128,"seconds":4}
+{"key":"L5:L5-opening:7","white":"L5-opening","black":"L5","result":"1-0","reason":"checkmate","plies":39,"seconds":3}
+{"key":"L7:L9:7","white":"L9","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":95,"seconds":111}
+{"key":"L2:SF1320:7","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":55,"seconds":7}
+{"key":"L4:SF1320:7","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":68,"seconds":8}
+{"key":"L3:SF1320:7","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":130,"seconds":15}
+{"key":"L4:SF1600:7","white":"SF1600","black":"L4","result":"1-0","reason":"checkmate","plies":47,"seconds":6}
+{"key":"L3:SF1600:7","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":77,"seconds":9}
+{"key":"L5:SF1600:7","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":88,"seconds":10}
+{"key":"L4:SF1900:7","white":"SF1900","black":"L4","result":"0-1","reason":"checkmate","plies":122,"seconds":13}
+{"key":"L6:SF1900:7","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":114,"seconds":14}
+{"key":"L5:SF1900:7","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":246,"seconds":27}
+{"key":"L6:SF2200:7","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":116,"seconds":14}
+{"key":"L5:SF2200:7","white":"SF2200","black":"L5","result":"0-1","reason":"checkmate","plies":192,"seconds":22}
+{"key":"L1:L2:8","white":"L1","black":"L2","result":"1-0","reason":"checkmate","plies":105,"seconds":2}
+{"key":"L2:L3:8","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":126,"seconds":2}
+{"key":"L3:L4:8","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":48,"seconds":1}
+{"key":"L4:L5:8","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":96,"seconds":2}
+{"key":"L5:L6:8","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":116,"seconds":3}
+{"key":"L7:SF2200:7","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":100,"seconds":16}
+{"key":"L6:L7:8","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":140,"seconds":11}
+{"key":"L7:L8:8","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":100,"seconds":19}
+{"key":"L9:L10:7","white":"L10","black":"L9","result":"1-0","reason":"checkmate","plies":133,"seconds":390}
+{"key":"L1:L3:8","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":66,"seconds":1}
+{"key":"L2:L4:8","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":168,"seconds":1}
+{"key":"L3:L5:8","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":124,"seconds":1}
+{"key":"L4:L6:8","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":68,"seconds":2}
+{"key":"L5:L7:8","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":64,"seconds":3}
+{"key":"L6:L8:8","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":104,"seconds":14}
+{"key":"L8:L9:8","white":"L8","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":115,"seconds":121}
+{"key":"L7:L9:8","white":"L7","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":78,"seconds":55}
+{"key":"L5:L5-attacker:8","white":"L5","black":"L5-attacker","result":"0-1","reason":"checkmate","plies":108,"seconds":2}
+{"key":"L5:L5-defender:8","white":"L5","black":"L5-defender","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":4}
+{"key":"L5:L5-positional:8","white":"L5","black":"L5-positional","result":"0-1","reason":"checkmate","plies":104,"seconds":2}
+{"key":"L8:L10:7","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":153,"seconds":377}
+{"key":"L5:L5-tactical:8","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":162,"seconds":3}
+{"key":"L5:L5-endgame:8","white":"L5","black":"L5-endgame","result":"1/2-1/2","reason":"threefold repetition","plies":75,"seconds":2}
+{"key":"L5:L5-opening:8","white":"L5","black":"L5-opening","result":"1-0","reason":"checkmate","plies":119,"seconds":3}
+{"key":"L2:SF1320:8","white":"L2","black":"SF1320","result":"1-0","reason":"checkmate","plies":49,"seconds":6}
+{"key":"L3:SF1320:8","white":"L3","black":"SF1320","result":"0-1","reason":"checkmate","plies":98,"seconds":10}
+{"key":"L4:SF1320:8","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":83,"seconds":9}
+{"key":"L3:SF1600:8","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":108,"seconds":11}
+{"key":"L4:SF1600:8","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":107,"seconds":11}
+{"key":"L5:SF1600:8","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":61,"seconds":7}
+{"key":"L4:SF1900:8","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":118,"seconds":13}
+{"key":"L5:SF1900:8","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":103,"seconds":11}
+{"key":"L5:SF2200:8","white":"L5","black":"SF2200","result":"1/2-1/2","reason":"threefold repetition","plies":73,"seconds":8}
+{"key":"L6:SF1900:8","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":111,"seconds":12}
+{"key":"L7:SF2200:8","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":93,"seconds":12}
+{"key":"L6:SF2200:8","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":111,"seconds":13}
+{"key":"L1:L2:9","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":75,"seconds":1}
+{"key":"L2:L3:9","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":67,"seconds":1}
+{"key":"L3:L4:9","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":59,"seconds":1}
+{"key":"L4:L5:9","white":"L5","black":"L4","result":"0-1","reason":"checkmate","plies":196,"seconds":2}
+{"key":"L5:L6:9","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":73,"seconds":2}
+{"key":"L6:L7:9","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":105,"seconds":5}
+{"key":"L7:L8:9","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":81,"seconds":16}
+{"key":"L9:L10:8","white":"L9","black":"L10","result":"1/2-1/2","reason":"insufficient material","plies":120,"seconds":289}
+{"key":"L1:L3:9","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":73,"seconds":1}
+{"key":"L2:L4:9","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":103,"seconds":1}
+{"key":"L3:L5:9","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":71,"seconds":1}
+{"key":"L4:L6:9","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":95,"seconds":2}
+{"key":"L5:L7:9","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":63,"seconds":3}
+{"key":"L6:L8:9","white":"L8","black":"L6","result":"1/2-1/2","reason":"threefold repetition","plies":101,"seconds":19}
+{"key":"L7:L9:9","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":101,"seconds":72}
+{"key":"L8:L9:9","white":"L9","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":138,"seconds":160}
+{"key":"L5:L5-attacker:9","white":"L5-attacker","black":"L5","result":"1/2-1/2","reason":"fifty-move rule","plies":255,"seconds":4}
+{"key":"L5:L5-defender:9","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":77,"seconds":2}
+{"key":"L5:L5-positional:9","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":85,"seconds":2}
+{"key":"L5:L5-tactical:9","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":115,"seconds":3}
+{"key":"L5:L5-endgame:9","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":93,"seconds":3}
+{"key":"L5:L5-opening:9","white":"L5-opening","black":"L5","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":4}
+{"key":"L2:SF1320:9","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L3:SF1320:9","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":66,"seconds":7}
+{"key":"L4:SF1320:9","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":76,"seconds":8}
+{"key":"L8:L10:8","white":"L8","black":"L10","result":"1/2-1/2","reason":"insufficient material","plies":196,"seconds":333}
+{"key":"L3:SF1600:9","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":69,"seconds":7}
+{"key":"L4:SF1600:9","white":"SF1600","black":"L4","result":"0-1","reason":"checkmate","plies":126,"seconds":13}
+{"key":"L5:SF1600:9","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":84,"seconds":9}
+{"key":"L4:SF1900:9","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":87,"seconds":10}
+{"key":"L5:SF1900:9","white":"SF1900","black":"L5","result":"1-0","reason":"checkmate","plies":111,"seconds":11}
+{"key":"L6:SF1900:9","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":82,"seconds":10}
+{"key":"L6:SF2200:9","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":94,"seconds":11}
+{"key":"L5:SF2200:9","white":"SF2200","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":164,"seconds":18}
+{"key":"L1:L2:10","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":96,"seconds":1}
+{"key":"L2:L3:10","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":100,"seconds":1}
+{"key":"L3:L4:10","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":44,"seconds":1}
+{"key":"L4:L5:10","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":48,"seconds":1}
+{"key":"L5:L6:10","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":94,"seconds":3}
+{"key":"L7:SF2200:9","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":114,"seconds":17}
+{"key":"L6:L7:10","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":100,"seconds":9}
+{"key":"L7:L8:10","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":214,"seconds":54}
+{"key":"L9:L10:9","white":"L10","black":"L9","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":426}
+{"key":"L1:L3:10","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":148,"seconds":1}
+{"key":"L2:L4:10","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":40,"seconds":1}
+{"key":"L3:L5:10","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":52,"seconds":1}
+{"key":"L8:L10:9","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":129,"seconds":290}
+{"key":"L4:L6:10","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":96,"seconds":3}
+{"key":"L5:L7:10","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":94,"seconds":3}
+{"key":"L8:L9:10","white":"L8","black":"L9","result":"0-1","reason":"checkmate","plies":158,"seconds":197}
+{"key":"L6:L8:10","white":"L6","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":85,"seconds":20}
+{"key":"L5:L5-attacker:10","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":287,"seconds":4}
+{"key":"L5:L5-defender:10","white":"L5","black":"L5-defender","result":"1-0","reason":"checkmate","plies":117,"seconds":2}
+{"key":"L5:L5-positional:10","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":87,"seconds":3}
+{"key":"L5:L5-tactical:10","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":240,"seconds":6}
+{"key":"L5:L5-endgame:10","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":188,"seconds":6}
+{"key":"L5:L5-opening:10","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":84,"seconds":2}
+{"key":"L2:SF1320:10","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":102,"seconds":11}
+{"key":"L3:SF1320:10","white":"L3","black":"SF1320","result":"1/2-1/2","reason":"threefold repetition","plies":133,"seconds":14}
+{"key":"L4:SF1320:10","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":101,"seconds":11}
+{"key":"L3:SF1600:10","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":92,"seconds":10}
+{"key":"L4:SF1600:10","white":"L4","black":"SF1600","result":"0-1","reason":"checkmate","plies":76,"seconds":9}
+{"key":"L7:L9:10","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":116,"seconds":96}
+{"key":"L5:SF1600:10","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":111,"seconds":12}
+{"key":"L5:SF1900:10","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":49,"seconds":6}
+{"key":"L4:SF1900:10","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":182,"seconds":19}
+{"key":"L6:SF1900:10","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":107,"seconds":13}
+{"key":"L5:SF2200:10","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":134,"seconds":14}
+{"key":"L6:SF2200:10","white":"L6","black":"SF2200","result":"1/2-1/2","reason":"threefold repetition","plies":99,"seconds":12}
+{"key":"L1:L2:11","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":97,"seconds":1}
+{"key":"L2:L3:11","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":55,"seconds":1}
+{"key":"L3:L4:11","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":115,"seconds":1}
+{"key":"L7:SF2200:10","white":"L7","black":"SF2200","result":"1/2-1/2","reason":"threefold repetition","plies":74,"seconds":13}
+{"key":"L4:L5:11","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":89,"seconds":2}
+{"key":"L5:L6:11","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":107,"seconds":3}
+{"key":"L6:L7:11","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":131,"seconds":10}
+{"key":"L7:L8:11","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":127,"seconds":32}
+{"key":"L8:L9:11","white":"L9","black":"L8","result":"1/2-1/2","reason":"stalemate","plies":169,"seconds":243}
+{"key":"L1:L3:11","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":105,"seconds":2}
+{"key":"L2:L4:11","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":45,"seconds":2}
+{"key":"L3:L5:11","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":101,"seconds":3}
+{"key":"L4:L6:11","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":89,"seconds":5}
+{"key":"L9:L10:10","white":"L9","black":"L10","result":"0-1","reason":"checkmate","plies":170,"seconds":538}
+{"key":"L5:L7:11","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":113,"seconds":10}
+{"key":"L6:L8:11","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":85,"seconds":27}
+{"key":"L8:L10:10","white":"L8","black":"L10","result":"0-1","reason":"checkmate","plies":192,"seconds":491}
+{"key":"L5:L5-attacker:11","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":106,"seconds":4}
+{"key":"L5:L5-defender:11","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":89,"seconds":3}
+{"key":"L5:L5-positional:11","white":"L5-positional","black":"L5","result":"0-1","reason":"checkmate","plies":96,"seconds":6}
+{"key":"L5:L5-tactical:11","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":55,"seconds":5}
+{"key":"L5:L5-endgame:11","white":"L5-endgame","black":"L5","result":"1-0","reason":"checkmate","plies":109,"seconds":2}
+{"key":"L5:L5-opening:11","white":"L5-opening","black":"L5","result":"1-0","reason":"checkmate","plies":91,"seconds":4}
+{"key":"L2:SF1320:11","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":175,"seconds":16}
+{"key":"L7:L9:11","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":125,"seconds":138}
+{"key":"L4:SF1320:11","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":88,"seconds":10}
+{"key":"L3:SF1320:11","white":"SF1320","black":"L3","result":"1-0","reason":"checkmate","plies":179,"seconds":19}
+{"key":"L3:SF1600:11","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":89,"seconds":10}
+{"key":"L4:SF1600:11","white":"SF1600","black":"L4","result":"1/2-1/2","reason":"threefold repetition","plies":125,"seconds":14}
+{"key":"L5:SF1600:11","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":90,"seconds":10}
+{"key":"L4:SF1900:11","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L6:SF1900:11","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":62,"seconds":7}
+{"key":"L5:SF1900:11","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":184,"seconds":19}
+{"key":"L6:SF2200:11","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":102,"seconds":11}
+{"key":"L7:SF2200:11","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":82,"seconds":11}
+{"key":"L1:L2:12","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":72,"seconds":1}
+{"key":"L2:L3:12","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":84,"seconds":1}
+{"key":"L5:SF2200:11","white":"SF2200","black":"L5","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":32}
+{"key":"L3:L4:12","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":126,"seconds":1}
+{"key":"L4:L5:12","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":120,"seconds":2}
+{"key":"L5:L6:12","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":126,"seconds":3}
+{"key":"L6:L7:12","white":"L6","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":95,"seconds":7}
+{"key":"L7:L8:12","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":126,"seconds":28}
+{"key":"L9:L10:11","white":"L10","black":"L9","result":"1/2-1/2","reason":"insufficient material","plies":264,"seconds":536}
+{"key":"L1:L3:12","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":144,"seconds":1}
+{"key":"L2:L4:12","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":56,"seconds":1}
+{"key":"L3:L5:12","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":70,"seconds":1}
+{"key":"L4:L6:12","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":70,"seconds":1}
+{"key":"L5:L7:12","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":164,"seconds":7}
+{"key":"L8:L10:11","white":"L10","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":122,"seconds":303}
+{"key":"L6:L8:12","white":"L6","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":101,"seconds":20}
+{"key":"L8:L9:12","white":"L8","black":"L9","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":139}
+{"key":"L5:L5-attacker:12","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":137,"seconds":2}
+{"key":"L5:L5-defender:12","white":"L5","black":"L5-defender","result":"0-1","reason":"checkmate","plies":74,"seconds":1}
+{"key":"L5:L5-positional:12","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":75,"seconds":2}
+{"key":"L5:L5-tactical:12","white":"L5","black":"L5-tactical","result":"1/2-1/2","reason":"threefold repetition","plies":185,"seconds":4}
+{"key":"L5:L5-endgame:12","white":"L5","black":"L5-endgame","result":"1-0","reason":"checkmate","plies":213,"seconds":5}
+{"key":"L5:L5-opening:12","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":138,"seconds":3}
+{"key":"L2:SF1320:12","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":128,"seconds":13}
+{"key":"L7:L9:12","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":84,"seconds":68}
+{"key":"L3:SF1320:12","white":"L3","black":"SF1320","result":"0-1","reason":"checkmate","plies":62,"seconds":6}
+{"key":"L4:SF1320:12","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":79,"seconds":8}
+{"key":"L3:SF1600:12","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":64,"seconds":7}
+{"key":"L4:SF1600:12","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":49,"seconds":5}
+{"key":"L5:SF1600:12","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":75,"seconds":8}
+{"key":"L4:SF1900:12","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":80,"seconds":9}
+{"key":"L6:SF1900:12","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":107,"seconds":12}
+{"key":"L5:SF2200:12","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":112,"seconds":12}
+{"key":"L5:SF1900:12","white":"L5","black":"SF1900","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":33}
+{"key":"L6:SF2200:12","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":157,"seconds":18}
+{"key":"L7:SF2200:12","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":95,"seconds":12}
+{"key":"L1:L2:13","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":87,"seconds":1}
+{"key":"L2:L3:13","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":127,"seconds":2}
+{"key":"L3:L4:13","white":"L4","black":"L3","result":"0-1","reason":"checkmate","plies":222,"seconds":2}
+{"key":"L4:L5:13","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":101,"seconds":2}
+{"key":"L5:L6:13","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":217,"seconds":4}
+{"key":"L6:L7:13","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":59,"seconds":4}
+{"key":"L7:L8:13","white":"L8","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":120,"seconds":29}
+{"key":"L8:L10:12","white":"L8","black":"L10","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":201}
+{"key":"L1:L3:13","white":"L3","black":"L1","result":"1/2-1/2","reason":"threefold repetition","plies":256,"seconds":2}
+{"key":"L2:L4:13","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":125,"seconds":1}
+{"key":"L3:L5:13","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":61,"seconds":1}
+{"key":"L4:L6:13","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":55,"seconds":1}
+{"key":"L8:L9:13","white":"L9","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":72,"seconds":72}
+{"key":"L5:L7:13","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":73,"seconds":3}
+{"key":"L6:L8:13","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":81,"seconds":12}
+{"key":"L7:L9:13","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":91,"seconds":73}
+{"key":"L5:L5-attacker:13","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":100,"seconds":2}
+{"key":"L5:L5-defender:13","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":235,"seconds":3}
+{"key":"L5:L5-positional:13","white":"L5-positional","black":"L5","result":"0-1","reason":"checkmate","plies":222,"seconds":3}
+{"key":"L5:L5-tactical:13","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":173,"seconds":4}
+{"key":"L5:L5-endgame:13","white":"L5-endgame","black":"L5","result":"1-0","reason":"checkmate","plies":77,"seconds":1}
+{"key":"L5:L5-opening:13","white":"L5-opening","black":"L5","result":"1-0","reason":"checkmate","plies":73,"seconds":3}
+{"key":"L2:SF1320:13","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":85,"seconds":9}
+{"key":"L9:L10:12","white":"L9","black":"L10","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":398}
+{"key":"L3:SF1320:13","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":58,"seconds":6}
+{"key":"L3:SF1600:13","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":87,"seconds":10}
+{"key":"L4:SF1320:13","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":114,"seconds":13}
+{"key":"L5:SF1600:13","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":84,"seconds":9}
+{"key":"L4:SF1600:13","white":"SF1600","black":"L4","result":"0-1","reason":"checkmate","plies":190,"seconds":20}
+{"key":"L4:SF1900:13","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":85,"seconds":9}
+{"key":"L6:SF1900:13","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":48,"seconds":6}
+{"key":"L5:SF1900:13","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":140,"seconds":15}
+{"key":"L5:SF2200:13","white":"SF2200","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":85,"seconds":10}
+{"key":"L6:SF2200:13","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":140,"seconds":16}
+{"key":"L1:L2:14","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":62,"seconds":1}
+{"key":"L2:L3:14","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":68,"seconds":1}
+{"key":"L3:L4:14","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":178,"seconds":2}
+{"key":"L4:L5:14","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":98,"seconds":1}
+{"key":"L5:L6:14","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":100,"seconds":2}
+{"key":"L6:L7:14","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":128,"seconds":7}
+{"key":"L7:SF2200:13","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":248,"seconds":34}
+{"key":"L7:L8:14","white":"L7","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":174,"seconds":25}
+{"key":"L8:L9:14","white":"L8","black":"L9","result":"1/2-1/2","reason":"stalemate","plies":151,"seconds":92}
+{"key":"L1:L3:14","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":98,"seconds":1}
+{"key":"L2:L4:14","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":88,"seconds":1}
+{"key":"L3:L5:14","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":112,"seconds":1}
+{"key":"L4:L6:14","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":56,"seconds":1}
+{"key":"L5:L7:14","white":"L5","black":"L7","result":"1/2-1/2","reason":"insufficient material","plies":172,"seconds":11}
+{"key":"L9:L10:13","white":"L10","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":203,"seconds":347}
+{"key":"L6:L8:14","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":74,"seconds":19}
+{"key":"L8:L10:13","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":173,"seconds":350}
+{"key":"L5:L5-attacker:14","white":"L5","black":"L5-attacker","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":4}
+{"key":"L5:L5-defender:14","white":"L5","black":"L5-defender","result":"1/2-1/2","reason":"threefold repetition","plies":151,"seconds":2}
+{"key":"L5:L5-positional:14","white":"L5","black":"L5-positional","result":"1/2-1/2","reason":"threefold repetition","plies":129,"seconds":2}
+{"key":"L5:L5-tactical:14","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":154,"seconds":3}
+{"key":"L5:L5-endgame:14","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":198,"seconds":7}
+{"key":"L5:L5-opening:14","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":154,"seconds":3}
+{"key":"L2:SF1320:14","white":"L2","black":"SF1320","result":"1-0","reason":"checkmate","plies":71,"seconds":7}
+{"key":"L7:L9:14","white":"L7","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":103,"seconds":87}
+{"key":"L4:SF1320:14","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":67,"seconds":7}
+{"key":"L3:SF1320:14","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":133,"seconds":14}
+{"key":"L3:SF1600:14","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":92,"seconds":9}
+{"key":"L4:SF1600:14","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":109,"seconds":12}
+{"key":"L4:SF1900:14","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":68,"seconds":7}
+{"key":"L5:SF1600:14","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":203,"seconds":21}
+{"key":"L5:SF1900:14","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":73,"seconds":8}
+{"key":"L6:SF1900:14","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":73,"seconds":8}
+{"key":"L5:SF2200:14","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":162,"seconds":16}
+{"key":"L7:SF2200:14","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":71,"seconds":9}
+{"key":"L1:L2:15","white":"L2","black":"L1","result":"0-1","reason":"checkmate","plies":64,"seconds":1}
+{"key":"L2:L3:15","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":113,"seconds":1}
+{"key":"L6:SF2200:14","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":197,"seconds":22}
+{"key":"L3:L4:15","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":127,"seconds":1}
+{"key":"L4:L5:15","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":91,"seconds":2}
+{"key":"L5:L6:15","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":69,"seconds":2}
+{"key":"L6:L7:15","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":101,"seconds":6}
+{"key":"L7:L8:15","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":127,"seconds":14}
+{"key":"L9:L10:14","white":"L9","black":"L10","result":"1/2-1/2","reason":"insufficient material","plies":171,"seconds":313}
+{"key":"L1:L3:15","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":93,"seconds":1}
+{"key":"L2:L4:15","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":77,"seconds":1}
+{"key":"L3:L5:15","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":109,"seconds":2}
+{"key":"L4:L6:15","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":127,"seconds":2}
+{"key":"L5:L7:15","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":83,"seconds":6}
+{"key":"L6:L8:15","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":75,"seconds":14}
+{"key":"L8:L10:14","white":"L8","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":241,"seconds":231}
+{"key":"L9:L10:15","white":"L10","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":44,"seconds":120}
+{"key":"L5:L5-attacker:15","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":166,"seconds":2}
+{"key":"L5:L5-defender:15","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":135,"seconds":2}
+{"key":"L5:L5-positional:15","white":"L5-positional","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":190,"seconds":2}
+{"key":"L5:L5-tactical:15","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":77,"seconds":2}
+{"key":"L8:L9:15","white":"L9","black":"L8","result":"1-0","reason":"checkmate","plies":133,"seconds":141}
+{"key":"L5:L5-opening:15","white":"L5-opening","black":"L5","result":"0-1","reason":"checkmate","plies":170,"seconds":4}
+{"key":"L5:L5-endgame:15","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"insufficient material","plies":217,"seconds":9}
+{"key":"L7:L9:15","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":91,"seconds":73}
+{"key":"L2:SF1320:15","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":85,"seconds":9}
+{"key":"L3:SF1320:15","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":76,"seconds":8}
+{"key":"L4:SF1320:15","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":98,"seconds":10}
+{"key":"L4:SF1600:15","white":"SF1600","black":"L4","result":"0-1","reason":"checkmate","plies":62,"seconds":7}
+{"key":"L3:SF1600:15","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":117,"seconds":13}
+{"key":"L5:SF1600:15","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":86,"seconds":9}
+{"key":"L4:SF1900:15","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":85,"seconds":9}
+{"key":"L5:SF1900:15","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":104,"seconds":11}
+{"key":"L6:SF1900:15","white":"SF1900","black":"L6","result":"1-0","reason":"checkmate","plies":105,"seconds":12}
+{"key":"L5:SF2200:15","white":"SF2200","black":"L5","result":"0-1","reason":"checkmate","plies":146,"seconds":16}
+{"key":"L1:L2:16","white":"L1","black":"L2","result":"1/2-1/2","reason":"threefold repetition","plies":118,"seconds":1}
+{"key":"L2:L3:16","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":58,"seconds":1}
+{"key":"L6:SF2200:15","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":94,"seconds":12}
+{"key":"L3:L4:16","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":100,"seconds":1}
+{"key":"L4:L5:16","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":98,"seconds":2}
+{"key":"L5:L6:16","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":110,"seconds":2}
+{"key":"L7:SF2200:15","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":102,"seconds":15}
+{"key":"L6:L7:16","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":100,"seconds":10}
+{"key":"L7:L8:16","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":144,"seconds":38}
+{"key":"L1:L3:16","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":64,"seconds":1}
+{"key":"L2:L4:16","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":72,"seconds":1}
+{"key":"L3:L5:16","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":68,"seconds":1}
+{"key":"L4:L6:16","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":82,"seconds":2}
+{"key":"L5:L7:16","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":94,"seconds":5}
+{"key":"L6:L8:16","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":134,"seconds":22}
+{"key":"L8:L10:15","white":"L10","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":85,"seconds":203}
+{"key":"L8:L9:16","white":"L8","black":"L9","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":103}
+{"key":"L5:L5-attacker:16","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":123,"seconds":2}
+{"key":"L5:L5-defender:16","white":"L5","black":"L5-defender","result":"1-0","reason":"checkmate","plies":137,"seconds":2}
+{"key":"L5:L5-positional:16","white":"L5","black":"L5-positional","result":"1/2-1/2","reason":"insufficient material","plies":164,"seconds":3}
+{"key":"L5:L5-tactical:16","white":"L5","black":"L5-tactical","result":"1-0","reason":"checkmate","plies":165,"seconds":3}
+{"key":"L5:L5-endgame:16","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":168,"seconds":9}
+{"key":"L5:L5-opening:16","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":142,"seconds":2}
+{"key":"L2:SF1320:16","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":114,"seconds":12}
+{"key":"L3:SF1320:16","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":79,"seconds":8}
+{"key":"L4:SF1320:16","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":77,"seconds":8}
+{"key":"L3:SF1600:16","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":98,"seconds":11}
+{"key":"L4:SF1600:16","white":"L4","black":"SF1600","result":"0-1","reason":"checkmate","plies":124,"seconds":13}
+{"key":"L5:SF1600:16","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":73,"seconds":8}
+{"key":"L7:L9:16","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":158,"seconds":138}
+{"key":"L4:SF1900:16","white":"L4","black":"SF1900","result":"1/2-1/2","reason":"stalemate","plies":204,"seconds":22}
+{"key":"L5:SF1900:16","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":97,"seconds":11}
+{"key":"L6:SF1900:16","white":"L6","black":"SF1900","result":"1/2-1/2","reason":"threefold repetition","plies":70,"seconds":8}
+{"key":"L9:L10:16","white":"L9","black":"L10","result":"1/2-1/2","reason":"insufficient material","plies":134,"seconds":219}
+{"key":"L6:SF2200:16","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":97,"seconds":11}
+{"key":"L1:L2:17","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":135,"seconds":1}
+{"key":"L2:L3:17","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":145,"seconds":1}
+{"key":"L3:L4:17","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":95,"seconds":1}
+{"key":"L4:L5:17","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":105,"seconds":2}
+{"key":"L5:SF2200:16","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":168,"seconds":18}
+{"key":"L5:L6:17","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":111,"seconds":3}
+{"key":"L7:SF2200:16","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":67,"seconds":11}
+{"key":"L6:L7:17","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":87,"seconds":6}
+{"key":"L7:L8:17","white":"L8","black":"L7","result":"1-0","reason":"checkmate","plies":161,"seconds":30}
+{"key":"L1:L3:17","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":93,"seconds":1}
+{"key":"L2:L4:17","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":57,"seconds":1}
+{"key":"L3:L5:17","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":93,"seconds":1}
+{"key":"L4:L6:17","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":71,"seconds":1}
+{"key":"L5:L7:17","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":83,"seconds":5}
+{"key":"L6:L8:17","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":57,"seconds":9}
+{"key":"L8:L10:16","white":"L8","black":"L10","result":"0-1","reason":"checkmate","plies":100,"seconds":224}
+{"key":"L8:L9:17","white":"L9","black":"L8","result":"1-0","reason":"checkmate","plies":115,"seconds":99}
+{"key":"L5:L5-attacker:17","white":"L5-attacker","black":"L5","result":"1-0","reason":"checkmate","plies":79,"seconds":2}
+{"key":"L5:L5-defender:17","white":"L5-defender","black":"L5","result":"0-1","reason":"checkmate","plies":268,"seconds":4}
+{"key":"L5:L5-positional:17","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":105,"seconds":2}
+{"key":"L5:L5-tactical:17","white":"L5-tactical","black":"L5","result":"0-1","reason":"checkmate","plies":88,"seconds":2}
+{"key":"L5:L5-endgame:17","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"fifty-move rule","plies":231,"seconds":15}
+{"key":"L5:L5-opening:17","white":"L5-opening","black":"L5","result":"1-0","reason":"checkmate","plies":259,"seconds":3}
+{"key":"L2:SF1320:17","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":93,"seconds":10}
+{"key":"L3:SF1320:17","white":"SF1320","black":"L3","result":"1-0","reason":"checkmate","plies":53,"seconds":6}
+{"key":"L7:L9:17","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":103,"seconds":99}
+{"key":"L4:SF1320:17","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":42,"seconds":4}
+{"key":"L3:SF1600:17","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":73,"seconds":8}
+{"key":"L4:SF1600:17","white":"SF1600","black":"L4","result":"1-0","reason":"checkmate","plies":147,"seconds":16}
+{"key":"L5:SF1600:17","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":108,"seconds":12}
+{"key":"L4:SF1900:17","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":99,"seconds":10}
+{"key":"L6:SF1900:17","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":54,"seconds":7}
+{"key":"L5:SF1900:17","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":202,"seconds":21}
+{"key":"L5:SF2200:17","white":"SF2200","black":"L5","result":"1-0","reason":"checkmate","plies":81,"seconds":9}
+{"key":"L6:SF2200:17","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":90,"seconds":11}
+{"key":"L1:L2:18","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":94,"seconds":1}
+{"key":"L2:L3:18","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":88,"seconds":1}
+{"key":"L7:SF2200:17","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":72,"seconds":10}
+{"key":"L3:L4:18","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":94,"seconds":1}
+{"key":"L4:L5:18","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":166,"seconds":2}
+{"key":"L5:L6:18","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":216,"seconds":5}
+{"key":"L6:L7:18","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":108,"seconds":6}
+{"key":"L7:L8:18","white":"L7","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":144,"seconds":26}
+{"key":"L9:L10:17","white":"L10","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":193,"seconds":322}
+{"key":"L1:L3:18","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":38,"seconds":1}
+{"key":"L2:L4:18","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":50,"seconds":1}
+{"key":"L3:L5:18","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":94,"seconds":1}
+{"key":"L4:L6:18","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":48,"seconds":1}
+{"key":"L5:L7:18","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":138,"seconds":7}
+{"key":"L6:L8:18","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":76,"seconds":16}
+{"key":"L8:L10:17","white":"L10","black":"L8","result":"1/2-1/2","reason":"insufficient material","plies":232,"seconds":278}
+{"key":"L8:L9:18","white":"L8","black":"L9","result":"0-1","reason":"checkmate","plies":154,"seconds":155}
+{"key":"L5:L5-attacker:18","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":199,"seconds":2}
+{"key":"L5:L5-defender:18","white":"L5","black":"L5-defender","result":"1-0","reason":"checkmate","plies":133,"seconds":2}
+{"key":"L5:L5-positional:18","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":79,"seconds":1}
+{"key":"L5:L5-tactical:18","white":"L5","black":"L5-tactical","result":"1-0","reason":"checkmate","plies":105,"seconds":3}
+{"key":"L5:L5-endgame:18","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":116,"seconds":2}
+{"key":"L5:L5-opening:18","white":"L5","black":"L5-opening","result":"0-1","reason":"checkmate","plies":162,"seconds":3}
+{"key":"L2:SF1320:18","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":110,"seconds":12}
+{"key":"L3:SF1320:18","white":"L3","black":"SF1320","result":"0-1","reason":"checkmate","plies":134,"seconds":14}
+{"key":"L4:SF1320:18","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":127,"seconds":13}
+{"key":"L3:SF1600:18","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":48,"seconds":6}
+{"key":"L4:SF1600:18","white":"L4","black":"SF1600","result":"0-1","reason":"checkmate","plies":96,"seconds":9}
+{"key":"L5:SF1600:18","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":179,"seconds":19}
+{"key":"L4:SF1900:18","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":48,"seconds":6}
+{"key":"L7:L9:18","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":134,"seconds":104}
+{"key":"L5:SF1900:18","white":"L5","black":"SF1900","result":"0-1","reason":"checkmate","plies":104,"seconds":11}
+{"key":"L6:SF1900:18","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":95,"seconds":11}
+{"key":"L5:SF2200:18","white":"L5","black":"SF2200","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":32}
+{"key":"L6:SF2200:18","white":"L6","black":"SF2200","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":35}
+{"key":"L1:L2:19","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":75,"seconds":1}
+{"key":"L2:L3:19","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":93,"seconds":1}
+{"key":"L3:L4:19","white":"L4","black":"L3","result":"0-1","reason":"checkmate","plies":254,"seconds":2}
+{"key":"L4:L5:19","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":109,"seconds":1}
+{"key":"L7:SF2200:18","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":67,"seconds":11}
+{"key":"L5:L6:19","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":169,"seconds":4}
+{"key":"L9:L10:18","white":"L9","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":94,"seconds":290}
+{"key":"L6:L7:19","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":211,"seconds":16}
+{"key":"L7:L8:19","white":"L8","black":"L7","result":"1/2-1/2","reason":"insufficient material","plies":144,"seconds":32}
+{"key":"L1:L3:19","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":95,"seconds":1}
+{"key":"L2:L4:19","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":111,"seconds":1}
+{"key":"L3:L5:19","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":65,"seconds":1}
+{"key":"L4:L6:19","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":79,"seconds":2}
+{"key":"L5:L7:19","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":107,"seconds":4}
+{"key":"L6:L8:19","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":103,"seconds":15}
+{"key":"L8:L10:18","white":"L8","black":"L10","result":"0-1","reason":"checkmate","plies":124,"seconds":233}
+{"key":"L7:L9:19","white":"L9","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":87,"seconds":81}
+{"key":"L5:L5-attacker:19","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":170,"seconds":3}
+{"key":"L5:L5-defender:19","white":"L5-defender","black":"L5","result":"1-0","reason":"checkmate","plies":59,"seconds":1}
+{"key":"L5:L5-positional:19","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":215,"seconds":3}
+{"key":"L8:L9:19","white":"L9","black":"L8","result":"1/2-1/2","reason":"threefold repetition","plies":180,"seconds":132}
+{"key":"L5:L5-tactical:19","white":"L5-tactical","black":"L5","result":"1-0","reason":"checkmate","plies":195,"seconds":3}
+{"key":"L5:L5-endgame:19","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":95,"seconds":4}
+{"key":"L5:L5-opening:19","white":"L5-opening","black":"L5","result":"1/2-1/2","reason":"fifty-move rule","plies":248,"seconds":5}
+{"key":"L2:SF1320:19","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":83,"seconds":9}
+{"key":"L3:SF1320:19","white":"SF1320","black":"L3","result":"0-1","reason":"checkmate","plies":112,"seconds":12}
+{"key":"L4:SF1320:19","white":"SF1320","black":"L4","result":"1-0","reason":"checkmate","plies":79,"seconds":9}
+{"key":"L3:SF1600:19","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":115,"seconds":13}
+{"key":"L4:SF1600:19","white":"SF1600","black":"L4","result":"0-1","reason":"checkmate","plies":158,"seconds":16}
+{"key":"L5:SF1600:19","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":64,"seconds":7}
+{"key":"L4:SF1900:19","white":"SF1900","black":"L4","result":"1-0","reason":"checkmate","plies":53,"seconds":6}
+{"key":"L5:SF1900:19","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":118,"seconds":13}
+{"key":"L6:SF1900:19","white":"SF1900","black":"L6","result":"1-0","reason":"checkmate","plies":141,"seconds":17}
+{"key":"L5:SF2200:19","white":"SF2200","black":"L5","result":"0-1","reason":"checkmate","plies":94,"seconds":10}
+{"key":"L6:SF2200:19","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":80,"seconds":9}
+{"key":"L1:L2:20","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":60,"seconds":1}
+{"key":"L2:L3:20","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":96,"seconds":1}
+{"key":"L3:L4:20","white":"L3","black":"L4","result":"1-0","reason":"checkmate","plies":57,"seconds":1}
+{"key":"L4:L5:20","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":118,"seconds":2}
+{"key":"L7:SF2200:19","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":106,"seconds":15}
+{"key":"L5:L6:20","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":92,"seconds":2}
+{"key":"L6:L7:20","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":142,"seconds":11}
+{"key":"L7:L8:20","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":86,"seconds":22}
+{"key":"L9:L10:19","white":"L10","black":"L9","result":"1/2-1/2","reason":"insufficient material","plies":143,"seconds":318}
+{"key":"L1:L3:20","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":102,"seconds":1}
+{"key":"L2:L4:20","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":66,"seconds":1}
+{"key":"L8:L9:20","white":"L8","black":"L9","result":"1/2-1/2","reason":"insufficient material","plies":140,"seconds":105}
+{"key":"L3:L5:20","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":172,"seconds":2}
+{"key":"L4:L6:20","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":72,"seconds":2}
+{"key":"L5:L7:20","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":138,"seconds":8}
+{"key":"L6:L8:20","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":80,"seconds":17}
+{"key":"L7:L9:20","white":"L7","black":"L9","result":"0-1","reason":"checkmate","plies":110,"seconds":81}
+{"key":"L5:L5-attacker:20","white":"L5","black":"L5-attacker","result":"1-0","reason":"checkmate","plies":163,"seconds":2}
+{"key":"L8:L10:20","white":"L8","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":39,"seconds":76}
+{"key":"L5:L5-defender:20","white":"L5","black":"L5-defender","result":"1-0","reason":"checkmate","plies":135,"seconds":2}
+{"key":"L5:L5-positional:20","white":"L5","black":"L5-positional","result":"1-0","reason":"checkmate","plies":223,"seconds":4}
+{"key":"L5:L5-tactical:20","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":236,"seconds":4}
+{"key":"L5:L5-endgame:20","white":"L5","black":"L5-endgame","result":"1/2-1/2","reason":"threefold repetition","plies":91,"seconds":2}
+{"key":"L5:L5-opening:20","white":"L5","black":"L5-opening","result":"1-0","reason":"checkmate","plies":139,"seconds":3}
+{"key":"L2:SF1320:20","white":"L2","black":"SF1320","result":"1-0","reason":"checkmate","plies":75,"seconds":8}
+{"key":"L3:SF1320:20","white":"L3","black":"SF1320","result":"1-0","reason":"checkmate","plies":103,"seconds":11}
+{"key":"L4:SF1320:20","white":"L4","black":"SF1320","result":"1-0","reason":"checkmate","plies":59,"seconds":7}
+{"key":"L9:L10:20","white":"L9","black":"L10","result":"1/2-1/2","reason":"threefold repetition","plies":76,"seconds":213}
+{"key":"L4:SF1600:20","white":"L4","black":"SF1600","result":"1-0","reason":"checkmate","plies":57,"seconds":6}
+{"key":"L8:L10:19","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":161,"seconds":383}
+{"key":"L3:SF1600:20","white":"L3","black":"SF1600","result":"0-1","reason":"checkmate","plies":102,"seconds":11}
+{"key":"L4:SF1900:20","white":"L4","black":"SF1900","result":"0-1","reason":"checkmate","plies":92,"seconds":10}
+{"key":"L5:SF1900:20","white":"L5","black":"SF1900","result":"1-0","reason":"checkmate","plies":93,"seconds":10}
+{"key":"L5:SF1600:20","white":"L5","black":"SF1600","result":"1-0","reason":"checkmate","plies":137,"seconds":15}
+{"key":"L6:SF1900:20","white":"L6","black":"SF1900","result":"1-0","reason":"checkmate","plies":117,"seconds":13}
+{"key":"L1:L2:21","white":"L2","black":"L1","result":"1-0","reason":"checkmate","plies":49,"seconds":1}
+{"key":"L2:L3:21","white":"L3","black":"L2","result":"1-0","reason":"checkmate","plies":83,"seconds":1}
+{"key":"L3:L4:21","white":"L4","black":"L3","result":"1-0","reason":"checkmate","plies":135,"seconds":1}
+{"key":"L5:SF2200:20","white":"L5","black":"SF2200","result":"0-1","reason":"checkmate","plies":106,"seconds":11}
+{"key":"L4:L5:21","white":"L5","black":"L4","result":"1-0","reason":"checkmate","plies":121,"seconds":1}
+{"key":"L5:L6:21","white":"L6","black":"L5","result":"1-0","reason":"checkmate","plies":51,"seconds":1}
+{"key":"L7:SF2200:20","white":"L7","black":"SF2200","result":"1-0","reason":"checkmate","plies":61,"seconds":9}
+{"key":"L6:L7:21","white":"L7","black":"L6","result":"1-0","reason":"checkmate","plies":77,"seconds":6}
+{"key":"L6:SF2200:20","white":"L6","black":"SF2200","result":"1-0","reason":"checkmate","plies":175,"seconds":21}
+{"key":"L1:L3:21","white":"L3","black":"L1","result":"1-0","reason":"checkmate","plies":87,"seconds":1}
+{"key":"L2:L4:21","white":"L4","black":"L2","result":"1-0","reason":"checkmate","plies":125,"seconds":1}
+{"key":"L3:L5:21","white":"L5","black":"L3","result":"1-0","reason":"checkmate","plies":69,"seconds":1}
+{"key":"L4:L6:21","white":"L6","black":"L4","result":"1-0","reason":"checkmate","plies":93,"seconds":2}
+{"key":"L5:L7:21","white":"L7","black":"L5","result":"1-0","reason":"checkmate","plies":127,"seconds":3}
+{"key":"L7:L8:21","white":"L8","black":"L7","result":"1/2-1/2","reason":"threefold repetition","plies":108,"seconds":32}
+{"key":"L6:L8:21","white":"L8","black":"L6","result":"1-0","reason":"checkmate","plies":161,"seconds":20}
+{"key":"L8:L9:21","white":"L9","black":"L8","result":"1-0","reason":"checkmate","plies":93,"seconds":110}
+{"key":"L5:L5-attacker:21","white":"L5-attacker","black":"L5","result":"0-1","reason":"checkmate","plies":102,"seconds":1}
+{"key":"L5:L5-defender:21","white":"L5-defender","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":55,"seconds":1}
+{"key":"L5:L5-positional:21","white":"L5-positional","black":"L5","result":"1-0","reason":"checkmate","plies":273,"seconds":3}
+{"key":"L5:L5-tactical:21","white":"L5-tactical","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":102,"seconds":3}
+{"key":"L5:L5-endgame:21","white":"L5-endgame","black":"L5","result":"1/2-1/2","reason":"threefold repetition","plies":95,"seconds":2}
+{"key":"L5:L5-opening:21","white":"L5-opening","black":"L5","result":"0-1","reason":"checkmate","plies":152,"seconds":3}
+{"key":"L2:SF1320:21","white":"SF1320","black":"L2","result":"1-0","reason":"checkmate","plies":141,"seconds":15}
+{"key":"L7:L9:21","white":"L9","black":"L7","result":"1-0","reason":"checkmate","plies":115,"seconds":115}
+{"key":"L3:SF1320:21","white":"SF1320","black":"L3","result":"1-0","reason":"checkmate","plies":99,"seconds":11}
+{"key":"L4:SF1320:21","white":"SF1320","black":"L4","result":"0-1","reason":"checkmate","plies":92,"seconds":10}
+{"key":"L4:SF1600:21","white":"SF1600","black":"L4","result":"1/2-1/2","reason":"threefold repetition","plies":51,"seconds":6}
+{"key":"L3:SF1600:21","white":"SF1600","black":"L3","result":"1-0","reason":"checkmate","plies":147,"seconds":16}
+{"key":"L5:SF1600:21","white":"SF1600","black":"L5","result":"0-1","reason":"checkmate","plies":112,"seconds":12}
+{"key":"L4:SF1900:21","white":"SF1900","black":"L4","result":"0-1","reason":"checkmate","plies":184,"seconds":19}
+{"key":"L5:SF1900:21","white":"SF1900","black":"L5","result":"0-1","reason":"checkmate","plies":188,"seconds":20}
+{"key":"L6:SF1900:21","white":"SF1900","black":"L6","result":"0-1","reason":"checkmate","plies":92,"seconds":11}
+{"key":"L5:SF2200:21","white":"SF2200","black":"L5","result":"1-0","reason":"checkmate","plies":83,"seconds":9}
+{"key":"L6:SF2200:21","white":"SF2200","black":"L6","result":"0-1","reason":"checkmate","plies":104,"seconds":13}
+{"key":"L1:L2:22","white":"L1","black":"L2","result":"0-1","reason":"checkmate","plies":60,"seconds":1}
+{"key":"L2:L3:22","white":"L2","black":"L3","result":"0-1","reason":"checkmate","plies":128,"seconds":1}
+{"key":"L3:L4:22","white":"L3","black":"L4","result":"0-1","reason":"checkmate","plies":80,"seconds":1}
+{"key":"L7:SF2200:21","white":"SF2200","black":"L7","result":"0-1","reason":"checkmate","plies":64,"seconds":10}
+{"key":"L4:L5:22","white":"L4","black":"L5","result":"0-1","reason":"checkmate","plies":144,"seconds":2}
+{"key":"L5:L6:22","white":"L5","black":"L6","result":"0-1","reason":"checkmate","plies":80,"seconds":2}
+{"key":"L6:L7:22","white":"L6","black":"L7","result":"0-1","reason":"checkmate","plies":118,"seconds":3}
+{"key":"L7:L8:22","white":"L7","black":"L8","result":"0-1","reason":"checkmate","plies":138,"seconds":27}
+{"key":"L8:L10:21","white":"L10","black":"L8","result":"1-0","reason":"checkmate","plies":121,"seconds":237}
+{"key":"L1:L3:22","white":"L1","black":"L3","result":"0-1","reason":"checkmate","plies":98,"seconds":1}
+{"key":"L2:L4:22","white":"L2","black":"L4","result":"0-1","reason":"checkmate","plies":70,"seconds":1}
+{"key":"L3:L5:22","white":"L3","black":"L5","result":"0-1","reason":"checkmate","plies":114,"seconds":1}
+{"key":"L4:L6:22","white":"L4","black":"L6","result":"0-1","reason":"checkmate","plies":88,"seconds":2}
+{"key":"L5:L7:22","white":"L5","black":"L7","result":"0-1","reason":"checkmate","plies":80,"seconds":4}
+{"key":"L6:L8:22","white":"L6","black":"L8","result":"0-1","reason":"checkmate","plies":134,"seconds":25}
+{"key":"L8:L9:22","white":"L8","black":"L9","result":"1/2-1/2","reason":"move limit","plies":300,"seconds":109}
+{"key":"L9:L10:21","white":"L10","black":"L9","result":"1/2-1/2","reason":"threefold repetition","plies":238,"seconds":328}
+{"key":"L5:L5-attacker:22","white":"L5","black":"L5-attacker","result":"1/2-1/2","reason":"threefold repetition","plies":230,"seconds":3}
+{"key":"L5:L5-defender:22","white":"L5","black":"L5-defender","result":"0-1","reason":"checkmate","plies":238,"seconds":3}
+{"key":"L5:L5-positional:22","white":"L5","black":"L5-positional","result":"0-1","reason":"checkmate","plies":142,"seconds":3}
+{"key":"L5:L5-tactical:22","white":"L5","black":"L5-tactical","result":"0-1","reason":"checkmate","plies":86,"seconds":3}
+{"key":"L5:L5-endgame:22","white":"L5","black":"L5-endgame","result":"0-1","reason":"checkmate","plies":134,"seconds":3}
+{"key":"L5:L5-opening:22","white":"L5","black":"L5-opening","result":"1/2-1/2","reason":"threefold repetition","plies":128,"seconds":3}
+{"key":"L2:SF1320:22","white":"L2","black":"SF1320","result":"0-1","reason":"checkmate","plies":50,"seconds":6}
