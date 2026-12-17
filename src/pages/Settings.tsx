@@ -8,7 +8,7 @@ import { install, useInstall } from '../install'
 import { llmStatus, type LlmStatus } from '../coach/llm'
 import { CLEARABLE, TABLES, checkIntegrity, clearTables, exportAll, importAll, repair, type Issue } from '../db/backup'
 import { dayOf } from '../db/db'
-import { quietNext } from '../training/rewards'
+import { forgetLevels, quietNext } from '../training/rewards'
 import { DEFAULT_THRESHOLDS, type Thresholds } from '../engine/classify'
 import { PRESETS, resources } from '../engine/engine'
 import { askPermission, reminderState } from '../reminder'
@@ -83,8 +83,8 @@ function Reminder() {
 function Data() {
   const { say, load } = useApp(), file = useRef<HTMLInputElement>(null), [err, setErr] = useState(''), [pending, setPending] = useState<string | null>(null), [ticked, setTicked] = useState<string[]>([]), [ask, setAsk] = useState<'some' | 'all' | null>(null), [word, setWord] = useState(''), [check, setCheck] = useState<{ checked: number; issues: Issue[] } | null>(null)
   const save = async () => { download(`grandmaster-lab-${dayOf()}.json`, JSON.stringify(await exportAll()), 'application/json'); say(tr`Backup saved to your downloads.`) }
-  const restore = async () => { try { quietNext(); const n = await importAll(pending!); await load(); say(tr`Restored ${Object.values(n).reduce((a, b) => a + b, 0)} records.`); setErr('') } catch (e) { setErr((e as Error).message) } setPending(null) }
-  const wipe = async () => { if (ask === 'all') { await clearTables(TABLES); for (const k of Object.keys(localStorage)) if (k.startsWith('gml-')) localStorage.removeItem(k); location.href = import.meta.env.BASE_URL; return } for (const k of ticked) await clearTables(CLEARABLE[k].tables); setTicked([]); setAsk(null); say(tr`Deleted.`) }
+  const restore = async () => { try { quietNext(); const n = await importAll(pending!); await load(); say(tr`Restored ${Object.values(n).reduce((a, b) => a + b, 0)} records.`); setErr('') } catch (e) { quietNext(false); setErr((e as Error).message) } setPending(null) }
+  const wipe = async () => { if (ask === 'all') { await clearTables(TABLES); for (const k of Object.keys(localStorage)) if (k.startsWith('gml-')) localStorage.removeItem(k); location.href = import.meta.env.BASE_URL; return } if (ticked.includes('training')) forgetLevels(); for (const k of ticked) await clearTables(CLEARABLE[k].tables); setTicked([]); setAsk(null); say(tr`Deleted.`) }
   return (
     <section className="panel stack"><h2>{tr`Your data`}</h2><p>{tr`Everything is stored in this browser on this computer. Clearing the browser’s site data deletes it, so save a backup now and then.`}</p>
       <div className="row"><button className="btn main" onClick={() => void save()}>{tr`Save backup`}</button><button className="btn" onClick={() => file.current?.click()}>{tr`Restore backup`}</button><input ref={file} type="file" accept=".json,application/json" aria-label={tr`Backup file`} hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) { setErr(''); setPending(await f.text()) } e.target.value = '' }} /><button className="btn" onClick={async () => setCheck(await checkIntegrity())}>{tr`Check the data`}</button></div>

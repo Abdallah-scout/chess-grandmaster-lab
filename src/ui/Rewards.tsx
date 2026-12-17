@@ -5,12 +5,12 @@ import { xpState } from '../training/xp'
 import { Medal } from './fx/Medal'
 
 /** Level and XP bar. Compact under the brand in the sidebar (and so in the phone menu). The float sits beside it. */
-export function XpBar() {
+export function XpBar({ float = true }: { float?: boolean }) {
   const { seconds, attempts } = useRewards(), x = xpState(seconds, attempts)
   const text = x.top ? tr`Top level. The bar stays full.` : tr`${x.inside} of ${x.need} XP`
   return (
     <div className="xp">
-      <div className="xp-top"><b>{tr`Level ${x.level}`}</b><span className="note num">{text}</span><XpFloat place="side" /></div>
+      <div className="xp-top"><b>{tr`Level ${x.level}`}</b><span className="note num">{text}</span>{float && <XpFloat place="side" />}</div>
       <div className="xp-track" role="progressbar" aria-label={tr`Training level`} aria-valuemin={1} aria-valuemax={20} aria-valuenow={x.level} aria-valuetext={text}><span style={{ transform: `scaleX(${x.fill})` }} /></div>
     </div>
   )

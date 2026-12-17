@@ -74,3 +74,19 @@ test('adding a review to a saved game unlocks its achievement at once', async ({
   await page.goto('/achievements')
   await expect(page.getByRole('listitem').filter({ hasText: 'First review' })).toContainText('Earned')
 })
+
+test('deleting the training history does not celebrate the kept games again', async ({ page }) => {
+  await seed(page, 'games', [{ ts: Date.now(), pgn: '1. e4 e5 1-0', white: 'You', black: 'Bot', result: '1-0', date: '2026-12-17', source: 'arena', userColor: 'w', plies: 2 }])
+  await page.goto('/achievements')
+  const win = page.getByRole('listitem').filter({ hasText: 'First win' })
+  await expect(win).toContainText('Earned')
+  await page.goto('/settings')
+  await page.evaluate(() => { const w = window as unknown as { cards: number }; w.cards = 0; new MutationObserver(() => { if (document.querySelector('.unlock')) w.cards++ }).observe(document.body, { childList: true, subtree: true }) })
+  await page.getByLabel('Training history, study time and achievements').check()
+  await page.getByRole('button', { name: 'Delete selected' }).click()
+  await page.getByRole('button', { name: 'Delete 1 selected' }).click()
+  await page.waitForTimeout(2000) // the check runs 700 ms after the last change
+  expect(await page.evaluate(() => (window as unknown as { cards: number }).cards)).toBe(0)
+  await page.goto('/achievements')
+  await expect(win).toContainText('Earned')
+})

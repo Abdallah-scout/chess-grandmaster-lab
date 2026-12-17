@@ -52,7 +52,7 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'rating-2000', name: tr`Puzzle rating 2000`, about: tr`Reach a puzzle rating of 2000.`, group: 'puzzles', icon: 'crown', check: rating(2000) },
   { id: 'daily-7', name: tr`Daily three, seven days`, about: tr`Solve all three daily puzzles on seven different days.`, group: 'puzzles', icon: 'calendar', check: (s) => {
     const per = new Map<string, Set<string>>()
-    for (const a of s.as) if (a.meta?.daily) per.set(String(a.meta.daily), (per.get(String(a.meta.daily)) ?? new Set()).add(a.ref))
+    for (const a of s.as) if (a.meta?.daily && a.score >= 1) per.set(String(a.meta.daily), (per.get(String(a.meta.daily)) ?? new Set()).add(a.ref))
     return prog([...per.values()].filter((x) => x.size >= 3).length, 7)
   } },
   { id: 'streak-3', name: tr`Three days in a row`, about: tr`Study on three days in a row.`, group: 'habit', icon: 'flame', check: (s) => prog(s.streak, 3) },

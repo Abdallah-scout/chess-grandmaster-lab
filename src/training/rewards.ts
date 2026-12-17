@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { create } from 'zustand'
 import Dexie from 'dexie'
 import { tr } from '../i18n'
@@ -24,8 +25,21 @@ const dirty = new Set<Source>(SOURCES)
 const store = (k: string, v: string) => { try { localStorage.setItem(k, v) } catch { /* storage blocked: the next visit may celebrate once */ } }
 const load = (k: string) => { try { return localStorage.getItem(k) } catch { return null } }
 
-/** The next check records what it finds without any sign. Call it just before a backup is restored. */
-export const quietNext = () => { quiet = true }
+/** The next check records what it finds without any sign. Call it just before a backup is restored, and with false if that fails. */
+export const quietNext = (on = true) => { quiet = on }
+/** After the training data is deleted: levels start again, and what the kept games still prove comes back without a sign. */
+export const forgetLevels = () => { quiet = true; try { localStorage.removeItem(HIGH) } catch { /* nothing stored */ } }
+
+/** Moments wait while a game or a run is live, so that nothing covers the board or takes a click. */
+let held = 0, waiting: (() => void)[] = []
+const moment = (show: () => void) => { if (held) waiting.push(show); else show() }
+export function useHold(on: boolean) {
+  useEffect(() => {
+    if (!on) return
+    held++
+    return () => { if (--held === 0) { const list = waiting; waiting = []; list.forEach((f) => f()) } }
+  }, [on])
+}
 
 /** "+10 XP" near the bar: amounts added up for one second. Study minutes never call this. */
 function addFloat(n: number) {
@@ -50,14 +64,14 @@ export async function grant(id: string): Promise<void> {
   if (await db.achievements.get(id)) return
   await db.achievements.put({ id, ts: Date.now() })
   const a = ACHIEVEMENTS.find((x) => x.id === id)
-  if (a) unlock([a])
+  if (a) moment(() => unlock([a]))
 }
 
 /** One pass: XP, level, achievements. Silent on the first start after the update, and after a restore. */
 async function evaluate(): Promise<void> {
   const changed = [...dirty]
   dirty.clear()
-  const s = last = await snapshot(changed, last), seconds = s.time.reduce((n, t) => n + t.seconds, 0), xp = xpState(seconds, s.as.length)
+  const s = last = await snapshot(changed, last).catch((e) => { changed.forEach((t) => dirty.add(t)); throw e }), seconds = s.time.reduce((n, t) => n + t.seconds, 0), xp = xpState(seconds, s.as.length)
   const init = load(INIT) === null, silent = quiet || init
   quiet = false
   useRewards.setState({ seconds, attempts: s.as.length })
@@ -65,12 +79,12 @@ async function evaluate(): Promise<void> {
   seen = s.as.length
   const high = Number(load(HIGH)) || 0
   if (silent) store(HIGH, String(Math.max(high, xp.level)))
-  else if (xp.level > high) { store(HIGH, String(xp.level)); showLevel(xp.level) }
+  else if (xp.level > high) { store(HIGH, String(xp.level)); moment(() => showLevel(xp.level)) }
   const earned = new Set((await db.achievements.toArray()).map((r) => r.id))
   const fresh = ACHIEVEMENTS.filter((a) => !earned.has(a.id) && isDone(a.check(s)))
   if (fresh.length) await db.achievements.bulkPut(fresh.map((a) => ({ id: a.id, ts: Date.now() })))
   if (fresh.length && init) useApp.getState().say(tr`${fresh.length} achievements from your earlier training.`)
-  else if (fresh.length && !silent) unlock(fresh)
+  else if (fresh.length && !silent) moment(() => unlock(fresh))
   if (init) store(INIT, '1')
 }
 
