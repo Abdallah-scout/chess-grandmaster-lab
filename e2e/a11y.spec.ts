@@ -54,7 +54,7 @@ test('no serious accessibility problem on the welcome, in a Rush run, after it, 
     await expect(page.getByLabel('Type a move in algebraic notation')).toBeEnabled({ timeout: 30_000 })
   }
   await page.getByRole('button', { name: 'Resign' }).click()
-  await expect(page.getByText('Your accuracy')).toBeVisible({ timeout: 90_000 })
+  await expect(page.getByText('Your accuracy', { exact: true })).toBeVisible({ timeout: 90_000 })
   await page.waitForTimeout(4500)
   found.push(...await scan(page, 'after a game'))
   expect(found).toEqual([])

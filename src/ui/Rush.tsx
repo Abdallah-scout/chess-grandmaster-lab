@@ -115,7 +115,7 @@ export function Rush({ all, onMistakes }: { all: Puzzle[]; onMistakes: () => voi
   )
   if (phase === 'count') return (
     <div className="panel stack rush-count">
-      <p className="rush-big num" role="status" aria-live="assertive">{tr`Starting in ${count}`}</p>
+      <p className="rush-big num" role="status">{tr`Starting in ${count}`}</p>
       <div className="row"><button className="btn" onClick={() => void go()}>{tr`Skip`}</button></div>
     </div>
   )

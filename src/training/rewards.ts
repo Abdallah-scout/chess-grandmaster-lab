@@ -61,8 +61,7 @@ function unlock(list: Achievement[]) {
 
 /** Event-based achievements (Puzzle Rush and the like) are granted here. Recorded once; the card shows once. */
 export async function grant(id: string): Promise<void> {
-  if (await db.achievements.get(id)) return
-  await db.achievements.put({ id, ts: Date.now() })
+  try { await db.achievements.add({ id, ts: Date.now() }) } catch { return } // already there, perhaps from another tab
   const a = ACHIEVEMENTS.find((x) => x.id === id)
   if (a) moment(() => unlock([a]))
 }

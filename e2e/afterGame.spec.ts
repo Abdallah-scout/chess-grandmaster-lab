@@ -15,7 +15,7 @@ test('a short game from a mate-in-one position shows the plain result, with no r
   await expect(result).toBeVisible()
   await expect(page.getByRole('status').filter({ has: result })).toBeVisible()
   await expect(page.getByText('Quick review')).toHaveCount(0)
-  await expect(page.getByText('Your accuracy')).toHaveCount(0)
+  await expect(page.getByText('Your accuracy', { exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Rematch' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'New opponent' })).toBeVisible()
   expect(errs).toEqual([])
@@ -37,7 +37,7 @@ test('a normal game that is resigned gets a quick review, with the numbers fille
   await page.getByRole('button', { name: 'Resign' }).click()
   await expect(page.getByRole('heading', { name: /You lost by resignation/ })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Review this game' })).toBeVisible()
-  await expect(page.getByText('Your accuracy')).toBeVisible({ timeout: 120_000 })
+  await expect(page.getByText('Your accuracy', { exact: true })).toBeVisible({ timeout: 120_000 })
   await expect(page.getByText(/Opponent: \d+%/)).toBeVisible()
   // the review page still asks for your own opinion first, and then opens the finished review at once
   await page.getByRole('link', { name: 'Review this game' }).click()

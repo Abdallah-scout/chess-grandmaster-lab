@@ -49,7 +49,8 @@ export function AfterGame({ savedId, plies, engine, me, result, onRematch, onNew
     <div className="panel stack after">
       <div role="status"><h2>{result}</h2></div>
       <div className="row">{savedId && <Link className="btn main" to={`/games/${savedId}`}>{tr`Review this game`}</Link>}<button className="btn" onClick={onRematch}>{tr`Rematch`}</button><button className="btn" onClick={onNew}>{tr`New opponent`}</button></div>
-      {eligible && !review && !failed && <p className="note" aria-live="polite">{prog ? tr`Quick review: ${prog[0]} of ${prog[1]} positions.` : tr`Starting a quick review.`}</p>}
+      {eligible && !review && !failed && <p className="note">{prog ? tr`Quick review: ${prog[0]} of ${prog[1]} positions.` : tr`Starting a quick review.`}</p>}
+      <span className="sr" role="status">{review ? tr`Your accuracy ${accuracyOf(review[me])}%` : ''}</span>
       {review && <Numbers review={review} me={me} opp={opp} />}
     </div>
   )
@@ -58,7 +59,7 @@ export function AfterGame({ savedId, plies, engine, me, result, onRematch, onNew
 function Numbers({ review, me, opp }: { review: GameReview; me: Color; opp: Color }) {
   const acc = accuracyOf(review[me]), counts = badgeCounts(review.moves, me), keys = keyMoments(review.moves, me, review.start)
   return (
-    <div className="stack after-numbers" aria-live="polite">
+    <div className="stack after-numbers">
       <div className="row after-top">
         <Ring value={acc} />
         <div className="stack"><p><b>{tr`Your accuracy`}</b></p><p className="note">{tr`How much of your chances your moves kept.`}</p><p className="note num">{tr`Opponent: ${accuracyOf(review[opp])}%`}</p></div>

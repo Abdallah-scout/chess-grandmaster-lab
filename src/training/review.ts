@@ -25,21 +25,21 @@ export async function reviewGame(engine: Engine, game: Game, o: { depth?: number
   const nodes = game.mainline(), thresholds = o.thresholds ?? DEFAULT_THRESHOLDS
   if (!nodes.length) throw new Error(tr`This game has no moves to review.`)
   const an: Analysis[] = []
+  // the second line matters only where the played move is the first choice (for "great"): search the other moves once, which costs far less than MultiPV 2
+  const withSecond = async (b: Analysis, i: number): Promise<Analysis> => {
+    const n = nodes[i], best = b.lines[0]
+    if (!n || !best || best.pv[0] !== n.uci || b.lines[1] || bookMoves(n.parent!.fen).some((x) => x.uci === n.uci)) return b // book moves are book, whatever the second line
+    const others = new Chess(n.parent!.fen).moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? '')).filter((u) => u !== n.uci)
+    if (!others.length) return b
+    const a2 = await engine.analyse(n.parent!.fen, { depth: Math.min(o.depth ?? 14, 10), movetime: Math.min(o.movetime ?? 1500, 700), searchmoves: others, signal: o.signal })
+    if (o.signal?.aborted || a2.aborted) throw new DOMException(tr`Review stopped.`, 'AbortError')
+    return a2.lines[0] ? { ...b, lines: [...b.lines, { ...a2.lines[0], multipv: 2 }] } : b
+  }
   for (const [i, fen] of [game.root.fen, ...nodes.map((n) => n.fen)].entries()) {
     const a = await engine.analyse(fen, { depth: o.depth ?? 14, movetime: o.movetime ?? 1500, signal: o.signal })
     if (o.signal?.aborted || a.aborted) throw new DOMException(tr`Review stopped.`, 'AbortError')
-    an.push(a)
+    an.push(await withSecond(a, i))
     o.onProgress?.(i + 1, nodes.length + 1)
-  }
-  // the second line matters only where the played move is the first choice (for "great"): search the other moves once, which costs far less than MultiPV 2
-  for (const [i, n] of nodes.entries()) {
-    const b = an[i], best = b.lines[0]
-    if (!best || best.pv[0] !== n.uci || b.lines[1] || bookMoves(n.parent!.fen).some((x) => x.uci === n.uci)) continue // book moves are book, whatever the second line
-    const others = new Chess(n.parent!.fen).moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? '')).filter((u) => u !== n.uci)
-    if (!others.length) continue
-    const a2 = await engine.analyse(n.parent!.fen, { depth: Math.min(o.depth ?? 14, 10), movetime: Math.min(o.movetime ?? 1500, 700), searchmoves: others, signal: o.signal })
-    if (o.signal?.aborted || a2.aborted) throw new DOMException(tr`Review stopped.`, 'AbortError')
-    if (a2.lines[0]) an[i] = { ...b, lines: [...b.lines, { ...a2.lines[0], multipv: 2 }] }
   }
   const clocks = { w: undefined, b: undefined } as Record<Color, number | undefined>
   const firstClock = Math.max(...nodes.slice(0, 2).map((n) => n.clock ?? 0))

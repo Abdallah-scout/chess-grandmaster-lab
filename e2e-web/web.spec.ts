@@ -6,6 +6,7 @@ test('published version: every page, engine, pictures, install help, offline', a
   const errs = watch(page), outside: string[] = []
   page.on('request', (r) => { const u = new URL(r.url()); if (u.port === '4180' && !u.pathname.startsWith('/chess-grandmaster-lab/')) outside.push(u.pathname) })
   await page.goto('')
+  await expect(page.getByRole('heading', { name: 'Welcome to Grandmaster Lab' })).toBeVisible(); await page.getByRole('button', { name: 'Skip', exact: true }).click()
   await page.getByLabel('Current rating (optional)').fill('1000')
   await page.getByRole('button', { name: 'Save and continue' }).click()
   await page.getByRole('link', { name: 'Skip for now' }).click()
