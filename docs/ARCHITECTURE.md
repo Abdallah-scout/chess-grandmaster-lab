@@ -65,7 +65,7 @@ The server listens on 127.0.0.1 only and rejects model requests from other origi
 ## Known limits
 
 - The programs do not update themselves. Windows and Mac files are not signed.
-- The strength levels of the opponents are search settings. They were not calibrated against human ratings.
+- The strength levels of the opponents are search settings. They were measured against each other and against Stockfish's rating mode ([EVALUATION.md](EVALUATION.md)), not against people.
 - The puzzle data has no separate "overloading" tag, and decoys are tagged as attraction. The app groups them that way and says so in the theme names.
 - Prophylaxis, positional sacrifices and restriction have no automatic right answer. There you grade your own plan against the coach's view.
 - Half-open files (3) and several other topics have few positions, because every exercise had to pass an engine check.
@@ -75,7 +75,7 @@ The server listens on 127.0.0.1 only and rejects model requests from other origi
 ## Roadmap
 
 1. More puzzles and positional exercises from a larger part of the Lichess database.
-2. Opponent levels calibrated with test games against known engines.
+2. Smaller steps between opponent levels 3 and 6, which are about 400 points apart.
 3. Repertoire as a tree with several answers per move, and import of PGN repertoires.
 4. Optional encrypted sync through a folder or service you choose.
 5. Full Stockfish network as an optional download.

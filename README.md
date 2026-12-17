@@ -123,7 +123,7 @@ The key stays in the local server and never reaches the browser. Never share or 
 
 ## Help and contribute
 
-Found a mistake in a lesson, or something that does not work? Open an issue under **Issues**. Corrections from strong players and native speakers are very welcome ([how to correct a translation](docs/TRANSLATING.md)): the lessons were checked with an engine and endgame tablebases, but no titled player has reviewed them yet.
+Found a mistake in a lesson, or something that does not work? Open an issue under **Issues**. Setup and rules for code changes: [CONTRIBUTING.md](CONTRIBUTING.md). How strong the opponents are, measured: [docs/EVALUATION.md](docs/EVALUATION.md). Corrections from strong players and native speakers are very welcome ([how to correct a translation](docs/TRANSLATING.md)): the lessons were checked with an engine and endgame tablebases, but no titled player has reviewed them yet.
 
 To publish your own copy, fork the project and choose **GitHub Actions** under Settings, Pages. Every change on `main` is then tested and published.
 
