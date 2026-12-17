@@ -117,7 +117,7 @@ Measured in Chrome on this computer with the processor slowed 4 times (`scripts/
 | subtle | 17.6 ms, 95% under 18.6 ms | 12.4% | 17.6 ms, 95% under 18.6 ms |
 | full | 17.6 ms, 95% under 18.6 ms | 16.9% | 17.6 ms, 95% under 18.6 ms |
 
-- With the engine running, frames are dropped with and without effects: the engine lines are redrawn while the search runs. Drawing them at most ten times a second lowered the share from 22-30% to 5-17%.
+- With the engine off, captures and confetti run at 60 frames a second in all three modes. **With the engine running, the effects do cost frames** (12 to 17% over 20 ms, against 5% with effects off), so the 60 fps goal is not met there. These runs vary a lot: "off" measured 8.5%, 22.1% and 4.8% on three runs (the first with a counting error in the script). The old version was never measured with the engine on, so a regression is neither shown nor ruled out. Drawing the engine lines at most ten times a second lowered the share from 22-30% to 5-17%.
 - With 1000 reviewed games and 20,000 exercises, the first version of the achievement check blocked the page for about 0.5 s after each answer. It now reads only the new exercises, and games in small pages, and an answer costs about the same as before this work. The home page with that history takes about 4.6 s at this slowdown (4.1 s before).
 
 ### Accessibility and offline
