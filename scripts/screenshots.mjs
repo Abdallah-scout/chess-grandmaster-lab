@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 
 const [dir = 'docs/before', base = 'http://127.0.0.1:4173'] = process.argv.slice(2)
-const PAGES = ['/', '/review', '/program', '/play', '/analysis', '/games', '/games/1', '/coach', '/tactics', '/calculation', '/visualization', '/openings', '/strategy', '/endgames', '/progress', '/notes', '/assessment', '/settings', '/install']
+const PAGES = ['/', '/review', '/program', '/play', '/analysis', '/games', '/games/1', '/coach', '/tactics', '/calculation', '/visualization', '/openings', '/strategy', '/endgames', '/progress', '/achievements', '/notes', '/assessment', '/settings', '/install']
 const SIZES = { desktop: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } }
 const PGN = '[White "You"]\n[Black "Balanced, level 4"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5# 1-0'
 mkdirSync(dir, { recursive: true })

@@ -1,5 +1,5 @@
 import { locale, tr } from '../i18n'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Skeleton } from '../ui/Skeleton'
 import { Chess } from 'chess.js'
@@ -15,10 +15,12 @@ import { useApp, useLive } from '../state'
 import { Board } from '../ui/Board'
 import { BarsOf } from '../ui/charts'
 import { Choice, fmtTime, useData } from '../ui/parts'
+import { XpBar } from '../ui/Rewards'
+import { CountUp } from '../ui/fx/CountUp'
+import { Flame } from '../ui/fx/Flame'
+import { sfx } from '../ui/audio'
 
 const short = (d: string) => new Date(`${d}T12:00`).toLocaleDateString(locale(), { weekday: 'short' }), date = (d: string) => new Date(`${d}T12:00`).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })
-/** 1 to 20: one level for every five hours or 150 exercises, whichever mix you use. */
-const level = (seconds: number, n: number) => Math.min(20, 1 + Math.floor(seconds / 18_000 + n / 150))
 
 export default function Dashboard() {
   const { profile } = useApp(), today = dayOf()
@@ -39,16 +41,17 @@ export default function Dashboard() {
   return (
     <>
       <div className="head"><div><h1>{profile.name ? tr`Welcome back, ${profile.name}` : tr`Today`}</h1><p>{pd && !pd.finished && pd.n >= 0 ? tr`${p!.name}, day ${pd.n + 1} of ${p!.days}. ${pd.phase.name}: ${pd.phase.goal}` : st ? tr`${st} day${st > 1 ? 's' : ''} in a row. ${d.due ? tr`${d.due} position${d.due > 1 ? 's are' : ' is'} waiting for review.` : tr`No reviews are due.`}` : tr`One good session today starts a new streak.`}</p></div></div>
-      <div className="work today"><div className="left"><DailyBoard /></div>
+      <div className="work today enter" style={{ '--i': 0 } as CSSProperties}><div className="left"><DailyBoard /></div>
         <div className="right">{plan ? <Plan plan={plan} time={time.filter((t) => t.day === today)} /> : <Skeleton shape="list" label={tr`Making today’s plan.`} />}</div></div>
-      <section style={{ margin: '2rem 0' }}><h2 style={{ marginBottom: '.8rem' }}>{tr`Where you stand`}</h2><dl className="stats">
+      <section className="enter" style={{ margin: '2rem 0', '--i': 1 } as CSSProperties}><h2 style={{ marginBottom: '.8rem' }}>{tr`Where you stand`}</h2><dl className="stats">
         <div><dt>{tr`Estimated strength`}</dt><dd>{range2 ? tr`${range2.low} to ${range2.high}` : tr`Not enough data`}</dd><small>{range2 ? tr`An estimate from ${range2.basis}. Not an official rating.` : tr`Enter your rating or solve 15 puzzles.`}</small></div>
-        <div><dt>{tr`Puzzle rating`}</dt><dd>{Math.round(profile.puzzle.r)}</dd><small>{tr`${puzzles.length} puzzles, give or take ${Math.round(profile.puzzle.rd * 1.5)}`}</small></div>
-        <div><dt>{tr`Training level`}</dt><dd>{level(total, as.length)}</dd><small>{tr`From hours and exercises, not from strength`}</small></div>
-        <div><dt>{tr`Streak`}</dt><dd>{tr`${st} day${st === 1 ? '' : 's'}`}</dd></div><div><dt>{tr`Time studied`}</dt><dd>{fmtTime(total)}</dd><small>{tr`${wk[1].minutes} min this week, ${wk[0].minutes} last week`}</small></div>
-        <div><dt>{tr`Games played`}</dt><dd>{games.filter((g) => g.userColor).length}</dd><small>{tr`${rec.win} won, ${rec.draw} drawn, ${rec.loss} lost`}</small></div>
+        <div><dt>{tr`Puzzle rating`}</dt><dd><CountUp to={Math.round(profile.puzzle.r)} /></dd><small>{tr`${puzzles.length} puzzles, give or take ${Math.round(profile.puzzle.rd * 1.5)}`}</small></div>
+        <div className="xpcell"><dt>{tr`Training level`}</dt><dd><XpBar /></dd><small>{tr`From hours and exercises, not from strength`}</small></div>
+        <div><dt>{tr`Streak`}</dt><dd className="streakdd"><Flame days={st} lit={active.has(today)} /><span>{tr`${st} day${st === 1 ? '' : 's'}`}</span></dd></div><div><dt>{tr`Time studied`}</dt><dd>{fmtTime(total)}</dd><small>{tr`${wk[1].minutes} min this week, ${wk[0].minutes} last week`}</small></div>
+        <div><dt>{tr`Games played`}</dt><dd><CountUp to={games.filter((g) => g.userColor).length} /></dd><small>{tr`${rec.win} won, ${rec.draw} drawn, ${rec.loss} lost`}</small></div>
         <div><dt>{tr`Tactics, first try`}</dt><dd>{pct(tac)}</dd><small>{tr`Last ${tac.n} puzzles`}</small></div><div><dt>{tr`Opening recall`}</dt><dd>{pct(op)}</dd><small>{tr`Last ${op.n} lines`}</small></div><div><dt>{tr`Endgames solved`}</dt><dd>{pct(eg)}</dd><small>{tr`Last ${eg.n} tasks`}</small></div></dl></section>
-      <div className="cols wide">
+      {!active.has(today) && st >= 2 && <section className="panel nudge enter" style={{ '--i': 1 } as CSSProperties}><p>{tr`Your streak is ${st} days. One puzzle keeps it.`}</p><Link className="btn main" to="/tactics">{tr`Solve a puzzle`}</Link></section>}
+      <div className="cols wide enter" style={{ '--i': 2 } as CSSProperties}>
         <section className="panel"><div className="row between" style={{ marginBottom: '.6rem' }}><h2>{tr`Study time in minutes`}</h2><Choice label={tr`Period`} value={range} onChange={setRange} options={[['week', tr`7 days`], ['month', tr`30 days`]] as const} /></div><BarsOf data={chart} label={tr`Minutes`} unit={tr` min`} goal={profile.minutes} /></section>
         <section className="panel stack"><h2>{tr`Strengths and weaknesses`}</h2>{known.length >= 2 ? <><p><b>{tr`Strongest:`}</b>{' '}{tr`${SKILLS[known[0]]} (${Math.round(sk[known[0]].value * 100)} of 100)`}</p><p><b>{tr`Needs most work:`}</b>{' '}{tr`${SKILLS[known.at(-1)!]} (${Math.round(sk[known.at(-1)!].value * 100)} of 100)`}</p><p className="note">{tr`50 means as expected for your level.`}{' '}<Link to="/progress">{tr`See all nine skills`}</Link></p></> : <p>{tr`Five results in at least two areas are needed before a comparison means anything.`}{' '}<Link to="/assessment">{tr`The assessment`}</Link>{' '}{tr`is the fastest way.`}</p>}
           {weak.length > 0 && <p><b>{tr`Weakest themes:`}</b> {weak.map((t, i) => <span key={t.key}>{i > 0 && ', '}<Link to={`/tactics?theme=${t.key}`}>{themeLabel(t.key).toLowerCase()}</Link></span>)}</p>}
@@ -71,6 +74,9 @@ function Plan({ plan, time }: { plan: DayPlan; time: StudyTime[] }) {
   const [edit, setEdit] = useState(false), [add, setAdd] = useState<ActivityId>('tactics'), [mins, setMins] = useState(plan.minutes), say = useApp((s) => s.say)
   const set = (blocks: PlanBlock[]) => db.plans.put({ ...plan, blocks })
   const prog = plan.blocks.map((b) => progressOf(b, time)), doneN = prog.filter((x) => x.done).length, first = prog.findIndex((x) => !x.done)
+  // A block that becomes finished while the page is visible (or by hand) gets a sound. The first render stays quiet.
+  const doneKey = plan.blocks.filter((_, i) => prog[i].done).map((b) => b.id).join(), seenDone = useRef<string | null>(null)
+  useEffect(() => { const before = seenDone.current; seenDone.current = doneKey; if (before === null || document.visibilityState !== 'visible') return; if (doneKey.split(',').some((id) => id && !before.split(',').includes(id))) sfx('best') }, [doneKey])
   const change = (id: string, p: Partial<PlanBlock>) => void set(plan.blocks.map((x) => (x.id === id ? { ...x, ...p } : x)))
   const move = (i: number, k: number) => { const b = [...plan.blocks]; const [x] = b.splice(i, 1); b.splice(i + k, 0, x); void set(b) }
   const rebuild = async () => { await db.plans.put(await buildPlan(mins)); setEdit(false); say(tr`New plan made.`) }
@@ -82,7 +88,7 @@ function Plan({ plan, time }: { plan: DayPlan; time: StudyTime[] }) {
         <div className="stack" style={{ gap: '.15rem' }}><b>{b.title}{b.minutes ? tr`, ${b.minutes} min` : ''}</b><span>{b.objective}</span><small>{b.why}</small>
           {edit && <div className="row"><label className="row"><span className="note">{tr`Minutes`}</span><input type="number" min={5} max={180} step={5} value={b.minutes} style={{ width: '5rem' }} onChange={(e) => change(b.id, { minutes: Math.max(0, Math.min(180, +e.target.value || 0)) })} /></label><button className="btn icon" aria-label={tr`Move ${b.title} up`} disabled={!i} onClick={() => move(i, -1)}>↑</button><button className="btn icon" aria-label={tr`Move ${b.title} down`} disabled={i === plan.blocks.length - 1} onClick={() => move(i, 1)}>↓</button><button className="btn" onClick={() => void set(plan.blocks.filter((x) => x.id !== b.id))}>{tr`Remove`}</button></div>}
           <details><summary>{tr`How it is measured`}</summary><p className="note">{tr`${b.measure}. Next step: ${b.next}`}</p></details></div>
-        <div className="stack" style={{ gap: '.3rem', justifyItems: 'end' }}>{prog[i].done ? <span className="good-t">{tr`Finished`}</span> : <Link className={`btn${first === i ? ' main' : ''}`} to={b.to}>{tr`Start`}</Link>}<label className="check note"><input type="checkbox" checked={prog[i].done} disabled={!b.done && prog[i].done} onChange={(e) => change(b.id, { done: e.target.checked })} aria-label={tr`${b.title} finished`} /></label></div></li>)}</ol>
+        <div className="stack" style={{ gap: '.3rem', justifyItems: 'end' }}>{prog[i].done ? <span className="good-t tickrow"><svg className="tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.4 4.3L19 7.2" /></svg>{tr`Finished`}</span> : <Link className={`btn${first === i ? ' main' : ''}`} to={b.to}>{tr`Start`}</Link>}<label className="check note"><input type="checkbox" checked={prog[i].done} disabled={!b.done && prog[i].done} onChange={(e) => change(b.id, { done: e.target.checked })} aria-label={tr`${b.title} finished`} /></label></div></li>)}</ol>
       {!plan.blocks.length && <p>{tr`The plan is empty. Add a block or make a new plan.`}</p>}
       {edit && <div className="stack" style={{ marginTop: '.8rem' }}><div className="row"><select aria-label={tr`Activity to add`} value={add} onChange={(e) => setAdd(e.target.value as ActivityId)} style={{ width: 'auto' }}>{Object.values(ACTIVITIES).map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}</select><button className="btn" onClick={insert}>{tr`Add block`}</button></div><div className="row"><label className="row"><span>{tr`Minutes today`}</span><input type="number" min={10} max={480} step={5} value={mins} onChange={(e) => setMins(Math.max(10, Math.min(480, +e.target.value || 10)))} style={{ width: '5.5rem' }} /></label><button className="btn" onClick={() => void rebuild()}>{tr`Make a new plan`}</button></div></div>}
     </section>

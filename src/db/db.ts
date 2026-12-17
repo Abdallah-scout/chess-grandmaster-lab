@@ -42,18 +42,23 @@ export interface MistakeItem { id: number; ts: number; gameId: number; ply: numb
 export interface DayPlan { day: string; minutes: number; blocks: PlanBlock[] }
 export interface ProgramState { id: 'active'; program: string; startDay: string; minutes: number; target: string }
 export interface RatingPoint { id: number; ts: number; kind: 'puzzle' | 'declared'; value: number; rd: number }
+export interface EarnedAchievement { id: string; ts: number }
 
 export class LabDB extends Dexie {
   profile!: EntityTable<Profile, 'id'>; settings!: EntityTable<Settings, 'id'>; games!: EntityTable<SavedGame, 'id'>; attempts!: EntityTable<Attempt, 'id'>
   time!: EntityTable<StudyTime, 'id'>; cards!: EntityTable<Card, 'id'>; repertoire!: EntityTable<RepLine, 'id'>; notes!: EntityTable<Note, 'id'>
   mistakes!: EntityTable<MistakeItem, 'id'>; plans!: EntityTable<DayPlan, 'day'>; program!: EntityTable<ProgramState, 'id'>; ratings!: EntityTable<RatingPoint, 'id'>
+  achievements!: EntityTable<EarnedAchievement, 'id'>
   constructor(name = 'grandmaster-lab') {
     super(name)
-    this.version(1).stores({
-      profile: 'id', settings: 'id', games: '++id, ts, source, extId', attempts: '++id, ts, kind, skill, ref, *themes', time: '++id, ts, day, activity',
-      cards: 'id, kind, due', repertoire: '++id, side, openingId', notes: '++id, ts, kind', mistakes: '++id, ts, gameId, category', plans: 'day', program: 'id', ratings: '++id, ts, kind',
-    })
+    this.version(1).stores(SCHEMA_V1)
+    this.version(2).stores({ achievements: 'id, ts' }) // only the new table; the version 1 tables stay as they are
   }
+}
+/** The schema of version 1, kept as it was so that the upgrade can be tested. */
+export const SCHEMA_V1 = {
+  profile: 'id', settings: 'id', games: '++id, ts, source, extId', attempts: '++id, ts, kind, skill, ref, *themes', time: '++id, ts, day, activity',
+  cards: 'id, kind, due', repertoire: '++id, side, openingId', notes: '++id, ts, kind', mistakes: '++id, ts, gameId, category', plans: 'day', program: 'id', ratings: '++id, ts, kind',
 }
 export const db = new LabDB()
 export type New<T extends { id: unknown }> = Omit<T, 'id'>

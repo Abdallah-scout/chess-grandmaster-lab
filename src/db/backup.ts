@@ -2,8 +2,10 @@ import { tr } from '../i18n'
 import { parsePgn } from '../core/game'
 import { db, type LabDB } from './db'
 
-export const TABLES = ['profile', 'settings', 'games', 'attempts', 'time', 'cards', 'repertoire', 'notes', 'mistakes', 'plans', 'program', 'ratings'] as const
+export const TABLES = ['profile', 'settings', 'games', 'attempts', 'time', 'cards', 'repertoire', 'notes', 'mistakes', 'plans', 'program', 'ratings', 'achievements'] as const
 export type TableName = (typeof TABLES)[number]
+/** Tables that older backups do not have: a file without them is read as empty. */
+const OPTIONAL: TableName[] = ['achievements']
 export interface Backup { app: 'chess-grandmaster-lab'; version: 1; exportedAt: string; checksum: string; data: Record<TableName, unknown[]> }
 
 async function digest(text: string) {
@@ -23,8 +25,10 @@ export async function importAll(text: string, d: LabDB = db): Promise<Record<str
   try { b = JSON.parse(text) } catch { throw new Error(tr`This file is not valid JSON, so it is not a backup of this app.`) }
   if (b?.app !== 'chess-grandmaster-lab' || !b.data) throw new Error(tr`This file is not a Chess Grandmaster Lab backup.`)
   if (b.version !== 1) throw new Error(tr`This backup has version ${b.version}; this app reads version 1.`)
-  for (const t of TABLES) if (!Array.isArray(b.data[t])) throw new Error(tr`The backup is incomplete: "${t}" is missing.`)
+  for (const t of TABLES) if (!Array.isArray(b.data[t]) && !OPTIONAL.includes(t)) throw new Error(tr`The backup is incomplete: "${t}" is missing.`)
+  // The checksum covers the data as the file has it, so it is checked before the missing tables are filled in.
   if ((await digest(JSON.stringify(b.data))) !== b.checksum) throw new Error(tr`The backup was changed or damaged: its checksum does not match. Nothing was imported.`)
+  for (const t of OPTIONAL) b.data[t] ??= []
   await d.transaction('rw', TABLES.map((t) => d.table(t)), async () => {
     for (const t of TABLES) { await d.table(t).clear(); await d.table(t).bulkAdd(b.data[t]) }
   })
@@ -47,7 +51,7 @@ export async function repair(issues: Issue[], d: LabDB = db) { for (const i of i
 
 export const CLEARABLE: Record<string, { label: string; tables: TableName[] }> = {
   games: { label: tr`Games and their reviews`, tables: ['games', 'mistakes'] },
-  training: { label: tr`Training history and study time`, tables: ['attempts', 'time', 'ratings'] },
+  training: { label: tr`Training history, study time and achievements`, tables: ['attempts', 'time', 'ratings', 'achievements'] },
   cards: { label: tr`Review schedule`, tables: ['cards'] },
   repertoire: { label: tr`Opening repertoire`, tables: ['repertoire'] },
   notes: { label: tr`Lessons and coach notes`, tables: ['notes'] },

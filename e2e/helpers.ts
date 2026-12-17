@@ -9,7 +9,7 @@ export async function onboard(page: Page, rating = '1500') {
   await page.getByRole('link', { name: 'Skip for now' }).click()
   await expect(page.getByRole('heading', { name: 'Today’s plan' })).toBeVisible()
 }
-export const PAGES = ['/', '/review', '/program', '/play', '/analysis', '/games', '/coach', '/tactics', '/calculation', '/visualization', '/openings', '/openings?id=italian', '/openings?tab=advice', '/strategy', '/strategy?topic=outposts', '/endgames', '/endgames?topic=mates', '/progress', '/notes', '/assessment', '/settings', '/install']
+export const PAGES = ['/', '/review', '/program', '/play', '/analysis', '/games', '/coach', '/tactics', '/calculation', '/visualization', '/openings', '/openings?id=italian', '/openings?tab=advice', '/strategy', '/strategy?topic=outposts', '/achievements', '/endgames', '/endgames?topic=mates', '/progress', '/notes', '/assessment', '/settings', '/install']
 export const fenOf = (page: Page) => page.getByTestId('board').first().getAttribute('data-fen')
 export async function typeMove(page: Page, san: string) { const i = page.getByLabel('Type a move in algebraic notation'); await i.fill(san); await i.press('Enter') }
 /** Console errors and failed requests of the app itself. */

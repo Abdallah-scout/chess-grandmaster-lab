@@ -242,3 +242,62 @@ html:not([data-fx=off]) .evalbar-glow { animation: eval-glow 700ms ease-out both
 @keyframes arrow-head { from { opacity: 0 } to { opacity: 1 } }
 @keyframes clock-pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.04) } }
 @keyframes clock-pulse-strong { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.09) } }
+
+/* rewards (Phase 4): XP bar, "+10 XP" floats, level-up, achievement cards, medals, streak flame, dashboard entrance. Transform and opacity only. */
+.xp { font: 400 .92rem/1.4 var(--sans); display: grid; gap: .3rem; padding: 0 .4rem; min-width: 0 }
+.xp-top { position: relative; display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap } .xp-top b { font: 700 1rem var(--serif) }
+.xp-track { position: relative; height: .42rem; border-radius: 3px; background: var(--raised); border: 1px solid var(--line); overflow: hidden }
+.xp-track span { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(0); transition: transform 500ms var(--ease-out) }
+[dir=rtl] .xp-track span { transform-origin: right }
+.xp-float { position: absolute; pointer-events: none; font: 700 .95rem var(--serif); color: var(--brass); white-space: nowrap; z-index: 6 }
+.xp-float.side { inset-inline-end: 0; top: -.4rem }
+.xp-float.bottom { inset-inline: 0; top: -1.9rem; margin-inline: auto; width: max-content }
+@media (max-width: 800px) { .xp-float.side { display: none } } @media (min-width: 801px) { .xp-float.bottom { display: none } }
+html:not([data-fx=off]) .xp-float { animation: xp-rise 1.2s var(--ease-out) both }
+@keyframes xp-rise { 0% { opacity: 0; transform: translateY(.5rem) } 15%, 80% { opacity: 1 } 100% { opacity: 0; transform: translateY(-1.4rem) } }
+.levelup { overflow: hidden; position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: .4rem; padding: 1rem; background: #120f0ae6; color: var(--ivory); text-align: center; cursor: pointer }
+.levelup p { font: 700 2rem var(--serif); margin: 1rem 0 0 } .levelup small { color: var(--muted) }
+/* rays behind the medal: one gold object, everything else is dark */
+.levelup::before { content: ''; position: absolute; left: 50%; top: 50%; width: 150vmax; aspect-ratio: 1; margin: -75vmax 0 0 -75vmax; background: repeating-conic-gradient(#dcb55722 0 6deg, transparent 6deg 18deg); -webkit-mask: radial-gradient(closest-side, #000, transparent 62%); mask: radial-gradient(closest-side, #000, transparent 62%) } .levelup > * { position: relative }
+html:not([data-fx=off]) .levelup::before { animation: rays 2.4s linear both }
+@keyframes rays { from { transform: rotate(-14deg) scale(.8) } to { transform: rotate(8deg) scale(1.05) } }
+.levelup-n { width: 12rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--leaf); color: #1b1406; box-shadow: 0 0 0 3px #6d4d18, 0 0 0 9px #dcb55733 }
+.levelup-n .num { font: 700 6.4rem/1 var(--serif) }
+html:not([data-fx=off]) .levelup { animation: fade-in 320ms var(--ease-out) both }
+html:not([data-fx=off]) .levelup-n { animation: badge-pop 420ms var(--ease-spring) both }
+@keyframes fade-in { from { opacity: 0 } }
+.unlock-wrap { position: fixed; top: 1rem; inset-inline: 0; display: grid; justify-items: center; z-index: 55; pointer-events: none; padding-inline: 1rem }
+.unlock { pointer-events: auto; display: flex; align-items: center; gap: .8rem; width: min(90vw, 24rem); text-align: start; cursor: pointer; font: inherit; color: #1b1406; background: var(--leaf); border: 1px solid #b98d31; border-radius: var(--r); padding: .6rem .9rem; box-shadow: 0 6px 18px #0009 }
+.unlock small { display: block; font-size: .85rem; opacity: .85 } .unlock b { font: 700 1.1rem var(--serif) }
+html:not([data-fx=off]) .unlock { animation: unlock-in 380ms var(--ease-out) both }
+html:not([data-fx=off]) .unlock .medal { animation: badge-pop 420ms 120ms var(--ease-spring) both }
+@keyframes unlock-in { from { opacity: 0; transform: translateY(-.8rem) } }
+.medal { flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.medal-ring { fill: var(--panel); stroke: none }
+.medal.earned { color: #f6e2a3 } .medal.earned .medal-ring { fill: #3d2d0c; stroke: #dfb958; stroke-width: 1.2 }
+.medal.locked { color: #4a4232 } .medal.locked .medal-ring { fill: #0d0b07; stroke: #3d3423; stroke-width: .9; stroke-dasharray: 1.2 .8 }
+.shelf-sec { margin-bottom: 1.6rem } .shelf-sec h2 { margin-bottom: .5rem }
+.shelf { list-style: none; margin: 0; padding: .8rem .8rem .6rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .6rem; border-radius: var(--r); background: linear-gradient(180deg, #2a1d12, #3b2a18); box-shadow: inset 0 -.45rem 0 #5a3d22, inset 0 -.55rem 0 #1c130a }
+.medal-item { display: flex; gap: .7rem; align-items: flex-start; padding: .7rem; border-radius: var(--r); background: #120e09; min-width: 0 }
+.medal-item.got { background: linear-gradient(160deg, #2b2110, #15110b 70%); box-shadow: inset 0 1px 0 #dcb55755 }
+.medal-text { display: grid; gap: .1rem; min-width: 0 } .medal-text b { font: 700 1.05rem var(--serif) } .medal-text span { color: var(--muted) } .medal-text small { color: var(--brass) }
+.medal-item:not(.got) .medal-text b { color: #8d8270 } .medal-item:not(.got) .medal-text small { color: var(--muted) }
+.meter { display: inline-block; width: 5rem; height: .3rem; border-radius: 2px; background: var(--raised); overflow: hidden; vertical-align: middle; margin-inline-start: .4rem } .meter span { display: block; height: 100%; background: var(--brass-dim); transform-origin: left }
+[dir=rtl] .meter span { transform-origin: right }
+.flame { width: 1.3rem; height: 1.3rem; flex: none; margin-inline-end: .35rem; overflow: visible } .flame path { stroke: none }
+.flame-in { transform-box: fill-box; transform-origin: 50% 100% }
+.flame.s1 { width: 1.5rem; height: 1.5rem } .flame.s2 { width: 1.75rem; height: 1.75rem } .flame.s3 { width: 2.1rem; height: 2.1rem }
+.flame .flame-out { fill: #a4572b } .flame .flame-in { fill: #e9b85a }
+.flame.s1 .flame-out { fill: #c8703a } .flame.s2 .flame-out { fill: #ea9a37 } .flame.s3 .flame-out { fill: #f5b046 } .flame.s3 .flame-in { fill: #ffe39a }
+.flame.cold .flame-out, .flame.cold .flame-in { fill: #5f5a4d }
+html:not([data-fx=off]) .flame.lit { animation: flame-breathe 2.4s ease-in-out infinite }
+html:not([data-fx=off]) .flame.lit .flame-in { animation: flicker 1.6s ease-in-out infinite }
+@keyframes flicker { 0%, 100% { transform: scale(1, 1); opacity: 1 } 50% { transform: scale(.9, 1.07); opacity: .8 } }
+@keyframes flame-breathe { 50% { transform: scale(1.05) } }
+.streakdd { display: flex; align-items: center }
+.nudge { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; flex-wrap: wrap; margin-bottom: 1.2rem } .nudge p { margin: 0 }
+.tick { width: 1rem; height: 1rem; vertical-align: -.15rem; margin-inline-end: .25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+html:not([data-fx=off]) .tickrow .tick { animation: tick-pop 300ms var(--ease-spring) both }
+@keyframes tick-pop { from { opacity: 0; transform: scale(.3) } }
+html:not([data-fx=off]) .enter { animation: rise 200ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms) }
+@keyframes rise { from { opacity: 0; transform: translateY(.5rem) } }
