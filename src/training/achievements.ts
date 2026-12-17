@@ -1,5 +1,6 @@
 import { tr } from '../i18n'
 import { addDays, db, dayOf, SKILLS, type Attempt, type DayPlan, type RatingPoint, type SavedGame, type StudyTime } from '../db/db'
+import type { EntityTable, Table } from 'dexie'
 import { progressOf, result } from './today'
 import { streak } from './skills'
 
@@ -9,7 +10,7 @@ export const GROUPS: Record<Group, string> = { start: tr`First steps`, games: tr
 /** Ten or more and you have it; `n` of `of` is shown on the gallery until then. */
 export type Check = boolean | { n: number; of: number }
 /** What the checks read. Built once per check, from the database. */
-export interface Snap { as: Attempt[]; games: SavedGame[]; time: StudyTime[]; plans: DayPlan[]; ratings: RatingPoint[]; streak: number; topics: number }
+export interface Snap { as: Attempt[]; days?: Set<string>; games: SavedGame[]; time: StudyTime[]; plans: DayPlan[]; ratings: RatingPoint[]; streak: number; topics: number }
 export interface Achievement { id: string; name: string; about: string; group: Group; icon: Icon; check: (s: Snap) => Check }
 
 const prog = (n: number, of: number): Check => ({ n: Math.min(n, of), of })
@@ -85,12 +86,30 @@ async function topicsDone(as: Attempt[]): Promise<number> {
 
 export const SOURCES = ['attempts', 'games', 'time', 'plans', 'ratings'] as const
 export type Source = (typeof SOURCES)[number]
+/** Reads a table in pages, so that a very large history never blocks the page. Rows in `have` are not read again. */
+async function pages<T extends { id: number }>(t: EntityTable<T, 'id'>, size: number, slim: (x: T) => T = (x) => x, have: T[] = []): Promise<T[]> {
+  const out = have.slice()
+  for (;;) {
+    const p = await (t as unknown as Table<T, number>).where(':id').above(out.at(-1)?.id ?? -1).limit(size).toArray()
+    for (const x of p) out.push(slim(x))
+    if (p.length < size) return out
+  }
+}
+/** Attempts are only ever added, except when a game is reviewed again or data is deleted: then all are read again. */
+async function attempts(old?: Attempt[]): Promise<Attempt[]> {
+  if (old?.length) { const now = await pages(db.attempts, 2000, undefined, old); if (now.length === await db.attempts.count()) return now }
+  return pages(db.attempts, 2000)
+}
+/** A game without its text and lines: the checks need only the result and the kind of each move. */
+const slim = (g: SavedGame): SavedGame => ({ ...g, pgn: '', review: g.review && { ...g.review, moves: g.review.moves.map((m) => ({ color: m.color, grade: m.grade, badge: m.badge }) as typeof m) } })
 /** One snapshot of the database for all checks. With an earlier one, only the changed tables are read. */
 export async function snapshot(changed: readonly Source[] = SOURCES, old?: Snap): Promise<Snap> {
   const need = (t: Source) => !old || changed.includes(t)
-  const [as, games, time, plans, ratings] = await Promise.all([need('attempts') ? db.attempts.toArray() : old!.as, need('games') ? db.games.toArray() : old!.games, need('time') ? db.time.toArray() : old!.time, need('plans') ? db.plans.toArray() : old!.plans, need('ratings') ? db.ratings.where('kind').equals('puzzle').toArray() : old!.ratings])
-  const active = new Set([...time.filter((t) => t.seconds >= 30).map((t) => t.day), ...as.map((a) => dayOf(a.ts))])
-  return { as, games, time, plans, ratings, streak: streak(active, dayOf(), (d) => addDays(d, -1)), topics: old && as === old.as ? old.topics : await topicsDone(as) }
+  const [as, games, time, plans, ratings] = await Promise.all([need('attempts') ? attempts(old?.as) : old!.as, need('games') ? pages(db.games, 40, slim) : old!.games, need('time') ? db.time.toArray() : old!.time, need('plans') ? db.plans.toArray() : old!.plans, need('ratings') ? db.ratings.where('kind').equals('puzzle').toArray() : old!.ratings])
+  const grown = old?.days && as.length >= old.as.length && as[0] === old.as[0] && as[old.as.length - 1] === old.as.at(-1)
+  const days = new Set(grown ? old.days : []); for (let i = grown ? old.as.length : 0; i < as.length; i++) days.add(dayOf(as[i].ts))
+  const active = new Set([...time.filter((t) => t.seconds >= 30).map((t) => t.day), ...days])
+  return { as, days, games, time, plans, ratings, streak: streak(active, dayOf(), (d) => addDays(d, -1)), topics: old && as === old.as ? old.topics : await topicsDone(as) }
 }
 
 export const isDone = (c: Check) => (typeof c === 'boolean' ? c : c.n >= c.of)

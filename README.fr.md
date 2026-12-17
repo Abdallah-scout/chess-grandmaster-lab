@@ -10,6 +10,19 @@
 
 Parties contre l’ordinateur, analyse avec Stockfish, coach, 5 281 problèmes tactiques, ouvertures, finales, analyse de tes propres parties et plan du jour. Tu dois déjà savoir comment les pièces se déplacent.
 
+## Nouveautés
+
+L’application se vit maintenant comme un jeu, et elle t’entraîne toujours comme un livre.
+
+- **Son et mouvement.** Des sons de bois créés par l’application elle-même, des pièces qui se posent, des effets pour les prises et le mat. Choisis sans effet, discret ou complet dans les réglages ; l’application respecte aussi le réglage « réduire les animations » de ton appareil.
+- **Rush de problèmes.** 3 minutes, 5 minutes ou 3 erreurs, avec une difficulté qui monte, un compteur de combo, tes meilleurs scores et une image à partager.
+- **Après chaque partie.** Ta précision, la qualité de tes coups et le moment clé, rejoué sur un petit échiquier.
+- **Niveaux, série de jours et 42 succès.** Ils mesurent l’entraînement, pas ta force de jeu.
+
+Tout reste sur ton appareil : pas de compte, pas de suivi, et l’application marche toujours hors ligne. [Voir une partie](docs/after/clip-game.mp4) et [un rush](docs/after/clip-rush.mp4).
+
+<img src="docs/images/after-game-computer.png" alt="L’écran après une partie : précision, qualité des coups et moment clé" width="70%"> <img src="docs/images/rush-phone.png" alt="Rush de problèmes sur téléphone" width="20%">
+
 ## Installer
 
 | Appareil | Que faire |

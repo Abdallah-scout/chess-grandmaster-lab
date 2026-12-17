@@ -25,6 +25,7 @@ test.beforeEach(async ({ page }) => { await onboard(page) })
 test('a solved puzzle raises the XP, unlocks the first achievement, and the medal stays after a reload', async ({ page }) => {
   await page.goto('/tactics'); await solve(page, await current(page))
   await expect(page.getByText('+10 XP').first()).toBeVisible()
+  for (const bg of await page.locator('.xp-float').evaluateAll((l) => l.map((e) => getComputedStyle(e).backgroundColor))) expect(bg).toBe('rgba(0, 0, 0, 0)') // only words, no box over the menu
   await expect(page.getByRole('progressbar', { name: 'Training level' })).toHaveAttribute('aria-valuetext', '10 of 1500 XP')
   const card = page.getByRole('status').filter({ hasText: 'Achievement unlocked' })
   await expect(card).toContainText('First step')

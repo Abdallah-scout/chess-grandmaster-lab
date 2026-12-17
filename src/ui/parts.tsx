@@ -25,15 +25,15 @@ export function useAnalysis(fen: string | null, preset?: string) {
   const [busy, setBusy] = useState(false)
   useEffect(() => {
     if (!fen) { setA(null); setBusy(false); return }
-    let on = true, frame = 0
+    let on = true, frame = 0, latest: Analysis | null = null // the lines are drawn ten times a second at most: faster cannot be read, and it costs frames
     const ctl = new AbortController()
     setA((p) => (p?.fen === fen ? p : null)); setError(null); setBusy(true)
     const t = setTimeout(() => {
-      getEngine('analysis').analyse(fen, { ...b, replace: true, signal: ctl.signal, onUpdate: (x) => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => on && setA(x)) } })
-        .then((x) => { if (on && !x.aborted) { cancelAnimationFrame(frame); setA(x); setBusy(false) } })
+      getEngine('analysis').analyse(fen, { ...b, replace: true, signal: ctl.signal, onUpdate: (x) => { latest = x; frame ||= window.setTimeout(() => { frame = 0; if (on) setA(latest) }, 100) } })
+        .then((x) => { if (on && !x.aborted) { clearTimeout(frame); frame = -1; setA(x); setBusy(false) } })
         .catch((e) => { if (on) { setError((e as Error).message); setBusy(false) } })
     }, 80) // lets fast navigation pass without starting a search for every position
-    return () => { on = false; clearTimeout(t); cancelAnimationFrame(frame); ctl.abort() }
+    return () => { on = false; clearTimeout(t); clearTimeout(frame); ctl.abort() }
   }, [fen, b.depth, b.movetime, b.multipv]) // eslint-disable-line
   return { analysis: a?.fen === fen ? a : null, error, busy }
 }

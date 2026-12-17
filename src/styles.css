@@ -250,9 +250,9 @@ html:not([data-fx=off]) .evalbar-glow { animation: eval-glow 700ms ease-out both
 .xp-track span { position: absolute; inset: 0; background: var(--leaf); transform-origin: left; transform: scaleX(0); transition: transform 500ms var(--ease-out) }
 [dir=rtl] .xp-track span { transform-origin: right }
 .xp-float { position: absolute; pointer-events: none; font: 700 .95rem var(--serif); color: var(--brass); white-space: nowrap; z-index: 6 }
-.xp-float { direction: ltr; unicode-bidi: isolate } .xp-float.side { inset-inline-end: 0; top: -1.3rem }
-.xp-float.bottom { inset-inline: 0; top: -1.9rem; margin-inline: auto; width: max-content }
-@media (max-width: 800px) { .xp-float.side { display: none } } @media (min-width: 801px) { .xp-float.bottom { display: none } }
+.xp-float { direction: ltr; unicode-bidi: isolate } .xp-float.at-side { inset-inline-end: 0; top: -1.3rem }
+.xp-float.at-bottom { inset-inline: 0; top: -1.9rem; margin-inline: auto; width: max-content }
+@media (max-width: 800px) { .xp-float.at-side { display: none } } @media (min-width: 801px) { .xp-float.at-bottom { display: none } }
 html:not([data-fx=off]) .xp-float { animation: xp-rise 1.2s var(--ease-out) both }
 @keyframes xp-rise { 0% { opacity: 0; transform: translateY(.5rem) } 15%, 80% { opacity: 1 } 100% { opacity: 0; transform: translateY(-1.4rem) } }
 .levelup { overflow: hidden; position: fixed; inset: 0; z-index: 60; display: grid; place-content: center; justify-items: center; gap: .4rem; padding: 1rem; background: #120f0ae6; color: var(--ivory); text-align: center; cursor: pointer }

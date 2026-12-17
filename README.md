@@ -10,6 +10,19 @@
 
 It can make you stronger through regular, well-aimed work. It cannot promise a rating or a title. You should already know how the pieces move; if not, [Lichess has free lessons for that](https://lichess.org/learn).
 
+## What's new
+
+The app now feels like a game, and it still trains you like a book.
+
+- **Sound and motion.** Wooden move sounds made by the app itself, pieces that land, effects for captures and checkmate. Choose off, subtle or full in Settings, and the app follows your device's reduced-motion setting.
+- **Puzzle Rush.** 3 minutes, 5 minutes or 3 strikes, with rising difficulty, a combo meter, your best scores and a picture to share.
+- **After each game.** Your accuracy, the quality of your moves and the key moment, played again on a small board.
+- **Levels, a streak and 42 achievements.** They count training, not playing strength.
+
+Everything stays on your device: no account, no tracking, and it still works offline. [See a game](docs/after/clip-game.mp4) and [a Puzzle Rush run](docs/after/clip-rush.mp4).
+
+<img src="docs/images/after-game-computer.png" alt="The screen after a game: accuracy, move quality and key moment" width="70%"> <img src="docs/images/rush-phone.png" alt="Puzzle Rush on a phone" width="20%">
+
 ## Install it
 
 Open the link above on your device, then:

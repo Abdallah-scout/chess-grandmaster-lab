@@ -105,3 +105,25 @@ Each phase is built by a worker, checked by a checker, and reviewed before its c
 | 3. Board effects | 4120 KB (+13 in total) | 104 unit, 49 browser; 4 times slowed Chrome: 16.7 ms a frame, 95% under 17.1 ms |
 | 4a. XP, streak, achievements | 4130 KB (+23 in total) | 126 unit, 54 browser |
 | 4b. Puzzle Rush, after-game screen, welcome | 4141 KB (+34 in total) | 137 unit, 63 browser |
+| 5. Checks and polish | 4142 KB (+35 in total) | 137 unit, 69 browser |
+
+### Speed (Phase 5)
+
+Measured in Chrome on this computer with the processor slowed 4 times (`scripts/frames.mjs`, `scripts/bigdata.mjs`), not on a real phone.
+
+| Effects | Captures, engine off | Captures, engine on | Confetti of a win |
+|---|---|---|---|
+| off | 17.6 ms, 95% under 18.6 ms | 4.8% of frames over 20 ms | 17.6 ms, 95% under 18.6 ms |
+| subtle | 17.6 ms, 95% under 18.6 ms | 12.4% | 17.6 ms, 95% under 18.6 ms |
+| full | 17.6 ms, 95% under 18.6 ms | 16.9% | 17.6 ms, 95% under 18.6 ms |
+
+- With the engine running, frames are dropped with and without effects: the engine lines are redrawn while the search runs. Drawing them at most ten times a second lowered the share from 22-30% to 5-17%.
+- With 1000 reviewed games and 20,000 exercises, the first version of the achievement check blocked the page for about 0.5 s after each answer. It now reads only new rows, in small pages, and an answer costs about the same as before this work. The home page with that history takes about 4.6 s at this slowdown (4.1 s before).
+
+### Accessibility and offline
+
+`e2e/a11y.spec.ts` runs axe on every page (English at 1366 px, Arabic at 390 px), the welcome, a Rush run and the after-game screen: no serious or critical finding. axe checks rules; it does not replace a test with a screen reader. `e2e/data.spec.ts` opens every page offline, starts a Rush run and plays a move against the engine.
+
+### Pictures
+
+`docs/before/` and `docs/after/`: the same pages, sizes and languages (`scripts/screenshots.mjs`), and two clips (`scripts/clips.mjs`).

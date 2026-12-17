@@ -20,7 +20,7 @@ export function XpBar({ float = true }: { float?: boolean }) {
 export function XpFloat({ place }: { place: 'side' | 'bottom' }) {
   const f = useRewards((s) => s.float)
   if (!f) return null
-  return <span key={f.key} className={`xp-float ${place}`} aria-hidden="true">{tr`+${f.amount} XP`}</span>
+  return <span key={f.key} className={`xp-float at-${place}`} aria-hidden="true">{tr`+${f.amount} XP`}</span>
 }
 
 /** Full-screen gold moment for a new level. Closes by click, Escape or any key, on its own after 2 s, and never takes focus. */

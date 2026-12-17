@@ -26,7 +26,7 @@ Windows, Linux and Mac: Electron (MIT) with Chromium and its components (license
 
 ## Development only
 
-Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, oxlint, fzstd (MIT); electron-builder (MIT); TypeScript, Playwright, fake-indexeddb (Apache-2.0).
+Vite, @vitejs/plugin-react, vite-plugin-pwa, Vitest, oxlint, fzstd (MIT); electron-builder (MIT); TypeScript, Playwright, fake-indexeddb (Apache-2.0); @axe-core/playwright and axe-core (MPL-2.0, only in the tests, not in the app).
 
 ## License of this project
 

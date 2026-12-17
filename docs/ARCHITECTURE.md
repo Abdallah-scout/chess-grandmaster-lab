@@ -35,7 +35,7 @@ Local server ── server/ ................... static files, security headers, 
 
 ## How the important numbers are made
 
-- **Puzzle rating:** Glicko update against the puzzle's Lichess rating. Uncertainty grows during breaks. Timed, streak and review modes do not change it.
+- **Puzzle rating:** Glicko update against the puzzle's Lichess rating. Uncertainty grows during breaks. Puzzle Rush, streak and review modes do not change it.
 - **Skill, 0 to 100:** average of result minus expected result around 50. Results lose half their weight in 30 days, and six virtual average results stop early jumps.
 - **Estimated strength:** a range, from your entered rating and, after 15 puzzles, the puzzle rating (30%). Labelled as an estimate everywhere.
 - **Plan:** each activity gets share × priority of its weakest skill × program focus. Yesterday's activities count 25% less unless they are weak. Reviews take at most 30% of the time.
